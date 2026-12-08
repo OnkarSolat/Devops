@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 2 · Linux and the terminal · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🐧 Chapter 2<small>Linux and the terminal</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Linux and the terminal</h1>
+    <div class="v">The terminal is your remote control for every server: learn 30 commands and you can drive any of them.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const lk=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t||u}</a>`;
+const L=[
+{id:'os',g:'🧩 The basics',t:'OS, kernel, shell and the filesystem tree',v:'You type into the shell, the shell asks the kernel, the kernel drives the hardware.',e:'The kernel is the kitchen chef, the shell is the waiter who takes your order, and you are the customer at the table.',b:[
+ {t:'flow',h:'Who talks to whom',i:[['🙂','You','type a command'],['🐚','Shell','bash / zsh reads it'],['🧠','Kernel','Linux core: CPU, memory, files'],['🖥️','Hardware','disk, network, CPU']]},
+ {t:'tiles',h:'Words you will hear',i:[['🐧','Linux','a kernel; with tools it makes an OS'],['📦','Distro','Ubuntu, Debian, Fedora, Amazon Linux'],['🐚','Shell','the program reading your commands (bash)'],['🖤','Terminal','the window the shell runs inside'],['☁️','Why DevOps cares','most servers and containers run Linux']]},
+ {t:'viz',h:'Click a folder in the tree',id:'fstree'},
+ {t:'pin',x:'In Linux everything starts at / (root). There is no C: drive. Even devices and processes show up as files.'}]},
+{id:'nav',g:'🧭 Moving around',t:'Navigation and files: try the fake terminal',v:'pwd = where am I, ls = what is here, cd = go there. Then make, copy, move, read and delete files.',e:'Your folders are rooms in a house. pwd tells you which room you are in, ls shows the stuff in it, cd walks to another room.',b:[
+ {t:'viz',h:'A real-feeling terminal (type in it)',id:'term'},
+ {t:'table',h:'The everyday commands',hd:['Command','Does','Example'],r:[['pwd','print working directory','pwd → /home/sam'],['ls -la','list all files, long form','ls -la /etc'],['cd','change directory','cd ..  ·  cd ~  ·  cd /var/log'],['mkdir -p','make folders (and parents)','mkdir -p app/src'],['touch','create empty file','touch notes.txt'],['cp / mv','copy / move or rename','cp a.txt b.txt · mv b.txt old/'],['rm -r','remove (no recycle bin!)','rm file · rm -r folder'],['cat / less','print / page through a file','less /var/log/syslog'],['head / tail -f','first lines / follow new lines','tail -f app.log']]},
+ {t:'vs',h:'Absolute vs relative paths',a:['📍 Absolute','starts with /','/home/sam/projects','works from anywhere'],b:['🧭 Relative','starts from where you are','projects or ../tmp','. = here, .. = parent, ~ = home']},
+ {t:'pin',x:'rm has no undo. Read the command twice before Enter, especially with -r and sudo.'}]},
+{id:'perm',g:'🔒 Who can do what',t:'Permissions, users, groups and sudo',v:'Every file has an owner, a group and 9 permission bits: rwx for user, group, others.',e:'A diary with three locks: one for you, one for your family, one for everyone else. Each lock says if they can read, write or open (run) it.',b:[
+ {t:'code',h:'Reading ls -l',x:'-rwxr-xr-x  sam  devs  deploy.sh\n│└┬┘└┬┘└┬┘  │    │\n│ │  │  │   │    └ group that owns it\n│ │  │  │   └ user who owns it\n│ │  │  └ others: r-x\n│ │  └ group:  r-x\n│ └ user:   rwx\n└ type: - file, d directory, l link'},
+ {t:'viz',h:'chmod calculator: click the boxes',id:'chmod'},
+ {t:'bigs',h:'The magic numbers',i:[['4','r','read'],['2','w','write'],['1','x','execute / enter dir'],['755','scripts, dirs','rwx r-x r-x'],['644','normal files','rw- r-- r--'],['600','secrets','rw- --- ---']]},
+ {t:'cols',h:'Users, groups and sudo',i:[['👤 Users','whoami · id','sudo useradd -m alex','stored in /etc/passwd'],['👥 Groups','groups alex','sudo usermod -aG docker alex','stored in /etc/group'],['👑 sudo','run one command as root','sudo apt update','root = can do anything'],['🔑 chown','change owner','sudo chown alex:devs app.log','-R for whole folders']]},
+ {t:'pin',x:'Never chmod 777 to “fix” an error. Find who needs access and give only that (least privilege).'}]},
+{id:'proc',g:'⚙️ Running programs',t:'Processes and signals',v:'A running program is a process with a PID. You ask it to stop with a signal.',e:'Processes are workers with name badges (PIDs). SIGTERM is a polite “please finish and go home”. SIGKILL is security carrying them out.',b:[
+ {t:'viz',h:'Process manager: send signals',id:'proc'},
+ {t:'table',h:'Signals to know',hd:['Signal','Number','Means'],r:[['SIGHUP','1','hang up · many daemons reload config'],['SIGINT','2','interrupt · what Ctrl+C sends'],['SIGKILL','9','kill now · cannot be caught or ignored'],['SIGTERM','15','please stop · the default of kill']]},
+ {t:'code',h:'Commands',x:'ps aux | grep nginx   # find a process\ntop                   # live view (q to quit), htop is nicer\nkill 1234             # SIGTERM to PID 1234\nkill -9 1234          # SIGKILL: last resort\npkill nginx           # by name\nsleep 100 &           # run in background\njobs ; fg %1          # list / bring back'},
+ {t:'pin',x:'Always try kill (15) first. kill -9 gives the program no chance to save its work.'}]},
+{id:'pipes',g:'🔗 Superpowers',t:'Pipes, redirection, grep, find, sed, awk',v:'Small tools, each doing one job, glued together with |. Arrows send output into files.',e:'Pipes are like a water slide between tools: what comes out of one splashes straight into the next.',b:[
+ {t:'viz',h:'Pipeline playground (edit the command)',id:'pipe'},
+ {t:'table',h:'Redirection arrows',hd:['Symbol','Does','Example'],r:[['|','output of left → input of right','ps aux | grep ssh'],['>','write output to file (overwrite)','ls > files.txt'],['>>','append to file','echo hi >> log.txt'],['2>','send errors to a file','cmd 2> errors.txt'],['2>&1','errors go where output goes','cmd > all.log 2>&1'],['<','read input from file','wc -l < files.txt']]},
+ {t:'cols',h:'The four text tools',i:[['🔍 grep','find lines matching text','grep -i error app.log','grep -r TODO .'],['📂 find','find files by name, size, age','find . -name "*.log"','find /var -size +100M'],['✂️ sed','search and replace','sed \'s/dev/prod/g\' f.conf','-i edits in place'],['🧮 awk','pick columns','awk \'{print $1}\' access.log','awk -F: \'{print $1}\' /etc/passwd']]},
+ {t:'pin',x:'Stuck on a long command? Paste it into explainshell.com to see each part explained.'}]},
+{id:'admin',g:'🛠️ Server admin',t:'Packages, services, logs, SSH and PATH',v:'Install with apt/dnf, run with systemctl, read logs with journalctl, log in with ssh keys.',e:'apt is an app store, systemctl is the on/off switch board, journalctl is the diary every service writes in.',b:[
+ {t:'vs',h:'Package managers',a:['🟠 apt (Debian, Ubuntu)','sudo apt update','sudo apt install nginx','sudo apt upgrade','sudo apt remove nginx'],b:['🔵 dnf (Fedora, RHEL, Amazon Linux 2023)','sudo dnf check-update','sudo dnf install nginx','sudo dnf upgrade','sudo dnf remove nginx']},
+ {t:'code',h:'Services and logs',x:'sudo systemctl status nginx     # running? errors?\nsudo systemctl start nginx      # start now\nsudo systemctl enable nginx     # start on every boot\nsudo systemctl restart nginx    # stop + start\njournalctl -u nginx             # logs for one service\njournalctl -u nginx -f          # follow live\njournalctl -p err -b            # errors since boot'},
+ {t:'flow',h:'How SSH keys log you in',n:1,i:[['🔑','ssh-keygen','makes private 🔑 + public 🔓 key'],['📤','ssh-copy-id','public key → server authorized_keys'],['🎲','Challenge','server: prove you hold the private key'],['✍️','Sign','laptop signs; private key never travels'],['✅','Logged in','server checks with the public key']]},
+ {t:'code',h:'SSH keys in 3 commands',x:'ssh-keygen -t ed25519 -C "laptop"   # makes ~/.ssh/id_ed25519 (+ .pub)\nssh-copy-id sam@203.0.113.10        # puts .pub in server ~/.ssh/authorized_keys\nssh sam@203.0.113.10                # log in, no password'},
+ {t:'cols',h:'Environment variables and PATH',i:[['🌱 Variables','echo $HOME · echo $USER','export APP_ENV=dev','env  (list all)'],['🛣️ PATH','folders searched for commands','echo $PATH  (split by :)','which python3'],['💾 Make it stick','add export lines to ~/.bashrc','export PATH="$HOME/bin:$PATH"','source ~/.bashrc']]},
+ {t:'table',h:'⚡ Cheat sheet: 20 commands that cover 90% of days',hd:['Job','Commands'],r:[['Where / what','pwd · ls -la · cd · tree'],['Files','touch · mkdir -p · cp -r · mv · rm -r'],['Read','cat · less · head -n 20 · tail -f'],['Search','grep -rin · find . -name'],['Permissions','chmod 755 · chown user:group · sudo'],['Processes','ps aux · top · kill · kill -9'],['System','df -h (disk) · free -h (memory) · uname -a'],['Services','systemctl status/start/enable · journalctl -u'],['Remote','ssh · scp file host:/path · ssh-keygen'],['Help','man ls · ls --help · tldr ls']]},
+ {t:'pin',x:'Private key (id_ed25519) never leaves your laptop and stays chmod 600. Only the .pub goes to servers.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'Read a little, then play a lot: the games and labs make it stick.',e:'You learn to ride a bike by riding. These sites give you a safe bike and a quiet street.',b:[
+ {t:'tiles',h:'Resources',i:[['🧭','Linux Journey',lk('linuxjourney.com')+' · free · bite-size lessons, beginner first'],['📅','Linux Upskill Challenge',lk('linuxupskillchallenge.org')+' · free · 20 days on a real server'],['🏴‍☠️','OverTheWire Bandit',lk('overthewire.org/wargames/bandit','overthewire.org')+' · free · a game you win with the terminal'],['📗','The Linux Command Line',lk('linuxcommand.org/tlcl.php')+' · free book by William Shotts'],['🔎','explainshell',lk('explainshell.com')+' · free · paste a command, see each part'],['🧪','iximiuz Labs',lk('labs.iximiuz.com')+' · free tier · real Linux playgrounds in the browser']]},
+ {t:'pin',x:'Do Bandit levels 0 to 10 this week. It teaches ssh, cat, find, grep and permissions as puzzles.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: run and debug a web server',v:'Install a real web server, break it, read the logs, fix it. That is a DevOps day in miniature.',e:'You are the zookeeper: feed the animal (install), check it is healthy (status), and read its diary when it acts weird (logs).',b:[
+ {t:'steps',h:'Project A · Nginx on Linux (60 min)',k:'c2-nginx',i:[['Get a Linux machine','Ubuntu in WSL, Multipass, a free-tier EC2, or killercoda.com/playgrounds'],['Install nginx','sudo apt update && sudo apt install -y nginx'],['Check the service','systemctl status nginx, then curl localhost (see the welcome HTML)'],['Edit the home page','sudo nano /var/www/html/index.html, write “Hello from Linux”, curl again'],['Watch the access log','sudo tail -f /var/log/nginx/access.log while you curl from another terminal'],['Break it on purpose','add a typo to /etc/nginx/nginx.conf, then sudo nginx -t and sudo systemctl restart nginx'],['Read why it failed','journalctl -u nginx -n 20, fix the typo, restart, status is green'],['Find the 404s','curl localhost/nope, then grep " 404 " /var/log/nginx/access.log | wc -l'],['✅ Done when','you can explain status, logs and the config test, and the page shows your text']]},
+ {t:'steps',h:'Project B · Bandit warm-up (45 min)',k:'c2-bandit',i:[['Connect','ssh bandit0@bandit.labs.overthewire.org -p 2220 (password: bandit0)'],['Level 0 to 1','ls, cat readme'],['Levels 1 to 3','files called -, with spaces, hidden: cat ./-  ·  quotes for spaces: cat "a b"  ·  ls -la for hidden'],['Levels 4 to 5','use file ./* and find . -size 1033c ! -executable'],['Keep a notes file','write each level’s password and the trick you learned'],['✅ Done when','you log in as bandit6 without looking up the answers']]},
+ {t:'tiles',h:'Stretch goals',i:[['🔑','Key-only SSH','on a VM, log in with a key and set PasswordAuthentication no'],['🧹','Log cleanup','find /tmp -type f -mtime +7 to list old files'],['👥','Team folder','create a group, chgrp a folder, chmod 2775 it']]},
+ {t:'pin',x:'On a cloud VM, allow port 80 only from your own IP while practicing. Tick steps as you go; progress is saved.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+VIZ.fstree=el=>{const D=[['/','root of everything','every path starts here'],['/etc','config files','/etc/nginx/nginx.conf · /etc/passwd · /etc/hosts'],['/var','variable data that grows','/var/log/syslog · /var/log/nginx/ · /var/lib/docker'],['/home','one folder per user','/home/sam = ~ for user sam'],['/usr','installed programs','/usr/bin/python3 · /usr/lib · /usr/share'],['/tmp','temporary scratch space','often wiped on reboot'],['/bin','essential commands','ls, cp, bash (often a link to /usr/bin)'],['/root','home of the root user','not the same as /'],['/opt','optional big apps','/opt/myapp'],['/dev','devices as files','/dev/sda (disk) · /dev/null (black hole)'],['/proc','live kernel + process info','/proc/cpuinfo · /proc/1234/']];
+ el.innerHTML=`<div style="text-align:center"><button class="tg fsr" data-i="0" style="font-size:16px">🗂️ /</button></div><svg viewBox="0 0 1000 40" preserveAspectRatio="none" style="width:100%;height:40px;display:block"><path d="M500 0 V20 H45 V40 M500 20 H955 V40" fill="none" stroke="${C.l}" stroke-width="3"/></svg><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px">${D.slice(1).map((d,i)=>`<button class="tg fsr" data-i="${i+1}">📁 ${d[0]}</button>`).join('')}</div><div id="fso" style="margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px;min-height:64px"></div>`;
+ const bs=[...el.querySelectorAll('.fsr')],o=el.querySelector('#fso');const pk=i=>{bs.forEach(b=>{const on=+b.dataset.i===i;b.style.background=on?C.a:'#fff';b.style.color=on?'#fff':C.k});o.innerHTML=`<b style="font-size:18px;font-family:ui-monospace,Menlo,monospace">${D[i][0]}</b> · <b>${D[i][1]}</b><br><span style="color:${C.m};font-family:ui-monospace,Menlo,monospace;font-size:13px">${D[i][2]}</span>`};bs.forEach(b=>b.onclick=()=>pk(+b.dataset.i));pk(1)};
+
+VIZ.term=el=>{const F=(c)=>({d:1,c}),T=(x)=>({d:0,x});
+ const root=F({home:F({sam:F({projects:F({'app.py':T('print("hello devops")')}),'notes.txt':T('Practice a little every day 🐧'),'.bashrc':T('export PATH="$HOME/bin:$PATH"')})}),etc:F({hostname:T('devbox'),hosts:T('127.0.0.1 localhost')}),var:F({log:F({syslog:T('Dec  8 10:00:01 devbox systemd[1]: Started nginx.service')})}),tmp:F({}),usr:F({bin:F({})})});
+ let cwd=['home','sam'];const hist=[];let hi=0;
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px" class="tw"><div id="tmo" style="background:#111118;color:#e5e7eb;border-radius:12px;padding:12px 14px;font:13px/1.5 ui-monospace,Menlo,monospace;height:280px;overflow:auto;cursor:text"></div><div style="font-size:13px"><b>🎯 Missions</b><div id="tms"></div></div></div>`;
+ const o=el.querySelector('#tmo'),ms=el.querySelector('#tms');const M=[['pwd','where am I?'],['ls','what is here?'],['cd projects','walk in'],['cat app.py','read a file'],['cd ..','go back up'],['mkdir logs','make a folder'],['touch logs/a.log','make a file'],['echo hi > hi.txt','write a file'],['ls -la','see hidden files'],['rm hi.txt','delete it']];const done=new Set();
+ const drawM=()=>{ms.innerHTML=M.map(([c,d],i)=>`<div style="padding:3px 0;${done.has(i)?'color:'+C.g:''}">${done.has(i)?'✅':'⬜'} <code>${c}</code> <small style="color:${C.m}">${d}</small></div>`).join('')};drawM();
+ const es=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');const P=()=>'/'+cwd.join('/');const pr=()=>`<span style="color:#34d399">sam@devbox</span>:<span style="color:#93c5fd">${cwd.join('/').startsWith('home/sam')?'~'+P().slice(9):P()}</span>$ `;
+ const res=p=>{let parts=p.startsWith('/')?[]:p.startsWith('~')?['home','sam']:[...cwd];p.replace(/^~/,'').split('/').forEach(s=>{if(!s||s==='.')return;if(s==='..')parts.pop();else parts.push(s)});return parts};
+ const get=ps=>{let n=root;for(const s of ps){if(!n.d||!n.c[s])return null;n=n.c[s]}return n};
+ const out=s=>o.insertAdjacentHTML('beforeend',s+'\n');
+ const line=(f)=>{o.insertAdjacentHTML('beforeend',`<div>${pr()}<input style="background:none;border:0;outline:0;color:#fff;font:inherit;width:60%" spellcheck="false" autocomplete="off"></div>`);const ins=o.querySelectorAll('input');const inp=ins[ins.length-1];if(!f)inp.focus({preventScroll:true});
+  inp.onkeydown=e=>{if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}if(e.key!=='Enter')return;const v=inp.value.trim();inp.replaceWith(document.createTextNode(v));o.insertAdjacentHTML('beforeend','\n');if(v){hist.push(v);hi=hist.length}run(v);line();o.scrollTop=o.scrollHeight}};
+ const run=v=>{if(!v)return;const mi=M.findIndex(m=>m[0]===v.replace(/\s+/g,' '));if(mi>=0){done.add(mi);drawM()}
+  let red=null,m=v.match(/^(.*?)\s*(>>?)\s*(\S+)$/);if(m&&v.startsWith('echo')){red=[m[2],m[3]];v=m[1]}
+  const a=v.split(/\s+/),c=a[0],fl=a.slice(1).filter(x=>x.startsWith('-')).join(''),ar=a.slice(1).filter(x=>!x.startsWith('-'));
+  const parent=p=>{const ps=res(p),nm=ps.pop(),d=get(ps);return d&&d.d?[d,nm]:[null,nm]};
+  const C2={help:()=>out('try: pwd ls cd mkdir touch cat echo rm cp mv whoami hostname clear'),pwd:()=>out(P()),whoami:()=>out('sam'),hostname:()=>out('devbox'),clear:()=>{o.innerHTML=''},
+   ls:()=>{const n=get(res(ar[0]||'.'));if(!n)return out(`ls: cannot access '${es(ar[0])}': No such file or directory`);if(!n.d)return out(es(ar[0]));let k=Object.keys(n.c).sort();if(!fl.includes('a'))k=k.filter(x=>x[0]!=='.');else k=['.','..',...k];
+    if(fl.includes('l'))out(k.map(x=>{const z=n.c[x];const d=!z||z.d;return `${d?'drwxr-xr-x':'-rw-r--r--'} 1 sam sam ${String(d?4096:z.x.length).padStart(5)} Dec  8 10:00 ${d?`<span style="color:#93c5fd">${es(x)}</span>`:es(x)}`}).join('\n'));
+    else out(k.map(x=>{const z=n.c[x];return !z||z.d?`<span style="color:#93c5fd">${es(x)}/</span>`:es(x)}).join('  '))},
+   cd:()=>{const ps=res(ar[0]||'~'),n=get(ps);if(!n)out(`bash: cd: ${es(ar[0])}: No such file or directory`);else if(!n.d)out(`bash: cd: ${es(ar[0])}: Not a directory`);else cwd=ps},
+   mkdir:()=>{if(!ar[0])return out('mkdir: missing operand');ar.forEach(p=>{const ps=res(p);let n=root;for(let i=0;i<ps.length;i++){const s=ps[i];if(!n.c[s]){if(i<ps.length-1&&!fl.includes('p'))return out(`mkdir: cannot create directory '${es(p)}': No such file or directory`);n.c[s]=F({})}else if(i===ps.length-1&&!fl.includes('p'))return out(`mkdir: cannot create directory '${es(p)}': File exists`);n=n.c[s];if(!n.d)return out('mkdir: not a directory')}})},
+   touch:()=>{if(!ar[0])return out('touch: missing file operand');ar.forEach(p=>{const [d,nm]=parent(p);if(!d)return out(`touch: cannot touch '${es(p)}': No such file or directory`);if(!d.c[nm])d.c[nm]=T('')})},
+   cat:()=>{if(!ar[0])return out('cat: missing file');ar.forEach(p=>{const n=get(res(p));if(!n)out(`cat: ${es(p)}: No such file or directory`);else if(n.d)out(`cat: ${es(p)}: Is a directory`);else if(n.x)out(es(n.x))})},
+   echo:()=>{const t=a.slice(1).join(' ').replace(/^["']|["']$/g,'').replace(/\$USER/g,'sam').replace(/\$HOME/g,'/home/sam');if(!red)return out(es(t));const [d,nm]=parent(red[1]);if(!d)return out(`bash: ${es(red[1])}: No such file or directory`);if(d.c[nm]&&d.c[nm].d)return out(`bash: ${es(red[1])}: Is a directory`);const prev=red[0]==='>>'&&d.c[nm]?d.c[nm].x+'\n':'';d.c[nm]=T(prev+t)},
+   rm:()=>{if(!ar[0])return out('rm: missing operand');ar.forEach(p=>{const [d,nm]=parent(p);if(!d||!d.c[nm])return out(`rm: cannot remove '${es(p)}': No such file or directory`);if(d.c[nm].d&&!fl.includes('r'))return out(`rm: cannot remove '${es(p)}': Is a directory`);delete d.c[nm]})},
+   cp:()=>{if(ar.length<2)return out('cp: missing destination file operand');const s=get(res(ar[0]));if(!s)return out(`cp: cannot stat '${es(ar[0])}': No such file or directory`);if(s.d&&!fl.includes('r'))return out(`cp: -r not specified; omitting directory '${es(ar[0])}'`);let t=get(res(ar[1]));const cl=JSON.parse(JSON.stringify(s));if(t&&t.d){t.c[res(ar[0]).pop()]=cl}else{const [d,nm]=parent(ar[1]);if(!d)return out('cp: No such file or directory');d.c[nm]=cl}},
+   mv:()=>{if(ar.length<2)return out('mv: missing destination file operand');const [sd,sn]=parent(ar[0]);if(!sd||!sd.c[sn])return out(`mv: cannot stat '${es(ar[0])}': No such file or directory`);const s=sd.c[sn],t=get(res(ar[1]));delete sd.c[sn];if(t&&t.d)t.c[sn]=s;else{const [d,nm]=parent(ar[1]);if(!d){sd.c[sn]=s;return out('mv: No such file or directory')}d.c[nm]=s}}};
+  if(c==='sudo')return out('nice try 😄 no sudo in this sandbox');(C2[c]||(()=>out(`bash: ${es(c)}: command not found`)))()};
+ out('<span style="color:#9ca3af">Welcome to devbox 🐧  click here, type help, or do the missions →</span>');line(1);o.onclick=()=>{const ins=o.querySelectorAll('input');ins.length&&ins[ins.length-1].focus({preventScroll:true})}};
+
+VIZ.chmod=el=>{const W=['user','group','others'],R=['r','w','x'],V=[4,2,1];let b=[[1,1,1],[1,0,1],[1,0,1]];
+ el.innerHTML=`<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:center"><table style="width:auto"><tr><th></th>${R.map((r,i)=>`<th style="text-align:center">${r} (${V[i]})</th>`).join('')}<th>=</th></tr>${W.map((w,i)=>`<tr><td><b>${['👤','👥','🌍'][i]} ${w}</b></td>${R.map((r,j)=>`<td style="text-align:center"><button class="tg cb" data-i="${i}" data-j="${j}" style="width:44px"></button></td>`).join('')}<td class="dg" style="font-size:22px;font-weight:800;color:${C.a}"></td></tr>`).join('')}</table>
+ <div style="text-align:center"><div id="cnum" style="font-size:64px;font-weight:800;color:${C.a};line-height:1"></div><div id="csym" style="font:700 20px ui-monospace,Menlo,monospace;margin:6px 0"></div><code id="ccmd"></code><div id="cwarn" style="font-weight:700;font-size:13px;margin-top:6px;min-height:20px"></div></div></div>
+ <div class="btns" style="justify-content:center;margin-top:10px">${['755','644','600','700','777'].map(p=>`<button data-p="${p}">${p}</button>`).join('')}</div>`;
+ const u=()=>{el.querySelectorAll('.cb').forEach(x=>{const on=b[x.dataset.i][x.dataset.j];x.textContent=on?R[x.dataset.j]:'-';x.className='tg cb '+(on?'y':'n')});const d=b.map(r=>r.reduce((a,v,j)=>a+v*V[j],0));el.querySelectorAll('.dg').forEach((x,i)=>x.textContent=d[i]);const n=d.join('');
+  el.querySelector('#cnum').textContent=n;el.querySelector('#csym').textContent='-'+b.map(r=>r.map((v,j)=>v?R[j]:'-').join('')).join('');el.querySelector('#ccmd').textContent='chmod '+n+' file';
+  const w=el.querySelector('#cwarn');w.innerHTML=b[2][1]?`<span style="color:${C.r}">⚠️ anyone can change this file!</span>`:n==='600'?`<span style="color:${C.g}">🔑 perfect for secrets and SSH keys</span>`:n==='755'?`<span style="color:${C.g}">✅ classic for scripts and folders</span>`:n==='644'?`<span style="color:${C.g}">✅ classic for normal files</span>`:''};
+ el.querySelectorAll('.cb').forEach(x=>x.onclick=()=>{b[x.dataset.i][x.dataset.j]^=1;u()});el.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{b=[...x.dataset.p].map(c=>V.map(v=>+c&v?1:0));u()});u()};
+
+VIZ.proc=el=>{const P0=[[1,'systemd','0.1','root',0],[812,'sshd','0.0','root',0],[1203,'nginx','1.2','www-data',0],[2207,'python app.py','23.5','sam',0],[3141,'stuck-backup.sh','98.0','sam',1]];let P=P0.map(p=>[...p]);
+ el.innerHTML=`<div style="overflow:auto"><table id="pt"></table></div><pre id="plog" style="margin-top:10px;min-height:60px"></pre><div class="btns" style="margin-top:8px"><button id="prs">🔄 Reset processes</button></div>`;const t=el.querySelector('#pt'),lg=el.querySelector('#plog');const log=s=>{lg.textContent=(s+'\n'+lg.textContent).split('\n').slice(0,4).join('\n')};
+ const draw=()=>{t.innerHTML=`<tr><th>PID</th><th>USER</th><th>%CPU</th><th>COMMAND</th><th>send signal</th></tr>`+P.map((p,i)=>`<tr style="transition:.4s"><td><b>${p[0]}</b></td><td>${p[3]}</td><td style="color:${+p[2]>50?C.r:C.k};font-weight:700">${p[2]}</td><td><code>${p[1]}</code></td><td><div class="btns" style="margin:0"><button data-i="${i}" data-s="15">kill (15 TERM)</button><button data-i="${i}" data-s="9">kill -9 (KILL)</button></div></td></tr>`).join('');
+  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.i],s=+b.dataset.s;log(`$ ${s===9?'kill -9':'kill'} ${p[0]}`);
+   if(p[0]===1){log('bash: kill: (1) - Operation not permitted  (PID 1 is the init system, you need root, and you really do not want this)');return}
+   if(p[3]==='root'){log(`bash: kill: (${p[0]}) - Operation not permitted  (owned by root: needs sudo)`);return}
+   if(s===15&&p[4]){log(`${p[1]} is stuck and did not exit. Wait, then try kill -9.`);return}
+   const r=b.closest('tr');r.style.opacity=0;r.style.background=s===9?'#fef2f2':'#f0fdf4';setTimeout(()=>{P=P.filter(x=>x!==p);draw()},450);log(s===9?`💥 ${p[1]} killed instantly (no clean-up)`:`👋 ${p[1]} saved its work and exited cleanly`)})};
+ el.querySelector('#prs').onclick=()=>{P=P0.map(p=>[...p]);draw();log('processes restarted')};draw();log('Tip: python is fine to stop politely. stuck-backup.sh ignores TERM.')};
+
+VIZ.pipe=el=>{const LOG=`10.0.0.5 GET /home 200
+10.0.0.7 GET /login 500
+10.0.0.5 GET /cart 200
+10.0.0.9 POST /pay 500
+10.0.0.7 GET /login 500
+10.0.0.2 GET /home 404
+10.0.0.7 POST /pay 500
+10.0.0.5 GET /home 200`.split('\n');
+ const PR=['cat access.log | grep 500 | awk \'{print $1}\' | sort | uniq -c | sort -rn','cat access.log | grep -v 200 | wc -l','cat access.log | awk \'{print $3}\' | sort | uniq -c','cat access.log | grep GET | head -n 3'];
+ el.innerHTML=`<div class="btns">${PR.map((p,i)=>`<button data-i="${i}">Preset ${i+1}</button>`).join('')}</div><input id="pin" spellcheck="false" style="width:100%;font:13px ui-monospace,Menlo,monospace;padding:10px;border:2px solid ${C.a};border-radius:10px"><div class="cap">Tools: cat, grep [-v] [-i] word, awk '{print $N}', sort [-r] [-n], uniq -c, head -n N, tail -n N, wc -l</div><div id="pst" style="display:flex;gap:6px;overflow:auto;margin-top:10px;padding-bottom:6px"></div>`;
+ const inp=el.querySelector('#pin'),st=el.querySelector('#pst');const es=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const ex=(cmd,d)=>{const a=cmd.trim().match(/'[^']*'|"[^"]*"|\S+/g)||[],c=a[0],f=a.slice(1).filter(x=>/^-/.test(x)).join(''),r=a.slice(1).filter(x=>!/^-/.test(x)).map(x=>x.replace(/^['"]|['"]$/g,''));
+  if(c==='cat')return r[0]==='access.log'?LOG.slice():['cat: '+(r[0]||'?')+': No such file'];
+  if(c==='grep'){const w=r[0]||'',ic=f.includes('i'),m=l=>(ic?l.toLowerCase().includes(w.toLowerCase()):l.includes(w));return d.filter(l=>f.includes('v')?!m(l):m(l))}
+  if(c==='awk'){const m=(r[0]||'').match(/print \$(\d+)/);if(!m)return ['awk: try \'{print $1}\''];const n=+m[1];return d.map(l=>n?(l.trim().split(/\s+/)[n-1]||''):l)}
+  if(c==='sort'){const o=d.slice().sort((x,y)=>f.includes('n')?parseFloat(x)-parseFloat(y):x<y?-1:x>y?1:0);return f.includes('r')?o.reverse():o}
+  if(c==='uniq'){const o=[];d.forEach(l=>{const L2=o[o.length-1];if(L2&&L2[1]===l)L2[0]++;else o.push([1,l])});return o.map(([n,l])=>f.includes('c')?String(n).padStart(7)+' '+l:l)}
+  if(c==='head'||c==='tail'){const n=+(r[0]||10);return c==='head'?d.slice(0,n):d.slice(-n)}
+  if(c==='wc')return [String(d.length)];return ['bash: '+c+': not in this playground']};
+ const run=()=>{let d=[];const parts=inp.value.split('|');st.innerHTML='';parts.forEach((p,i)=>{d=ex(p,d);if(i)st.insertAdjacentHTML('beforeend',`<div style="align-self:center;font-weight:800;color:${C.a};font-size:20px">|</div>`);st.insertAdjacentHTML('beforeend',`<div style="flex:0 0 auto;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg)"><div style="font:800 12px ui-monospace,Menlo,monospace;color:${C.a};margin-bottom:4px">${es(p.trim())}</div><pre style="background:#fff;color:${C.k};padding:6px;font-size:11.5px;margin:0">${es(d.join('\n'))||'(empty)'}</pre><div style="font-size:11px;color:${C.m};margin-top:2px">${d.length} lines</div></div>`)})};
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inp.value=PR[+b.dataset.i];el.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b));run()});inp.oninput=run;inp.value=PR[0];el.querySelector('[data-i]').classList.add('on');run()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['What is the kernel?','The core of the OS that controls CPU, memory, disks and devices'],['What is the shell?','The program that reads your commands (bash, zsh)'],['What does / mean?','The root of the whole filesystem tree'],['Where do config files live?','/etc'],['Where do logs usually live?','/var/log'],['What is ~ ?','Your home folder, e.g. /home/sam'],['pwd','Print working directory: where am I?'],['ls -la','List all files, including hidden, in long form'],['cd ..','Go up to the parent folder'],['rm -r folder','Delete a folder and everything in it (no undo!)'],['r w x values','r=4, w=2, x=1'],['chmod 755 means','rwx for owner, r-x for group and others'],['chmod 600 is for...','Secrets and SSH private keys: only owner reads/writes'],['sudo','Run one command as root (admin)'],['kill vs kill -9','15 TERM asks politely; 9 KILL forces, no clean-up'],['Ctrl+C sends...','SIGINT (2)'],['What does | do?','Sends output of one command into the next'],['> vs >>','> overwrites a file, >> appends'],['2>&1','Send errors to the same place as normal output'],['grep','Find lines that match text'],['awk \'{print $1}\'','Print the first column of each line'],['systemctl enable','Start a service automatically at boot'],['journalctl -u nginx -f','Follow the live logs of the nginx service'],['Which SSH key goes to the server?','Only the public key (.pub)'],['What is PATH?','List of folders the shell searches for commands']];
+const Q=[['Q1','You type ls. Who actually reads the disk?',['The shell','The kernel','The terminal window','The keyboard'],1,'The shell asks; the kernel talks to the hardware.'],
+['Q2','Where would you look for the nginx configuration?',['/home/nginx','/etc/nginx','/tmp/nginx','/proc/nginx'],1,'/etc holds system configuration.'],
+['Q3','You are in /home/sam/projects. Where does cd .. take you?',['/','/home','/home/sam','/projects'],2,'.. is the parent folder.'],
+['Q4','A script shows -rw-r--r--. Why will ./deploy.sh fail?',['It is too big','No execute (x) bit','Wrong folder','It is hidden'],1,'Add execute: chmod +x deploy.sh (or chmod 755).'],
+['Q5','What permissions does chmod 640 give?',['rw- r-- ---','rwx r-x ---','rw- rw- r--','r-- r-- ---'],0,'6=rw, 4=r, 0=none.'],
+['Q6','A program will not stop with kill 4242. What next?',['Reboot right away','kill -9 4242','rm the program','chmod 000'],1,'SIGKILL (9) cannot be ignored, use it as a last resort.'],
+['Q7','Which command appends a line to log.txt?',['echo hi > log.txt','echo hi >> log.txt','echo hi | log.txt','echo hi < log.txt'],1,'>> appends; > would overwrite the whole file.'],
+['Q8','How do you count lines that contain ERROR in app.log?',['grep ERROR app.log | wc -l','cat ERROR | app.log','find ERROR app.log','awk ERROR | wc'],0,'grep filters lines, wc -l counts them.'],
+['Q9','You want nginx to start automatically after a reboot.',['systemctl start nginx','systemctl enable nginx','journalctl nginx','apt install boot'],1,'enable = at boot. start = right now. Often you do both.'],
+['Q10','How do you see the recent logs of the sshd service?',['cat sshd','journalctl -u sshd','ls /sshd','ps sshd'],1,'journalctl -u <unit> shows logs for one systemd service.'],
+['Q11','Which file do you NEVER copy to a server?',['id_ed25519.pub','id_ed25519 (private key)','authorized_keys','known_hosts'],1,'The private key stays on your laptop. Only .pub is shared.'],
+['Q12','You installed a tool in ~/bin but typing its name says “command not found”.',['Delete ~/bin','Add ~/bin to PATH','chmod 777 /','Reboot'],1,'export PATH="$HOME/bin:$PATH" (and add it to ~/.bashrc).'],
+['Q13','Which package manager does Ubuntu use?',['dnf','apt','brew','pip'],1,'Debian and Ubuntu use apt; Fedora, RHEL and Amazon Linux 2023 use dnf.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 2 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

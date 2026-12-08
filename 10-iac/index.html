@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 10 · Infrastructure as Code · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🏗️ Chapter 10<small>Infrastructure as Code</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Infrastructure as Code</h1>
+    <div class="v">Write your infrastructure down once, build it the same way forever.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'why',g:'🧱 The big idea',t:'Clicking vs code',v:'Write your servers down as code, then a robot builds them the same way every time.',e:'Building a LEGO set from memory gives a different castle each time. Following the instruction booklet gives the same castle every time. IaC is the booklet.',b:[
+ {t:'vs',h:'Two ways to build a cloud',a:['🖱️ ClickOps (console)','Fast for one try','Nobody remembers the 40 clicks','Dev, test and prod drift apart','No review, no history','Rebuild after a disaster = panic'],b:['📄 Infrastructure as Code','Text files in git','Same result every run','Pull request review before change','Full history: who, what, when','Rebuild = one command']},
+ {t:'viz',h:'Try it: build 3 environments',id:'snow'},
+ {t:'tiles',h:'What IaC gives you',i:[['🔁','Repeatable','same code, same infra'],['👀','Reviewable','changes go through PRs'],['⏪','Reversible','git revert the change'],['📜','Documented','the code IS the docs'],['🚀','Fast','new env in minutes'],['🧪','Testable','plan before you apply']]},
+ {t:'pin',x:'If you built it by clicking, you cannot rebuild it reliably. If it is code, you can.'}]},
+{id:'decl',g:'🧠 Core ideas',t:'Declarative vs imperative, and idempotency',v:'Declarative = describe the end result. Idempotent = running it twice changes nothing the second time.',e:'Imperative is telling a taxi driver every turn. Declarative is just saying the address. Idempotent is a light switch labelled ON: pressing ON again keeps it on.',b:[
+ {t:'vs',h:'How do you say it?',a:['🧭 Imperative (HOW)','"create 3 servers"','You list the steps','Run twice = 6 servers 😱','Example: a bash script of aws commands'],b:['🎯 Declarative (WHAT)','"I want 3 servers"','Tool works out the steps','Run twice = still 3 ✅','Example: Terraform, CloudFormation']},
+ {t:'viz',h:'Press the buttons many times',id:'idem'},
+ {t:'flow',h:'How a declarative tool thinks',n:1,i:[['📄','Desired','what your code says'],['☁️','Actual','what exists now'],['🔍','Diff','what is different'],['🛠️','Change','only the difference'],['✅','Match','desired = actual']]},
+ {t:'pin',x:'Idempotent means safe to re-run. That is why IaC tools can run in a pipeline every day.'}]},
+{id:'tf',g:'🟪 Terraform',t:'Terraform: providers, resources, variables, outputs',v:'You write .tf files. Terraform plans the change, you approve, it applies.',e:'Terraform is a builder robot. Providers are its toolboxes (one for AWS, one for GitHub...). Resources are the things you ask it to build.',b:[
+ {t:'tiles',h:'The 4 building blocks',i:[['🧰','provider','plugin that talks to an API (aws, azurerm, google, github)'],['🧱','resource','one thing to create: a bucket, a server'],['🎛️','variable','an input you can change per environment'],['📤','output','a value printed after apply (an IP, a URL)']]},
+ {t:'code',h:'main.tf: a tiny but real example',x:'terraform {\n  required_providers {\n    aws = { source = "hashicorp/aws", version = "~> 5.0" }\n  }\n}\n\nprovider "aws" { region = var.region }\n\nvariable "region"  { default = "eu-west-1" }\nvariable "env"     { default = "dev" }\n\nresource "aws_s3_bucket" "site" {\n  bucket = "my-site-${var.env}-12345"\n  tags   = { Env = var.env }\n}\n\noutput "bucket_name" { value = aws_s3_bucket.site.bucket }'},
+ {t:'flow',h:'The workflow',n:1,i:[['📥','init','download providers'],['🧹','fmt / validate','tidy + check syntax'],['🔍','plan','preview + ~ -'],['🚀','apply','make it real'],['💣','destroy','delete it all']]},
+ {t:'viz',h:'Fake terminal: type terraform commands',id:'tfterm'},
+ {t:'table',h:'Reading a plan',hd:['Symbol','Means','Danger?'],r:[['+','create','safe'],['~','update in place','usually safe'],['-/+','destroy then re-create (replace)','⚠️ data can be lost'],['-','destroy','⚠️ check twice']]},
+ {t:'pin',x:'Always read the plan before you type yes. The plan is your safety net.'}]},
+{id:'state',g:'🟪 Terraform',t:'State, remote state + locking, modules and drift',v:'State is Terraform\'s memory of what it built. Share it remotely, lock it, and watch for drift.',e:'State is the shopping receipt. Without it Terraform forgets what it already bought. A lock is a "bathroom occupied" sign so two people do not change it at once.',b:[
+ {t:'flow',h:'Three things Terraform compares',i:[['📄','Code','*.tf (what you want)'],['🧾','State','terraform.tfstate (what it remembers)'],['☁️','Real world','what really exists in the cloud']]},
+ {t:'viz',h:'Drift and locking simulator',id:'state'},
+ {t:'vs',h:'Where does state live?',a:['💻 Local state','terraform.tfstate on your laptop','Lost laptop = lost memory','Teammates cannot share it','Fine for learning only'],b:['☁️ Remote state','S3 bucket (or HCP Terraform)','Versioned + encrypted','Whole team + CI share it','Locking stops double applies']},
+ {t:'code',h:'Remote state on S3 with locking',x:'terraform {\n  backend "s3" {\n    bucket       = "my-tf-state-12345"\n    key          = "dev/terraform.tfstate"\n    region       = "eu-west-1"\n    encrypt      = true\n    use_lockfile = true   # S3 native lock (Terraform 1.11+)\n    # older setups: dynamodb_table = "tf-locks"\n  }\n}'},
+ {t:'cols',h:'Modules = reusable LEGO kits',i:[['📦 What','A folder of .tf files with inputs (variables) and outputs','Write a "vpc" module once, use it in dev, test, prod'],['🔌 How','module "net" {','  source = "./modules/vpc"','  cidr   = "10.0.0.0/16"','}'],['🌍 Registry','registry.terraform.io has ready-made modules','e.g. terraform-aws-modules/vpc/aws']]},
+ {t:'tiles',h:'State golden rules',i:[['🙅','Never edit by hand','use terraform state commands'],['🔒','It holds secrets','encrypt it, never commit it to git'],['🗂️','One state per env','dev and prod separate'],['🕵️','Drift','someone clicked in the console; plan shows it']]},
+ {t:'pin',x:'Add *.tfstate and .terraform/ to .gitignore. Commit .terraform.lock.hcl (provider versions).'}]},
+{id:'ansible',g:'🅰️ Ansible',t:'Ansible: inventory, playbooks, tasks, modules, roles',v:'Ansible logs into your servers over SSH and makes them look the way your YAML playbook says.',e:'Ansible is a teacher reading a checklist to a whole class at once: "everyone install nginx, everyone start it". Students who already did it just say "done".',b:[
+ {t:'flow',h:'Agentless: nothing to install on the servers',i:[['💻','Control node','your laptop / CI with Ansible'],['📋','Inventory','list of hosts'],['🔑','SSH','plain SSH + Python on target'],['🖥️','Managed nodes','web1, web2, db1']]},
+ {t:'tiles',h:'The vocabulary',i:[['📋','Inventory','which hosts, in which groups'],['📜','Playbook','YAML file of plays'],['🎬','Play','hosts + list of tasks'],['✅','Task','one call of a module'],['🧩','Module','apt, copy, service, user, template...'],['🎒','Role','reusable folder of tasks, templates, vars'],['🔔','Handler','runs only when notified, e.g. restart nginx']]},
+ {t:'code',h:'inventory.ini + site.yml',x:'# inventory.ini\n[web]\nweb1 ansible_host=10.0.1.10\nweb2 ansible_host=10.0.1.11\n\n# site.yml\n- name: Web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Install nginx\n      ansible.builtin.apt: { name: nginx, state: present, update_cache: true }\n    - name: Copy homepage\n      ansible.builtin.copy: { src: index.html, dest: /var/www/html/index.html }\n    - name: Start nginx\n      ansible.builtin.service: { name: nginx, state: started, enabled: true }\n\n# run it\nansible-playbook -i inventory.ini site.yml'},
+ {t:'viz',h:'Run the playbook (then run it again)',id:'ansible'},
+ {t:'pin',x:'Second run shows changed=0. That is idempotency you can see.'}]},
+{id:'tools',g:'🗺️ The landscape',t:'Provisioning vs config management, CloudFormation, CDK, OpenTofu',v:'Provision the boxes (Terraform, CloudFormation), then configure what is inside them (Ansible).',e:'Provisioning is building the house. Config management is putting the furniture in and painting the walls.',b:[
+ {t:'fork',h:'Which job are you doing?',q:'What do you need?',l:['🏗️ Provisioning','Create cloud resources','VPC, EC2, S3, RDS, IAM','Terraform, OpenTofu, CloudFormation, CDK, Pulumi'],r:['🔧 Configuration management','Set up inside a server','packages, files, users, services','Ansible, Chef, Puppet, Salt']},
+ {t:'flow',h:'AWS CDK: real code in, CloudFormation out',n:1,i:[['🧑‍💻','Code','TypeScript / Python / Java'],['⚙️','cdk synth','makes a CloudFormation template'],['📄','Template','JSON / YAML'],['☁️','cdk deploy','CloudFormation builds a stack']]},
+ {t:'code',h:'CDK in TypeScript (one bucket)',x:'import * as cdk from "aws-cdk-lib";\nimport * as s3 from "aws-cdk-lib/aws-s3";\n\nexport class SiteStack extends cdk.Stack {\n  constructor(scope: cdk.App, id: string) {\n    super(scope, id);\n    new s3.Bucket(this, "Site", { versioned: true });\n  }\n}'},
+ {t:'table',h:'Tool map',hd:['Tool','Style','Language','Works with','State kept by'],r:[['Terraform','declarative','HCL','any cloud (providers)','state file'],['OpenTofu','declarative','HCL','open source fork of Terraform (Linux Foundation)','state file'],['CloudFormation','declarative','YAML / JSON','AWS only','AWS (stacks)'],['AWS CDK','code that makes declarative','TS, Python, Java, C#, Go','AWS (via CloudFormation)','AWS (stacks)'],['Ansible','mostly procedural tasks, idempotent modules','YAML','servers over SSH, cloud APIs','no state file']]},
+ {t:'bigs',h:'Quick facts',i:[['2023','OpenTofu','forked after Terraform changed licence to BSL'],['1','CDK','extra step: synth to CloudFormation'],['0','agents','needed by Ansible on target hosts']]},
+ {t:'pin',x:'Beginner path: learn Terraform first (works everywhere), then Ansible. CDK if your team is all-in on AWS.'}]},
+{id:'cmds',g:'⚡ Cheat sheet',t:'Commands cheat sheet',v:'The commands you will actually type.',e:'Like the buttons on a TV remote: you only need a few of them every day.',b:[
+ {t:'table',h:'Terraform / OpenTofu (swap terraform for tofu)',hd:['Command','Does'],r:[['terraform init','download providers, set up backend'],['terraform fmt','format code nicely'],['terraform validate','check syntax'],['terraform plan','preview changes'],['terraform plan -out=tfplan','save the plan'],['terraform apply tfplan','apply exactly that plan'],['terraform destroy','delete everything in this state'],['terraform output','print outputs'],['terraform state list','list what state tracks'],['terraform import ADDR ID','adopt a resource built by hand'],['terraform plan -var="env=prod"','pass a variable']]},
+ {t:'table',h:'Ansible',hd:['Command','Does'],r:[['ansible all -i inv.ini -m ping','can I reach every host?'],['ansible-playbook -i inv.ini site.yml','run a playbook'],['ansible-playbook site.yml --check --diff','dry run, show changes'],['ansible-playbook site.yml --limit web1','only one host'],['ansible-galaxy role init myrole','scaffold a role'],['ansible-vault encrypt secrets.yml','encrypt a vars file']]},
+ {t:'table',h:'AWS CDK / CloudFormation',hd:['Command','Does'],r:[['cdk init app --language typescript','new CDK project'],['cdk bootstrap','one-time setup per account/region'],['cdk synth','print the CloudFormation template'],['cdk diff','preview changes'],['cdk deploy','deploy the stack'],['aws cloudformation deploy --template-file t.yml --stack-name s','deploy plain CloudFormation']]}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'Mostly free. Start with the official Terraform tutorials.',e:'A good map beats wandering around. These are the best maps.',b:[
+ {t:'tiles',h:'Pick one, finish it',i:[['🟪','Terraform tutorials','<a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener">developer.hashicorp.com/terraform/tutorials</a> · free · official hands-on, AWS track'],['🅰️','Ansible docs','<a href="https://docs.ansible.com" target="_blank" rel="noopener">docs.ansible.com</a> · free · Getting started + module index'],['📗','Ansible for DevOps (Jeff Geerling)','<a href="https://www.ansiblefordevops.com" target="_blank" rel="noopener">ansiblefordevops.com</a> · 💲 book (examples free on GitHub) · best Ansible book'],['🧪','CDK Workshop','<a href="https://cdkworkshop.com" target="_blank" rel="noopener">cdkworkshop.com</a> · free · build a CDK app step by step'],['🌱','OpenTofu','<a href="https://opentofu.org" target="_blank" rel="noopener">opentofu.org</a> · free · open source Terraform, docs + intro']]},
+ {t:'pin',x:'Do one tutorial end to end (init, plan, apply, destroy) before reading anything else.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: Terraform a website bucket, then Ansible a web server',v:'Two short builds that touch every idea in this chapter.',e:'First you build the shelf, then you put the books on it.',b:[
+ {t:'steps',h:'Project 1: S3 bucket with Terraform (45 min)',k:'c10-tf',i:[['Install Terraform (or OpenTofu) and the AWS CLI','terraform -version · aws sts get-caller-identity (use a sandbox account, set a budget alarm)'],['Make a folder with main.tf','provider aws + variable env + resource aws_s3_bucket + output bucket_name (copy lesson 3)'],['terraform init and terraform fmt','see .terraform/ and .terraform.lock.hcl appear'],['terraform plan','read the + lines: 1 to add'],['terraform apply','type yes, then check the bucket in the console'],['Run terraform plan again','"No changes" = idempotent ✅'],['Cause drift: add a tag in the console, run plan','Terraform shows ~ and wants to remove it; apply fixes drift'],['Change env to "test" with -var and plan','see -/+ replace because the bucket name changes'],['✅ Done when','you ran terraform destroy and the bucket is gone, and your code is in git with *.tfstate ignored']]},
+ {t:'steps',h:'Project 2: nginx with Ansible (45 min)',k:'c10-ans',i:[['Start a Linux VM or container you can SSH into','multipass launch, a free-tier EC2, or a local VM'],['pip install ansible (or brew install ansible)','ansible --version'],['Write inventory.ini with the host under [web]','add ansible_user and your SSH key'],['ansible all -i inventory.ini -m ping','expect "pong"'],['Write site.yml (apt nginx, copy index.html, service started)','copy from lesson 5'],['Run ansible-playbook, then run it again','first: changed=3 · second: changed=0'],['Turn it into a role','ansible-galaxy role init web, move tasks to roles/web/tasks/main.yml'],['✅ Done when','curl http://HOST shows your page and a re-run reports changed=0']]},
+ {t:'tiles',h:'Stretch goals',i:[['☁️','Remote state','S3 backend with use_lockfile = true'],['📦','Write a module','modules/site with inputs and outputs'],['🔁','Terraform + Ansible','output the EC2 IP, feed it to the inventory'],['🌱','Swap to OpenTofu','tofu init && tofu plan on the same code'],['🧪','CDK version','same bucket in CDK, compare with cdk synth'],['🤖','CI','terraform fmt -check and plan in GitHub Actions']]},
+ {t:'pin',x:'Always finish with destroy on practice accounts. A forgotten resource is a surprise bill.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const css10=s=>{const e=document.createElement('style');e.textContent=s;document.head.appendChild(e)};
+css10(`.tile small a{word-break:break-all}.term{background:#111118;color:#e5e7eb;border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;height:240px;overflow:auto;white-space:pre-wrap}
+.term .g{color:#34d399}.term .r{color:#f87171}.term .y{color:#fbbf24}.term .c{color:#67e8f9}.term .m{color:#9ca3af}
+.tin{display:flex;gap:8px;margin-top:8px}.tin input{flex:1;font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.v10g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.v10b{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;min-height:120px}
+.v10b h5{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:8px}
+.srv{display:inline-flex;flex-direction:column;align-items:center;margin:4px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);font-size:11.5px;font-weight:700;min-width:64px;transition:.3s}
+.srv span{font-size:24px}.srv.bad{border-color:var(--bad);background:#fef2f2}.srv.ok{border-color:var(--good);background:#f0fdf4}
+.hosts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.host{border:1px solid var(--line);border-radius:12px;padding:10px}.host h5{font-size:14px;margin-bottom:6px}
+.tk{font-size:12.5px;padding:3px 8px;border-radius:7px;margin:3px 0;background:var(--bg);display:flex;justify-content:space-between}.tk.ok{background:#f0fdf4;color:#065f46}.tk.ch{background:#fffbeb;color:#92400e}
+@media(max-width:640px){.hosts{grid-template-columns:1fr}}`);
+
+VIZ.snow=el=>{const envs=['dev','test','prod'];let mode='click',run=0;
+ el.innerHTML=`<div class="btns"><button class="on" data-m="click">🖱️ Build by clicking</button><button data-m="code">📄 Build from code</button><button data-b>🔨 Build all 3 again</button></div><div class="v10g"></div><div class="cap"></div>`;
+ const g=el.querySelector('.v10g'),cap=el.querySelector('.cap'),bs=el.querySelectorAll('[data-m]');
+ const opts={size:['t3.micro','t3.small','t2.micro'],port:['22, 80','80','22, 80, 8080'],os:['Ubuntu 22.04','Ubuntu 24.04','Amazon Linux']};
+ const draw=()=>{run++;const rows=envs.map((e,i)=>{const pick=k=>mode==='code'?opts[k][0]:opts[k][(i*7+run*3+k.length)%3];return{e,size:pick('size'),port:pick('port'),os:pick('os')}});
+  const same=k=>rows.every(r=>r[k]===rows[0][k]);
+  g.innerHTML=rows.map(r=>`<div class="v10b"><h5>🌍 ${r.e}</h5>${['size','os','port'].map(k=>`<div class="srv ${same(k)?'ok':'bad'}" style="display:flex;flex-direction:row;gap:8px;justify-content:space-between;margin:4px 0"><b>${k==='port'?'open ports':k}</b><span style="font-size:12px">${r[k]}</span></div>`).join('')}</div>`).join('');
+  const diff=['size','os','port'].filter(k=>!same(k)).length;
+  cap.innerHTML=diff?`😬 ${diff} of 3 settings differ between environments. "Works in test, breaks in prod" starts here.`:'✅ All 3 environments are identical, every single rebuild.'};
+ bs.forEach(b=>b.onclick=()=>{mode=b.dataset.m;bs.forEach(x=>x.classList.toggle('on',x===b));draw()});
+ el.querySelector('[data-b]').onclick=draw;draw()};
+
+VIZ.idem=el=>{let imp=0,dec=0;const want=3;
+ el.innerHTML=`<div class="v10g"><div class="v10b"><h5>🧭 Imperative script</h5><pre style="margin-bottom:8px">for i in 1 2 3; do\n  aws ec2 run-instances ...\ndone</pre><div class="btns"><button data-i>▶ Run script</button></div><div class="box"></div><div class="cap"></div></div>
+ <div class="v10b"><h5>🎯 Declarative (Terraform)</h5><pre style="margin-bottom:8px">resource "aws_instance" "web" {\n  count = 3\n}</pre><div class="btns"><button data-d>▶ terraform apply</button><button data-k>💥 Delete one by hand</button></div><div class="box"></div><div class="cap"></div></div></div>`;
+ const [bi,bd]=el.querySelectorAll('.box'),[ci,cd]=el.querySelectorAll('.v10b .cap');
+ const sv=(n,cls)=>Array.from({length:n},(_,i)=>`<div class="srv ${cls(i)}"><span>🖥️</span>web-${i+1}</div>`).join('')||'<div class="cap">no servers yet</div>';
+ const up=(msgI,msgD)=>{bi.innerHTML=sv(imp,i=>i<want?'ok':'bad');bd.innerHTML=sv(dec,()=>'ok');ci.textContent=msgI;cd.textContent=msgD};
+ el.querySelector('[data-i]').onclick=()=>{imp+=3;up(imp>want?`😱 ${imp} servers. Each run ADDS 3. Bill goes up.`:'3 servers. Now press Run again...',cd.textContent)};
+ el.querySelector('[data-d]').onclick=()=>{const add=want-dec;dec=want;up(ci.textContent,add?`Plan: ${add} to add. Now ${dec} servers.`:'No changes. Your infrastructure matches the configuration. ✅')};
+ el.querySelector('[data-k]').onclick=()=>{if(dec>0){dec--;up(ci.textContent,`Drift! Only ${dec} left. Apply will add exactly ${want-dec}.`)}};
+ up('Press Run a few times.','Press apply a few times.')};
+
+VIZ.tfterm=el=>{let inited=false,cloud={},count=1,web=true;
+ el.innerHTML=`<div class="v10g" style="grid-template-columns:1fr 1.4fr"><div class="v10b"><h5>✏️ Your main.tf</h5><div class="sl" style="justify-content:flex-start;flex-direction:column;gap:10px"><label>count of aws_instance.web: <b class="cn">1</b><br><input type="range" min="0" max="4" value="1"></label><label><input type="checkbox" checked style="width:auto"> aws_s3_bucket.logs</label></div><h5 style="margin-top:12px">☁️ Real AWS account</h5><div class="cl"></div></div>
+ <div><div class="term"></div><div class="tin"><input placeholder="type: terraform init" spellcheck="false"><button class="tg">Enter</button></div><div class="btns" style="margin-top:8px">${['init','plan','apply','destroy','state list','output'].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div></div></div>`;
+ const T=el.querySelector('.term'),I=el.querySelector('.tin input'),R=el.querySelector('input[type=range]'),K=el.querySelector('input[type=checkbox]'),cl=el.querySelector('.cl');
+ const p=(s,c='')=>{T.innerHTML+=`<span class="${c}">${s}</span>\n`;T.scrollTop=1e5};
+ const want=()=>{const w={};for(let i=0;i<count;i++)w['aws_instance.web['+i+']']='🖥️';if(web)w['aws_s3_bucket.logs']='🪣';return w};
+ const diff=()=>{const w=want(),a=Object.keys(w).filter(k=>!cloud[k]),d=Object.keys(cloud).filter(k=>!w[k]);return{a,d}};
+ const showC=()=>{const k=Object.keys(cloud);cl.innerHTML=k.length?k.map(n=>`<div class="srv ok"><span>${cloud[n]}</span>${n.replace('aws_','')}</div>`).join(''):'<div class="cap">empty</div>'};
+ const run=cmd=>{cmd=cmd.trim().replace(/^(terraform|tofu)\s+/,'');p('$ terraform '+cmd,'c');
+  if(cmd==='init'){inited=true;p('Initializing provider plugins...\n- Installing hashicorp/aws v5.x...','m');p('Terraform has been successfully initialized!','g');return}
+  if(!inited){p('Error: Inconsistent dependency lock file. Run "terraform init" first.','r');return}
+  if(cmd==='plan'||cmd==='apply'||cmd==='apply -auto-approve'){const{a,d}=diff();a.forEach(k=>p('  + '+k,'g'));d.forEach(k=>p('  - '+k,'r'));
+   if(!a.length&&!d.length){p('No changes. Your infrastructure matches the configuration.','g');return}
+   p(`Plan: ${a.length} to add, 0 to change, ${d.length} to destroy.`,'y');
+   if(cmd.startsWith('apply')){a.forEach(k=>cloud[k]=want()[k]);d.forEach(k=>delete cloud[k]);showC();p(`Apply complete! Resources: ${a.length} added, 0 changed, ${d.length} destroyed.`,'g')}else p('Run "terraform apply" to make these changes.','m');return}
+  if(cmd==='destroy'){const k=Object.keys(cloud);k.forEach(x=>p('  - '+x,'r'));cloud={};showC();p(`Destroy complete! Resources: ${k.length} destroyed.`,'g');return}
+  if(cmd==='state list'){const k=Object.keys(cloud);p(k.length?k.join('\n'):'(state is empty)');return}
+  if(cmd==='output'){p(Object.keys(cloud).length?'bucket_name = "logs-dev-12345"':'No outputs found.');return}
+  if(cmd==='fmt'||cmd==='validate'){p(cmd==='fmt'?'main.tf':'Success! The configuration is valid.','g');return}
+  p('Try: init, plan, apply, destroy, state list, output','y')};
+ R.oninput=()=>{count=+R.value;el.querySelector('.cn').textContent=count};K.onchange=()=>web=K.checked;
+ I.onkeydown=e=>{if(e.key==='Enter'&&I.value){run(I.value);I.value=''}};el.querySelector('.tin button').onclick=()=>{if(I.value){run(I.value);I.value=''}};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
+ p('# Start with init. Then plan, apply. Move the slider and plan again.','m');showC()};
+
+VIZ.state=el=>{let code='t3.micro',state='t3.micro',real='t3.micro',lock=true,log=[];
+ el.innerHTML=`<div class="v10g"><div class="v10b"><h5>📄 Code</h5><div class="x0"></div></div><div class="v10b"><h5>🧾 State</h5><div class="x1"></div></div><div class="v10b"><h5>☁️ Real AWS</h5><div class="x2"></div></div></div>
+ <div class="btns" style="margin-top:10px"><button data-a="click">🖱️ Someone changes it in the console</button><button data-a="edit">✏️ Edit code to t3.small</button><button data-a="plan">🔍 plan</button><button data-a="apply">🚀 apply</button></div>
+ <div class="v10b" style="margin-top:6px"><h5>🔒 Two people apply at the same time</h5><div class="btns"><button data-a="lock" class="on">Lock: ON</button><button data-a="race">👩‍💻👨‍💻 Both run apply</button></div><div class="lk cap" style="text-align:left"></div></div><div class="msg cap"></div>`;
+ const box=(v,ok)=>`<div class="srv ${ok?'ok':'bad'}" style="display:flex"><span>🖥️</span>instance_type<br>${v}</div>`;
+ const m=el.querySelector('.msg'),lk=el.querySelector('.lk');
+ const show=t=>{el.querySelector('.x0').innerHTML=box(code,code===real);el.querySelector('.x1').innerHTML=box(state,state===real);el.querySelector('.x2').innerHTML=box(real,real===code);if(t)m.textContent=t};
+ el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+  if(a==='click'){real='m5.large';show('🕵️ Drift: the real server no longer matches code or state. Nobody reviewed this change.')}
+  if(a==='edit'){code='t3.small';show('Code changed. Real world has not changed yet. Run plan.')}
+  if(a==='plan'){state=real;show(code===real?'No changes. ✅':`Refreshed state from AWS. Plan: ~ instance_type "${real}" -> "${code}" (1 to change)`)}
+  if(a==='apply'){real=state=code;show('Apply complete! Code = state = real. Drift fixed. ✅')}
+  if(a==='lock'){lock=!lock;b.textContent='Lock: '+(lock?'ON':'OFF');b.classList.toggle('on',lock);lk.textContent=''}
+  if(a==='race')lk.innerHTML=lock?'👩‍💻 Ana: Acquiring state lock... OK, applying.<br>👨‍💻 Ben: <b style="color:var(--bad)">Error acquiring the state lock</b> (held by Ana). Ben waits, then runs plan again. ✅ State stays safe.':'👩‍💻 Ana writes state... 👨‍💻 Ben writes state at the same time...<br><b style="color:var(--bad)">💥 One write overwrites the other. State is corrupted or loses resources.</b>'});
+ show('Try: console change → plan → apply.')};
+
+VIZ.ansible=el=>{const H=['web1','web2','web3'],tasks=['Gathering Facts','Install nginx','Copy homepage','Start nginx'];let done={},runs=0,busy=false;
+ el.innerHTML=`<div class="btns"><button data-r>▶ ansible-playbook site.yml</button><button data-b>💥 Someone stops nginx on web2</button></div><div class="hosts"></div><pre class="rc" style="margin-top:10px">PLAY RECAP will appear here</pre>`;
+ const hs=el.querySelector('.hosts'),rc=el.querySelector('.rc');
+ hs.innerHTML=H.map(h=>`<div class="host"><h5>🖥️ ${h}</h5>${tasks.map(t=>`<div class="tk"><span>${t}</span><b></b></div>`).join('')}</div>`).join('');
+ el.querySelector('[data-b]').onclick=()=>{if(done.web2)done.web2[3]=false;rc.textContent='nginx stopped on web2. Run the playbook again.'};
+ el.querySelector('[data-r]').onclick=()=>{if(busy)return;busy=true;runs++;const ch={};H.forEach(h=>{ch[h]=0;done[h]=done[h]||[true,false,false,false]});
+  hs.querySelectorAll('.tk').forEach(t=>{t.className='tk';t.lastChild.textContent=''});rc.textContent='running...';
+  tasks.forEach((t,ti)=>setTimeout(()=>{H.forEach((h,hi)=>{const d=hs.children[hi].querySelectorAll('.tk')[ti];const was=done[h][ti];
+    if(ti&&!was){ch[h]++;done[h][ti]=true;d.className='tk ch';d.lastChild.textContent='changed'}else{d.className='tk ok';d.lastChild.textContent='ok'}});
+   if(ti===tasks.length-1){rc.textContent='PLAY RECAP\n'+H.map(h=>`${h.padEnd(8)}: ok=${tasks.length}  changed=${ch[h]}  unreachable=0  failed=0`).join('\n');busy=false}},400+ti*600))};};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['What is Infrastructure as Code?','Describing servers, networks and cloud resources in text files that a tool turns into real infrastructure.'],
+['ClickOps','Building infrastructure by clicking in a web console. Fast once, impossible to repeat exactly.'],
+['Declarative','You describe the end state ("3 servers"). The tool figures out the steps.'],
+['Imperative','You list the steps ("create a server, then another...").'],
+['Idempotent','Running it again changes nothing if the result is already correct.'],
+['Terraform provider','A plugin that lets Terraform talk to one API, e.g. hashicorp/aws.'],
+['Terraform resource','One thing Terraform manages, e.g. aws_s3_bucket.'],
+['variable vs output','variable = input you pass in. output = value printed after apply.'],
+['terraform plan','Shows what would change (+ add, ~ change, - destroy) without changing anything.'],
+['terraform state','A file that maps your code to the real resources Terraform created.'],
+['Why remote state?','So the team and CI share one source of truth, versioned and encrypted, with locking.'],
+['State locking','Stops two applies from writing the same state at the same time.'],
+['Drift','The real infrastructure changed outside of IaC (someone clicked in the console).'],
+['Terraform module','A reusable folder of .tf files with inputs and outputs.'],
+['Ansible inventory','The list of hosts (and groups) Ansible manages.'],
+['Ansible playbook','A YAML file of plays; each play runs tasks on a group of hosts.'],
+['Ansible module','A unit of work a task calls, e.g. apt, copy, service.'],
+['Ansible role','A reusable folder of tasks, handlers, templates and variables.'],
+['Agentless','Ansible needs only SSH and Python on targets, no agent installed.'],
+['Provisioning vs config management','Provisioning creates resources (Terraform). Config management sets up what is inside servers (Ansible).'],
+['AWS CDK','Write infrastructure in a real language; cdk synth produces a CloudFormation template.'],
+['OpenTofu','An open source fork of Terraform, run with the tofu command.']];
+const Q=[
+['Q1','You run the same declarative config twice. What happens the second time?',['It creates everything again','Nothing changes if reality already matches','It deletes everything','It errors out'],1,'Declarative tools are idempotent: no difference means no changes.'],
+['Q2','Which command previews changes without making them?',['terraform apply','terraform init','terraform plan','terraform destroy'],2,'plan shows the diff; apply makes it real.'],
+['Q3','What must you run first in a new Terraform folder?',['terraform plan','terraform init','terraform fmt','terraform output'],1,'init downloads providers and configures the backend.'],
+['Q4','In a plan, what does -/+ mean?',['Update in place','Create only','Destroy and re-create (replace)','Ignore'],2,'Replace: watch out, data on the old resource can be lost.'],
+['Q5','Why store state remotely (e.g. S3) for a team?',['It makes Terraform faster','Shared, versioned, encrypted, and lockable','It is required by HCL','So you can edit it by hand'],1,'Remote state lets everyone and CI see the same truth safely.'],
+['Q6','A teammate changed a security group in the console. This is called...',['Drift','Locking','Provisioning','A module'],0,'Drift = reality no longer matches code; plan reveals it.'],
+['Q7','What does Ansible need on the managed servers?',['An Ansible agent daemon','SSH access and Python','Docker','A Terraform state file'],1,'Ansible is agentless: it connects over SSH.'],
+['Q8','Which Ansible file lists the hosts?',['playbook','role','inventory','handler'],2,'The inventory holds hosts and groups.'],
+['Q9','A playbook run shows changed=0 on the second run. That shows...',['A failure','Idempotency','Drift','Missing hosts'],1,'Nothing needed changing, so nothing changed.'],
+['Q10','Which is mainly a provisioning tool?',['Ansible','Terraform','Puppet','Chef'],1,'Terraform creates cloud resources; the others mainly configure servers.'],
+['Q11','What does cdk synth produce?',['A Docker image','A CloudFormation template','A Terraform state file','An Ansible role'],1,'CDK code synthesizes to CloudFormation, which deploys the stack.'],
+['Q12','Which should NOT be committed to git?',['main.tf','.terraform.lock.hcl','terraform.tfstate','variables.tf'],2,'State can contain secrets and belongs in a remote backend.'],
+['Q13','OpenTofu is...',['A CloudFormation plugin','An open source fork of Terraform','An Ansible role','An AWS service'],1,'Same HCL workflow, run with tofu.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 10 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

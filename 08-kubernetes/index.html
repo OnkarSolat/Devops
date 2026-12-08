@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 8 · Kubernetes · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">☸️ Chapter 8<small>Kubernetes</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Kubernetes</h1>
+    <div class="v">Tell the cluster what you want; it keeps making it true, healing and scaling your containers.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'why',g:'☸️ The big idea',t:'Why orchestration, and how a cluster works',v:'You say WHAT you want. Kubernetes keeps making it true, on many machines, forever.',e:'Docker is one musician. Kubernetes is the orchestra conductor: it tells 100 musicians when to play, and if one gets sick, it finds a replacement.',b:[
+ {t:'vs',h:'One box vs a fleet',a:['🐳 Docker on one server','You start every container by hand','Server dies = app dies','Scaling = SSH and type more commands','You track which box runs what'],b:['☸️ Kubernetes cluster','You declare: "3 copies of web"','Pod dies = a new one appears','Scaling = change one number','The scheduler picks the machines']},
+ {t:'viz',h:'Click a part, or step through kubectl apply',id:'arch'},
+ {t:'cols',h:'Who does what',i:[['🧠 Control plane','kube-apiserver: the front door, every request goes here','etcd: the key-value database of desired + current state','kube-scheduler: picks a node for each new pod','kube-controller-manager: loops that fix differences'],['💪 Worker nodes','kubelet: the node agent, starts pods','kube-proxy: network rules for Services','container runtime: containerd or CRI-O runs containers']]},
+ {t:'pin',x:'Everything is a loop: watch desired state, compare with real state, fix the difference. That is called reconciliation.'}]},
+{id:'obj',g:'📦 Building blocks',t:'Pods, ReplicaSets, Deployments, labels',v:'Pod = smallest unit. ReplicaSet = keep N pods. Deployment = manage ReplicaSets for updates. Labels glue it all together.',e:'A pod is a lunchbox (one or more containers that travel together). A ReplicaSet is a lunch lady who makes sure there are always 3 lunchboxes. A Deployment is her boss who decides the menu.',b:[
+ {t:'flow',h:'Who owns whom',n:1,i:[['📜','Deployment','you write this'],['📋','ReplicaSet','keeps N copies'],['🫛','Pods','1+ containers, shared IP'],['📦','Containers','your image']]},
+ {t:'viz',h:'Self-healing simulator',id:'heal'},
+ {t:'code',h:'YAML anatomy: a Deployment',x:`apiVersion: apps/v1        # which API group/version
+kind: Deployment           # what kind of object
+metadata:
+  name: web                # its name
+  namespace: default
+  labels: {app: web}
+spec:                      # DESIRED state
+  replicas: 3
+  selector:
+    matchLabels: {app: web}   # "I own pods with app=web"
+  template:                # the pod blueprint
+    metadata:
+      labels: {app: web}      # must match the selector
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        ports: [{containerPort: 80}]`},
+ {t:'bigs',h:'Every manifest has 4 top keys',i:[['1','apiVersion','which API (apps/v1)'],['2','kind','Deployment, Service...'],['3','metadata','name, labels'],['4','spec','what you want']]},
+ {t:'tiles',h:'Labels and selectors',i:[['🏷️','Labels','key=value stickers on objects: app=web, env=prod'],['🔎','Selectors','queries over labels: "all pods with app=web"'],['🔗','Used by','ReplicaSets, Services, kubectl get pods -l app=web']]},
+ {t:'pin',x:'You almost never create bare pods. Create a Deployment and let it manage pods for you.'}]},
+{id:'roll',g:'🔄 Change safely',t:'Rolling updates and rollback',v:'A Deployment swaps pods a few at a time and only removes old ones when new ones are Ready. One command rolls back.',e:'Changing the wheels of a moving bus one at a time, so it never stops. If a new wheel is wobbly, you stop and put the old one back.',b:[
+ {t:'viz',h:'Rolling update simulator',id:'roll'},
+ {t:'bigs',h:'The two knobs (defaults)',i:[['25%','maxSurge','extra pods allowed above replicas'],['25%','maxUnavailable','pods allowed to be not ready']]},
+ {t:'code',h:'Commands',x:`kubectl set image deployment/web web=nginx:1.28  # start a rolling update
+kubectl rollout status deployment/web             # watch it
+kubectl rollout history deployment/web            # list revisions
+kubectl rollout undo deployment/web               # back to the previous revision
+kubectl rollout undo deployment/web --to-revision=2`},
+ {t:'pin',x:'Readiness probes are what make rollouts safe: a pod that is not Ready never gets traffic and blocks the rollout.'}]},
+{id:'net',g:'🌐 Networking',t:'Services, Ingress and namespaces',v:'Pods come and go and change IPs. A Service gives them one stable name and IP. Ingress routes outside HTTP traffic to Services.',e:'Pods are kids who keep changing seats. The Service is the class teacher: you just send the note "to class 3B" and the teacher hands it to a kid who is there.',b:[
+ {t:'viz',h:'Who can reach my app? Pick a type',id:'svc'},
+ {t:'table',h:'Service types',hd:['Type','Reachable from','Typical use'],r:[['ClusterIP (default)','Inside the cluster only','Backend APIs, databases'],['NodePort','NodeIP:30000-32767','Quick tests, kind/minikube'],['LoadBalancer','A cloud load balancer IP/DNS','Public apps on EKS etc.'],['Ingress (not a Service)','HTTP(S) hosts and paths to Services','Many apps behind one entry point']]},
+ {t:'code',h:'Service + Ingress',x:`apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  type: ClusterIP
+  selector: {app: web}        # sends traffic to pods with this label
+  ports: [{port: 80, targetPort: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: site}
+spec:
+  rules:
+  - host: shop.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend: {service: {name: web, port: {number: 80}}}`},
+ {t:'tiles',h:'Good to know',i:[['🧭','DNS names','web.default.svc.cluster.local, or just web in the same namespace'],['🚪','Ingress needs a controller','e.g. AWS Load Balancer Controller, Traefik'],['🆕','Gateway API','The newer, more flexible successor to Ingress'],['📁','Namespaces','Folders for objects: dev, prod, team-a. kubectl get pods -n dev']]},
+ {t:'pin',x:'A Service finds its pods by LABEL, not by name. Wrong labels = Service with zero endpoints.'}]},
+{id:'cfg',g:'⚙️ Running well',t:'Config, Secrets, probes, resources, autoscaling',v:'Keep config out of images, tell Kubernetes how to check health, how much CPU/RAM you need, and let HPA add pods under load.',e:'A pod is a new employee. ConfigMap = the handbook. Secret = the locker key. Probes = "are you awake? are you ready for customers?". Requests/limits = the desk size. HPA = hiring more staff when the shop gets busy.',b:[
+ {t:'cols',h:'Config',i:[['📒 ConfigMap','Plain settings: LOG_LEVEL=info','Mount as env vars or files','kubectl create configmap app --from-literal=LOG_LEVEL=info'],['🔑 Secret','Passwords, tokens','Only base64 encoded by default, NOT encrypted','Turn on encryption at rest + RBAC, or use an external store (AWS Secrets Manager)']]},
+ {t:'table',h:'Three probes',hd:['Probe','Question','If it fails'],r:[['livenessProbe','Is the app stuck?','kubelet restarts the container'],['readinessProbe','Can it take traffic now?','Removed from Service endpoints (no restart)'],['startupProbe','Has it finished starting?','Other probes wait; restart if it never starts']]},
+ {t:'fork',h:'Requests vs limits',q:'resources: requests vs limits',l:['📏 requests','What the pod is GUARANTEED','The scheduler uses it to pick a node','cpu: 250m = a quarter core'],r:['🧱 limits','The maximum allowed','CPU over limit = throttled (slowed)','Memory over limit = OOMKilled']},
+ {t:'viz',h:'HPA simulator: drag the traffic',id:'hpa'},
+ {t:'code',h:'Probes, resources and an HPA',x:`containers:
+- name: web
+  image: nginx:1.27
+  resources:
+    requests: {cpu: 250m, memory: 128Mi}
+    limits:   {memory: 256Mi}
+  readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 5}
+  livenessProbe:  {httpGet: {path: /, port: 80}, initialDelaySeconds: 10}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: web}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 50}}`},
+ {t:'pin',x:'HPA needs metrics-server and CPU requests set, because utilization is measured as a percent of the request.'}]},
+{id:'tools',g:'🧰 Tools',t:'kubectl cheat sheet, Helm, local and managed clusters',v:'kubectl talks to the API. Helm packages many YAML files. kind/minikube run a cluster on your laptop. EKS runs it on AWS.',e:'kubectl is the TV remote. Helm is a recipe box with fill-in-the-blank recipes. kind is a toy kitchen at home, EKS is a restaurant kitchen someone else maintains.',b:[
+ {t:'table',h:'kubectl cheat sheet',hd:['Command','What it does'],r:[
+  ['kubectl get pods -o wide','List pods (and which node)'],['kubectl get all -n dev','Most objects in namespace dev'],['kubectl describe pod web-abc12','Details + events: why is it Pending/CrashLooping?'],['kubectl logs -f deploy/web','Follow logs'],['kubectl exec -it web-abc12 -- sh','Shell inside a pod'],['kubectl apply -f app.yaml','Create or update from YAML'],['kubectl delete -f app.yaml','Delete what that file created'],['kubectl scale deploy/web --replicas=5','Change the number of copies'],['kubectl port-forward svc/web 8080:80','Reach a Service from your laptop'],['kubectl get events --sort-by=.metadata.creationTimestamp','What happened recently'],['kubectl explain deployment.spec','Built-in docs for any field'],['kubectl config get-contexts','Which cluster am I talking to?']]},
+ {t:'code',h:'Helm: the package manager',x:`helm create hello                 # scaffold a chart (templates + values.yaml)
+helm install hello ./hello        # install a "release"
+helm upgrade hello ./hello --set replicaCount=3
+helm history hello                # revisions
+helm rollback hello 1             # go back to revision 1
+helm uninstall hello`},
+ {t:'cols',h:'Where clusters live',i:[['💻 kind','Kubernetes IN Docker','kind create cluster','Fast, free, great for CI and labs'],['💻 minikube','Single-node local cluster','minikube start','Handy add-ons (dashboard, ingress)'],['☁️ Amazon EKS','AWS runs the control plane for you','eksctl create cluster','💲 control plane + nodes cost money']]},
+ {t:'pin',x:'Lost? kubectl describe and kubectl get events answer most "why is my pod not running" questions.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'Official tutorials first, free browser labs next, the hard way when you are curious, exam practice when you are ready.',e:'First learn to drive with a teacher (tutorials), then practise in an empty parking lot (Killercoda), then take the test (CKA).',b:[
+ {t:'tiles',h:'Resources',i:[
+  ['📘','Kubernetes tutorials','<a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener">kubernetes.io/docs/tutorials</a> · official, free'],
+  ['🧪','Killercoda','<a href="https://killercoda.com" target="_blank" rel="noopener">killercoda.com</a> · free clusters in the browser, guided scenarios'],
+  ['🛠️','Kubernetes the Hard Way','<a href="https://github.com/kelseyhightower/kubernetes-the-hard-way" target="_blank" rel="noopener">github.com/kelseyhightower/kubernetes-the-hard-way</a> · free, build every part by hand'],
+  ['🎓','KodeKloud CKA course','<a href="https://kodekloud.com" target="_blank" rel="noopener">kodekloud.com</a> · 💲 videos + labs for the CKA exam'],
+  ['⏱️','killer.sh','<a href="https://killer.sh" target="_blank" rel="noopener">killer.sh</a> · exam simulator, 2 sessions come with a CKA registration, otherwise 💲']]},
+ {t:'table',h:'Which resource for what',hd:['Resource','Free?','Best for'],r:[['kubernetes.io tutorials','Free','First Deployment, Service, scaling'],['Killercoda','Free','Daily hands-on practice'],['Kubernetes the Hard Way','Free','Really understanding the control plane'],['KodeKloud CKA','💲','Structured exam prep'],['killer.sh','💲 / with CKA','Exam-style pressure test']]}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: your first cluster',v:'Run a real cluster on your laptop, break it, heal it, update it, roll it back.',e:'You get your own tiny city. You build houses, knock one down, and watch the city rebuild it.',b:[
+ {t:'steps',h:'Project 1 · Deploy, heal, scale, update on kind (60 min)',k:'c08-p1',i:[
+  ['Install kind and kubectl, create a cluster','<code>kind create cluster --name lab</code> then <code>kubectl get nodes</code>'],
+  ['Create a Deployment with 3 replicas','<code>kubectl create deployment web --image=nginx:1.27 --replicas=3</code>'],
+  ['Expose it and open it','<code>kubectl expose deployment web --port=80</code> then <code>kubectl port-forward svc/web 8080:80</code>, open localhost:8080'],
+  ['Kill a pod and watch it heal','<code>kubectl get pods -w</code> in one terminal, <code>kubectl delete pod &lt;one-pod&gt;</code> in another'],
+  ['Scale up','<code>kubectl scale deployment web --replicas=5</code>'],
+  ['Rolling update','<code>kubectl set image deployment/web nginx=nginx:1.28</code> and <code>kubectl rollout status deployment/web</code>'],
+  ['Roll back','<code>kubectl rollout undo deployment/web</code>, check the image with <code>kubectl describe deploy web</code>'],
+  ['Export it as YAML','<code>kubectl get deploy web -o yaml</code>: find apiVersion, kind, metadata, spec'],
+  ['✅ Done when','You can delete a pod and explain WHO recreated it, and you have done one update + one rollback']]},
+ {t:'steps',h:'Project 2 · Package it with Helm (45 min)',k:'c08-p2',i:[
+  ['Install Helm, scaffold a chart','<code>helm create hello</code> and look at values.yaml + templates/'],
+  ['Install it','<code>helm install hello ./hello</code> then <code>kubectl get all</code>'],
+  ['Add a readiness probe and resources in values.yaml','requests cpu 100m, memory 64Mi'],
+  ['Upgrade with 3 replicas','<code>helm upgrade hello ./hello --set replicaCount=3</code>'],
+  ['Check history and roll back','<code>helm history hello</code>, <code>helm rollback hello 1</code>'],
+  ['Clean up','<code>helm uninstall hello</code> and <code>kind delete cluster --name lab</code>'],
+  ['✅ Done when','One helm command installs your whole app and another rolls it back']]},
+ {t:'tiles',h:'Stretch goals',i:[['📈','HPA','Install metrics-server (on kind add --kubelet-insecure-tls) and autoscale'],['🔑','ConfigMap + Secret','Inject env vars into your pods'],['🚪','Ingress','Install an ingress controller and route two paths'],['☁️','EKS','eksctl create cluster, deploy the same chart, then DELETE it (💲)']]},
+ {t:'pin',x:'If you can create, expose, scale, update and roll back a Deployment, you have the Kubernetes core.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const css=(id,s)=>{if(!document.getElementById(id)){const e=H('style');e.id=id;e.textContent=s;document.head.appendChild(e)}};
+css('c08',`.tile a{word-break:break-all}.st code,.tile code,td code,.cap code{font:12px ui-monospace,Menlo,monospace;background:#eef2ff;border-radius:5px;padding:1px 5px}
+.kc{cursor:pointer}.kc rect{transition:fill .3s,stroke .3s}.kc:hover rect{stroke:${C.p}}
+.info{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;min-height:48px;margin-top:8px}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nodes>div{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:130px;transition:.3s}.nodes>div.dn{background:#fef2f2;border-color:#fecaca}
+.nodes h5{font-size:12px;display:flex;justify-content:space-between;margin-bottom:6px}.nodes .pd{display:flex;flex-wrap:wrap;gap:6px}
+.pod{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff;cursor:pointer;transition:.3s;animation:pop .4s both;text-align:center;line-height:1.15}
+.pod.run{background:${C.g}}.pod.pen{background:${C.y}}.pod.v1{background:${C.a}}.pod.v2{background:${C.c}}.pod.nr{opacity:.55;outline:3px dashed ${C.r};outline-offset:-3px}.pod.bad{background:${C.r}}
+.pend{display:flex;gap:6px;flex-wrap:wrap;min-height:20px;margin:6px 0}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700;margin-bottom:10px}.ctl input[type=range]{accent-color:var(--a);width:130px;vertical-align:middle}
+.rlane{display:flex;gap:8px;flex-wrap:wrap;min-height:62px;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.mbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}.mbig div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px}.mbig b{display:block;font-size:28px;color:var(--a)}.mbig small{color:var(--mut);font-size:12px}
+.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.reach div{border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;border:2px solid}.reach .y{border-color:${C.g};background:#ecfdf5}.reach .n{border-color:#fecaca;background:#fef2f2;color:${C.r}}
+.hp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;min-height:110px}.hp .p{width:56px;text-align:center;font-size:11px;font-weight:700;animation:pop .4s both}.hp .bar{height:80px;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden;background:#fff}.hp .bar i{position:absolute;left:0;right:0;bottom:0;transition:height .6s,background .6s}.hp .bar span{position:absolute;left:0;right:0;top:50%;border-top:2px dashed ${C.k};opacity:.5}`);
+
+VIZ.arch=el=>{const K={kubectl:[30,135,110,46,'💻 kubectl',C.k],api:[200,80,150,46,'🚪 kube-apiserver',C.a],etcd:[200,170,150,46,'🗄️ etcd',C.a],sch:[380,80,150,46,'🎯 kube-scheduler',C.a],cm:[380,170,150,46,'🔁 controller-manager',C.a]};
+ [0,1,2].forEach(i=>{const x=600,y=12+i*96;K['kl'+i]=[x,y+24,120,28,'kubelet',C.c];K['kp'+i]=[x+125,y+24,120,28,'kube-proxy',C.c];K['rt'+i]=[x,y+56,245,24,'containerd (runtime)',C.m]});
+ const D={kubectl:'💻 kubectl is the command line client. It turns your YAML into HTTPS calls to the API server. It is NOT part of the cluster.',api:'🚪 kube-apiserver: the only front door. Validates requests, checks who you are (authn/authz) and saves objects to etcd. Every component talks through it.',etcd:'🗄️ etcd: a consistent key-value store holding ALL cluster state. Back it up! Lose etcd = lose the cluster state.',sch:'🎯 kube-scheduler: finds pods with no node yet and picks the best node (enough CPU/RAM requests, affinity, taints).',cm:'🔁 kube-controller-manager: runs control loops (Deployment, ReplicaSet, Node, Job...). Each loop: compare desired vs real, then fix it.',kl:'🤖 kubelet: the agent on every node. Watches for pods assigned to its node, asks the runtime to start them, runs probes, reports status.',kp:'🔀 kube-proxy: programs network rules on each node so traffic to a Service IP reaches a healthy pod.',rt:'📦 Container runtime (containerd or CRI-O): actually pulls images and runs containers, through the CRI interface.'};
+ const S=[[['kubectl','api'],'1️⃣ You run kubectl apply -f web.yaml. kubectl sends the Deployment to the API server.'],[['api','etcd'],'2️⃣ API server validates it and stores the desired state in etcd.'],[['cm','api'],'3️⃣ Controllers notice: Deployment → creates a ReplicaSet → it creates 3 Pod objects (no node yet).'],[['sch','api'],'4️⃣ Scheduler sees unassigned pods and binds each one to a node.'],[['kl0','kl1','kl2','api'],'5️⃣ Each kubelet sees "a pod for me!" via the API server.'],[['rt0','rt1','rt2'],'6️⃣ The runtime pulls nginx:1.27 and starts the containers.'],[['kl0','kl1','kl2','etcd'],'7️⃣ Kubelets report "Running" back. The real state now matches the desired state. ✅'],[['kp0','kp1','kp2'],'8️⃣ kube-proxy updates rules so the Service sends traffic to the new pods.']];
+ const bs=H('div','btns','<button>▶️ Step through kubectl apply</button><button>↺ Reset</button>'),sv=H('div',''),inf=H('div','info','👆 Click any box to learn what it does.');el.append(bs,sv,inf);let step=-1;
+ const draw=on=>{let s=`<svg viewBox="0 0 880 300" style="width:100%"><rect x="180" y="40" width="370" height="200" rx="16" fill="#eef2ff" stroke="${C.a}" stroke-width="2"/><text x="195" y="64" font-weight="800" font-size="13" fill="${C.a}">🧠 CONTROL PLANE</text>`;
+  [0,1,2].forEach(i=>s+=`<rect x="585" y="${8+i*96}" width="285" height="88" rx="12" fill="#ecfeff" stroke="${C.c}" stroke-width="2"/><text x="598" y="${27+i*96}" font-weight="800" font-size="12" fill="${C.c}">💪 worker node ${i+1}</text><g>${[0,1].map(j=>`<rect x="${800+j*28}" y="${15+i*96}" width="22" height="16" rx="4" fill="${C.g}"/>`).join('')}</g>`);
+  s+=`<path d="M140 158 H200" stroke="${C.l}" stroke-width="3"/><path d="M350 103 H380 M275 126 V170 M350 193 H380 M550 103 H600" stroke="${C.l}" stroke-width="3" fill="none"/>`;
+  for(const k in K){const[x,y,w,h,t,c]=K[k],o=on.includes(k);s+=`<g class="kc" data-k="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${o?C.p:c}" stroke="${o?C.y:'none'}" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" font-size="${h<40?11.5:13}" font-weight="700" fill="#fff">${t}</text></g>`}
+  s+=`<text x="30" y="270" font-size="12" fill="${C.m}">pink = active in this step · green dots = pods</text></svg>`;sv.innerHTML=s;
+  sv.querySelectorAll('.kc').forEach(g=>g.onclick=()=>{const k=g.dataset.k.replace(/\d$/,'');inf.textContent=D[k];draw([g.dataset.k])})};
+ bs.children[0].onclick=()=>{step=(step+1)%S.length;draw(S[step][0]);inf.textContent=S[step][1];bs.children[0].textContent=step===S.length-1?'▶️ Start again':'▶️ Next step ('+(step+2)+'/'+S.length+')'};
+ bs.children[1].onclick=()=>{step=-1;draw([]);inf.textContent='👆 Click any box to learn what it does.';bs.children[0].textContent='▶️ Step through kubectl apply'};draw([])};
+
+VIZ.heal=el=>{let want=3,pods=[],up=[1,1,1],id=0,cap=4;const ctl=H('div','ctl',`<label>replicas: <b>3</b> <input type="range" min="0" max="12" value="3"></label><button class="tg">💥 Kill a random pod</button><button class="tg">🔌 Node 2 down/up</button>`),nd=H('div','nodes'),pq=H('div',''),mb=H('div','mbig'),cap2=H('div','cap','Click a pod to delete it. Each node fits 4 pods. Watch the ReplicaSet controller and the scheduler fix things.');el.append(ctl,pq,nd,mb,cap2);
+ const rng=ctl.querySelector('input'),lab=ctl.querySelector('b'),[kb,nb]=ctl.querySelectorAll('button');let msg='';
+ const draw=()=>{nd.innerHTML=[0,1,2].map(n=>`<div class="${up[n]?'':'dn'}"><h5><span>🖥️ node-${n+1}</span><span>${up[n]?pods.filter(p=>p.n===n).length+'/'+cap:'❌ NotReady'}</span></h5><div class="pd">${pods.filter(p=>p.n===n).map(p=>`<div class="pod ${p.s==='run'?'run':'pen'}" data-i="${p.i}" title="click to delete">web-${p.i}<br>${p.s==='run'?'Running':'Creating'}</div>`).join('')}</div></div>`).join('');
+  const pen=pods.filter(p=>p.n<0);pq.innerHTML=`<div class="rowlab" style="font-size:12px;font-weight:800;color:var(--mut)">⏳ PENDING (no node with room)</div><div class="pend">${pen.length?pen.map(p=>`<div class="pod pen" data-i="${p.i}">web-${p.i}<br>Pending</div>`).join(''):'<small style="color:var(--mut)">none</small>'}</div>`;
+  const run=pods.filter(p=>p.s==='run').length;mb.innerHTML=`<div><b>${want}</b><small>desired (spec.replicas)</small></div><div><b style="color:${run===want?C.g:C.y}">${run}</b><small>running</small></div><div><b style="font-size:15px;padding:8px 0;color:${run===want&&pods.length===want?C.g:C.y}">${run===want&&pods.length===want?'✅ in sync':'🔧 '+msg}</b><small>controller says</small></div>`;
+  el.querySelectorAll('.pod').forEach(p=>p.onclick=()=>{pods=pods.filter(x=>x.i!=p.dataset.i);msg='pod deleted, replacing';draw()})};
+ const tick=()=>{pods.forEach(p=>{if(p.s==='cre')p.s='run'});
+  pods.forEach(p=>{if(p.n<0){const c=[0,1,2].filter(n=>up[n]&&pods.filter(q=>q.n===n).length<cap).sort((a,b)=>pods.filter(q=>q.n===a).length-pods.filter(q=>q.n===b).length);if(c.length){p.n=c[0];p.s='cre';msg='scheduler placed a pod'}}});
+  if(pods.length<want){pods.push({i:++id,n:-1,s:'pen'});msg='creating a pod'}else if(pods.length>want){pods.sort((a,b)=>(a.s==='run')-(b.s==='run'));pods.shift();msg='too many, deleting one'}
+  draw()};
+ rng.oninput=()=>{want=+rng.value;lab.textContent=want;msg='replicas changed';draw()};
+ kb.onclick=()=>{const r=pods.filter(p=>p.n>=0);if(r.length){const v=r[Math.random()*r.length|0];pods=pods.filter(p=>p!==v);msg='pod died, replacing';draw()}};
+ nb.onclick=()=>{up[1]=!up[1];if(!up[1]){pods=pods.filter(p=>p.n!==1);msg='node lost, rescheduling'}else msg='node is back';draw()};
+ for(let k=0;k<3;k++){pods.push({i:++id,n:k,s:'run'})}draw();setInterval(tick,700)};
+
+VIZ.roll=el=>{const R=4;let ms=1,mu=0,tgt=1,bad=0,pods=[],id=0,rev=[1],done=1;
+ const ctl=H('div','ctl',`<label>maxSurge <b>1</b> <input type="range" min="0" max="2" value="1"></label><label>maxUnavailable <b>0</b> <input type="range" min="0" max="2" value="0"></label><label><input type="checkbox"> 🐛 v2 is broken (readiness fails)</label>`),bs=H('div','btns','<button>🚀 kubectl set image ... v2</button><button>⏪ kubectl rollout undo</button><button>↺ Reset</button>'),ln=H('div','rlane'),mb=H('div','mbig'),inf=H('div','info','Replicas = 4. Press the rocket to update from v1 to v2.');el.append(ctl,bs,ln,mb,inf);
+ const [r1,r2]=ctl.querySelectorAll('input[type=range]'),[l1,l2]=ctl.querySelectorAll('b'),cb=ctl.querySelector('input[type=checkbox]');
+ const reset=()=>{pods=[];for(let i=0;i<R;i++)pods.push({i:++id,v:1,r:1,a:3});tgt=1;rev=[1];done=1;draw();inf.textContent='Replicas = 4. Press the rocket to update from v1 to v2.'};
+ const draw=()=>{ln.innerHTML=pods.map(p=>`<div class="pod v${p.v} ${p.r?'':'nr'} ${(!p.r&&p.v===2&&bad&&p.a>2)?'bad':''}">v${p.v}<br>${p.r?'Ready':(p.v===2&&bad&&p.a>2?'NotReady':'Starting')}</div>`).join('');
+  const rd=pods.filter(p=>p.r).length;mb.innerHTML=`<div><b>${pods.length}</b><small>pods now (max ${R+ms})</small></div><div><b style="color:${rd>=R-mu?C.g:C.r}">${rd}</b><small>ready, serving (min ${R-mu})</small></div><div><b>v${tgt}</b><small>target version</small></div><div><b>${rev.length}</b><small>revisions in history</small></div>`};
+ const tick=()=>{if(done)return;pods.forEach(p=>{p.a++;if(!p.r&&p.a>=2&&!(p.v===2&&bad))p.r=1});
+  const nw=pods.filter(p=>p.v===tgt),old=pods.filter(p=>p.v!==tgt),minA=R-mu;
+  for(const o of old.filter(p=>!p.r)){pods=pods.filter(p=>p!==o)}
+  let can=pods.length-minA-nw.filter(p=>!p.r).length;
+  for(const o of old.filter(p=>p.r)){if(can>0){pods=pods.filter(p=>p!==o);can--}}
+  let n=pods.filter(p=>p.v===tgt).length;while(pods.length<R+ms&&n<R){pods.push({i:++id,v:tgt,r:0,a:0});n++}
+  const nr=pods.filter(p=>p.v===tgt&&p.r).length;
+  if(nr===R&&pods.length===R){done=1;inf.textContent=`✅ Rollout complete: all ${R} pods are v${tgt}. Users never saw downtime.`}
+  else if(bad&&tgt===2&&pods.filter(p=>p.v===2).every(p=>p.a>3))inf.textContent=`🛑 Rollout STUCK: new pods never become Ready, so old pods keep serving (${pods.filter(p=>p.v===1&&p.r).length} still up). Now press rollout undo.`;
+  else inf.textContent=`🔄 Rolling... surge lets ${ms} extra pod${ms===1?'':'s'} start, unavailable lets ${mu} old pod${mu===1?'':'s'} go early.`;draw()};
+ const upd=()=>{ms=+r1.value;mu=+r2.value;if(!ms&&!mu){mu=1;r2.value=1}l1.textContent=ms;l2.textContent=mu;draw()};r1.oninput=r2.oninput=upd;cb.onchange=()=>{bad=cb.checked};
+ bs.children[0].onclick=()=>{if(tgt===2&&!done)return;tgt=2;rev.push(2);done=0;inf.textContent='🚀 Update started.'};
+ bs.children[1].onclick=()=>{if(tgt===1&&done)return inf.textContent='Already on v1.';tgt=1;rev.push(1);done=0;inf.textContent='⏪ Rolling back to v1 (that is just another rolling update).'};
+ bs.children[2].onclick=reset;reset();setInterval(tick,800)};
+
+VIZ.svc=el=>{const T=['ClusterIP','NodePort','LoadBalancer','Ingress'],bs=H('div','btns',T.map((t,i)=>`<button${i?'':' class="on"'}>${t}</button>`).join('')),sv=H('div',''),rc=H('div','reach'),cap=H('div','cap');el.append(bs,sv,rc,cap);
+ const show=m=>{[...bs.children].forEach((b,i)=>b.classList.toggle('on',i===m));const g=(m>=2),np=(m===1||m===2);
+  let s=`<svg viewBox="0 0 900 270" style="width:100%"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${C.g}"/></marker></defs>`;
+  s+=`<text x="60" y="40" text-anchor="middle" font-size="30">🌍</text><text x="60" y="62" text-anchor="middle" font-size="12" font-weight="700">internet user</text>`;
+  s+=`<rect x="250" y="12" width="630" height="246" rx="16" fill="#f4f4fa" stroke="${C.l}" stroke-width="2"/><text x="265" y="32" font-size="12" font-weight="800" fill="${C.m}">☸️ CLUSTER</text>`;
+  if(g)s+=`<rect x="120" y="100" width="110" height="50" rx="10" fill="${m===3?C.p:C.y}"/><text x="175" y="122" text-anchor="middle" fill="#fff" font-weight="800" font-size="12.5">${m===3?'🚪 Ingress':'☁️ Cloud LB'}</text><text x="175" y="139" text-anchor="middle" fill="#fff" font-size="11">${m===3?'controller + LB':'public DNS'}</text>`;
+  if(m!==3)s+=`<rect x="290" y="96" width="120" height="58" rx="10" fill="${np?C.c:'#fff'}" stroke="${C.c}" stroke-width="2"/><text x="350" y="120" text-anchor="middle" font-weight="800" font-size="12.5" fill="${np?'#fff':C.c}">NodePort</text><text x="350" y="138" text-anchor="middle" font-size="11" fill="${np?'#fff':C.m}">${np?'node-ip:30080':'(closed)'}</text>`;
+  const svcs=m===3?[['web',70],['api',180]]:[['web',125]];
+  svcs.forEach(([n,y])=>{s+=`<rect x="480" y="${y-26}" width="140" height="52" rx="10" fill="${C.a}"/><text x="550" y="${y-4}" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">Service ${n}</text><text x="550" y="${y+13}" text-anchor="middle" fill="#fff" font-size="11">ClusterIP 10.96.x.x</text>`;
+   [0,1,2].forEach(k=>{const py=y-28+k*26;s+=`<rect x="700" y="${py}" width="150" height="20" rx="6" fill="${C.g}"/><text x="775" y="${py+14}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">pod app=${n}</text><line x1="620" y1="${y}" x2="700" y2="${py+10}" stroke="${C.g}" stroke-width="2" marker-end="url(#ah)"/>`})});
+  s+=`<text x="350" y="232" text-anchor="middle" font-size="22">🫛</text><text x="350" y="252" text-anchor="middle" font-size="11.5" font-weight="700">another pod</text><path d="M372 225 C430 225 440 ${svcs[0][1]+20} 480 ${svcs[0][1]+18}" fill="none" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+  if(np)s+=`<line x1="410" y1="125" x2="480" y2="125" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+  if(m===2)s+=`<line x1="80" y1="72" x2="135" y2="100" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/><line x1="230" y1="125" x2="290" y2="125" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+  if(m===3)s+=`<line x1="80" y1="72" x2="135" y2="100" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/><path d="M230 115 C350 60 400 70 480 70" fill="none" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/><path d="M230 135 C350 190 400 180 480 180" fill="none" stroke="${C.g}" stroke-width="2.5" marker-end="url(#ah)"/><text x="360" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.p}">shop.com/</text><text x="360" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.p}">shop.com/api</text>`;
+  if(m<2)s+=`<text x="160" y="125" text-anchor="middle" font-size="26">🚫</text>`;
+  sv.innerHTML=s+'</svg>';
+  const R=[[1,0,0],[1,1,0],[1,1,1],[1,0,1]][m],L=['🫛 From another pod','🖥️ From a node IP','🌍 From the internet'];rc.innerHTML=R.map((r,i)=>`<div class="${r?'y':'n'}">${r?'✅':'❌'} ${L[i]}</div>`).join('');
+  cap.innerHTML=['Default. A stable virtual IP + DNS name (web) that only works inside the cluster.','Opens the same port (30000-32767) on EVERY node and forwards to the Service.','Asks the cloud (e.g. AWS) for a real load balancer that forwards to the nodes. One LB per Service.','One entry point routes by host and path to many ClusterIP Services. Needs an Ingress controller.'][m]};
+ [...bs.children].forEach((b,i)=>b.onclick=()=>show(i));show(0)};
+
+VIZ.hpa=el=>{let n=2,load=100;const MIN=2,MAX=10,TGT=50,PER=100;const ctl=H('div','ctl',`<label>🌊 traffic <b>100</b> req/s <input type="range" min="0" max="1200" step="20" value="100"></label><span style="color:var(--mut)">each pod: 250m CPU request ≈ ${PER*2} req/s at 100%</span>`),hp=H('div','hp'),fm=H('div','info'),mb=H('div','mbig');el.append(ctl,hp,fm,mb,H('div','cap','Sped up here. A real HPA checks every 15 s and by default waits 5 min before scaling DOWN, to avoid flapping.'));
+ const rng=ctl.querySelector('input'),lb=ctl.querySelector('b');rng.oninput=()=>{load=+rng.value;lb.textContent=load;draw()};
+ const util=()=>Math.round(load/(n*PER*2)*100);
+ const draw=()=>{const u=util();hp.innerHTML=[...Array(n)].map((_,i)=>`<div class="p"><div class="bar"><i style="height:${Math.min(100,u)}%;background:${u>TGT*1.1?C.r:u<TGT*.6?C.c:C.g}"></i><span></span></div>pod ${i+1}<br>${Math.min(u,100)}%</div>`).join('');
+  const d=Math.min(MAX,Math.max(MIN,Math.ceil(n*u/TGT)||MIN));
+  fm.innerHTML=`desired = ceil( current × currentCPU ÷ target ) = ceil( ${n} × ${u}% ÷ ${TGT}% ) = <b>${Math.ceil(n*u/TGT)}</b> → clamp to [${MIN}, ${MAX}] = <b style="color:var(--a)">${d}</b> pods`;
+  mb.innerHTML=`<div><b>${n}</b><small>pods now</small></div><div><b style="color:${u>TGT*1.1?C.r:C.g}">${u}%</b><small>avg CPU (target ${TGT}%)</small></div><div><b>${MIN}-${MAX}</b><small>min-max replicas</small></div>`;return d};
+ setInterval(()=>{const d=draw();if(d!==n){n+=d>n?Math.min(2,d-n):-1;draw()}},1200);draw()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['What problem does Kubernetes solve?','Running, healing and scaling containers across many machines'],
+['What is the control plane?','The brain: API server, etcd, scheduler, controller manager'],
+['What does etcd store?','All cluster state, as key-value data'],
+['What does the scheduler do?','Picks a node for each new pod'],
+['What does kubelet do?','The node agent: starts pods, runs probes, reports status'],
+['What is reconciliation?','A loop that makes the real state match the desired state'],
+['What is a pod?','The smallest unit: 1+ containers sharing network and storage'],
+['ReplicaSet vs Deployment','ReplicaSet keeps N pods. Deployment manages ReplicaSets for rolling updates and rollback'],
+['4 top keys of a manifest','apiVersion, kind, metadata, spec'],
+['How does a Service find pods?','By label selector, e.g. app=web'],
+['ClusterIP','Default Service type, reachable only inside the cluster'],
+['NodePort range','30000 to 32767 on every node'],
+['LoadBalancer Service','Asks the cloud for an external load balancer'],
+['Ingress','HTTP(S) host/path routing to Services; needs an Ingress controller'],
+['Namespace','A folder that groups objects, e.g. dev, prod'],
+['Are Secrets encrypted by default?','No, only base64 encoded. Enable encryption at rest and RBAC'],
+['Liveness vs readiness','Liveness fails = restart. Readiness fails = no traffic'],
+['Requests vs limits','Requests = guaranteed, used for scheduling. Limits = maximum'],
+['Memory over limit?','The container is OOMKilled'],
+['HPA formula','desired = ceil(current × currentMetric ÷ target)'],
+['Roll back a Deployment','kubectl rollout undo deployment/web'],
+['What is Helm?','A package manager: charts of templated YAML, installed as releases'],
+['kind','Kubernetes IN Docker: a local cluster made of containers'],
+['Amazon EKS','Managed Kubernetes: AWS runs the control plane']];
+const Q=[
+['Q1','Which component stores the desired and current state of the cluster?',['kubelet','etcd','kube-proxy','scheduler'],1,'etcd is the cluster key-value database.'],
+['Q2','You delete a pod managed by a Deployment. What happens?',['It is gone forever','The ReplicaSet creates a new pod','The node reboots','kubectl asks you to confirm'],1,'The ReplicaSet controller sees 2 of 3 and creates a replacement.'],
+['Q3','Which component decides which node a new pod runs on?',['kube-scheduler','kubelet','etcd','kube-proxy'],0,'The scheduler binds unassigned pods to nodes.'],
+['Q4','A Service shows zero endpoints. Most likely cause?',['Wrong image tag','Its selector does not match the pod labels','Too many replicas','The namespace is called default'],1,'Services find pods by labels only.'],
+['Q5','Which Service type is reachable only inside the cluster?',['NodePort','LoadBalancer','ClusterIP','Ingress'],2,'ClusterIP is the default and internal only.'],
+['Q6','A readiness probe fails. What does Kubernetes do?',['Restarts the container','Deletes the node','Stops sending it Service traffic','Scales to zero'],2,'Readiness controls traffic; liveness controls restarts.'],
+['Q7','A container uses more memory than its limit. Result?',['It is throttled','It is OOMKilled','Nothing','It moves node'],1,'CPU is throttled, memory over the limit gets killed.'],
+['Q8','The scheduler uses which value to place pods?',['limits','requests','labels only','image size'],1,'Requests are what the pod is guaranteed, so they drive scheduling.'],
+['Q9','HPA: 4 pods at 90% CPU, target 60%. Desired replicas?',['4','5','6','8'],2,'ceil(4 × 90 ÷ 60) = ceil(6) = 6.'],
+['Q10','During a rollout, new pods never become Ready (maxUnavailable 0). What happens?',['All old pods are deleted','The rollout stalls and old pods keep serving','The cluster crashes','Kubernetes skips readiness'],1,'Old pods are only removed when new ones are Ready.'],
+['Q11','Which command rolls back a Deployment?',['kubectl undo web','kubectl rollout undo deployment/web','helm undo','kubectl delete deployment web'],1,'rollout undo returns to the previous revision.'],
+['Q12','Are Kubernetes Secrets encrypted by default?',['Yes, AES-256','No, base64 encoded unless you enable encryption at rest','Only in EKS','Only in namespaces'],1,'base64 is encoding, not encryption.'],
+['Q13','What does Helm give you?',['A container runtime','Templated, versioned packages of manifests with rollback','A new scheduler','A Docker registry'],1,'Charts + releases + helm rollback.'],
+['Q14','Fastest way to get a free cluster on your laptop?',['Amazon EKS','kind or minikube','etcd','kube-proxy'],1,'kind runs Kubernetes nodes as Docker containers.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 8 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

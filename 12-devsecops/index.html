@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 12 · DevSecOps and security · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🔐 Chapter 12<small>DevSecOps and security</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>DevSecOps and security</h1>
+    <div class="v">Build security into every step, automatically, so safe is the default.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'shift',g:'🔐 The big idea',t:'Shift left: security from day one',v:'Find security problems early, in the editor and the pipeline, not after hackers find them in production.',e:'It is easier to fix a crooked brick while building the wall than after the whole house is finished.',b:[
+ {t:'flow',h:'The software timeline (left = early)',n:1,i:[['✏️','Design','threat model'],['⌨️','Code','IDE hints, pre-commit'],['🔨','Build','SAST, SCA, image scan'],['🧪','Test','DAST'],['🚀','Deploy + run','policy checks, monitor, patch']]},
+ {t:'bigs',h:'Why left? (illustrative cost to fix one bug)',i:[['1x','in code','a minute in your editor'],['10x','in test','a ticket, a re-test'],['100x','in production','incident, patch, maybe a breach notice']]},
+ {t:'vs',h:'Old way vs DevSecOps',a:['🏰 Security at the end','A security team checks right before release','Long reports, late surprises','"Security says no"'],b:['🤝 DevSecOps','Automated checks in every pipeline run','Fast feedback in the PR','Everyone owns security']},
+ {t:'pin',x:'DevSecOps = DevOps + security built into every step, automated, so it never slows you down.'}]},
+{id:'secrets',g:'🗝️ Secrets',t:'Secrets management: never in git',v:'Passwords and keys live in a secrets manager, are fetched at runtime, and scanners block them from git.',e:'You do not write your house key code on the front door. You keep it in a safe and only tell the people who need it.',b:[
+ {t:'tiles',h:'What counts as a secret?',i:[['🔑','API keys','cloud, Stripe, GitHub tokens'],['🔒','Passwords','database, admin logins'],['📜','Private keys','TLS, SSH (-----BEGIN ... PRIVATE KEY-----)'],['🎟️','Tokens','JWT signing keys, OAuth client secrets']]},
+ {t:'viz',h:'Try to commit a secret (a pre-commit scanner is watching)',id:'leak'},
+ {t:'flow',h:'The right way',n:1,i:[['🏦','Store','AWS Secrets Manager / HashiCorp Vault'],['🪪','Identity','app uses an IAM role, no key in code'],['📥','Fetch at runtime','or inject as env var'],['🔁','Rotate','change it regularly, automatically']]},
+ {t:'code',h:'Reading a secret (never hard-coding it)',x:'# AWS Secrets Manager\naws secretsmanager get-secret-value --secret-id prod/db --query SecretString --output text\n\n# HashiCorp Vault (KV v2)\nvault kv put secret/myapp db_password=example-only\nvault kv get -field=db_password secret/myapp\n\n# GitHub Actions: stored in repo Settings, masked in logs\nenv:\n  DB_PASSWORD: ${{ secrets.DB_PASSWORD }}'},
+ {t:'tiles',h:'Secret scanners',i:[['🛑','GitHub push protection','blocks pushes that contain known secret patterns'],['🔍','gitleaks','scan repo + history, pre-commit hook'],['🐷','TruffleHog','finds and verifies live secrets'],['📁','.gitignore','keep .env files out from the start']]},
+ {t:'pin',x:'Leaked a key? ROTATE it first (make it useless), then clean history. Deleting the commit is not enough: it may already be copied.'}]},
+{id:'iam',g:'🪪 Access',t:'Least privilege IAM',v:'Give every person and app only the permissions they need, nothing more. Then a stolen key can do little harm.',e:'A hotel key card opens only your room, not every room in the hotel. If you lose it, the thief gets one room, not the whole building.',b:[
+ {t:'viz',h:'Pick a policy, then let an attacker steal the key',id:'iam'},
+ {t:'code',h:'A least-privilege IAM policy (read one bucket)',x:'{\n  "Version": "2012-10-17",\n  "Statement": [{\n    "Effect": "Allow",\n    "Action": ["s3:GetObject"],\n    "Resource": "arn:aws:s3:::my-app-assets/*"\n  }]\n}'},
+ {t:'tiles',h:'Least privilege habits',i:[['🎭','Roles, not users','apps and CI assume roles with short-lived credentials'],['🚫','No root','lock the root account, enable MFA'],['📱','MFA','for every human'],['🔎','Access Analyzer','find unused or public access'],['⏳','Short-lived','OIDC from GitHub Actions to AWS, no stored keys'],['✂️','Trim','remove permissions nobody used in 90 days']]},
+ {t:'pin',x:'"*" in Action or Resource is a red flag. Ask: what is the smallest set that still works?'}]},
+{id:'scan',g:'🔎 Scanning',t:'SAST, DAST, SCA, container scanning (Trivy) and SBOM',v:'Scan your code, your dependencies, your images and your running app. Each scanner sees different bugs.',e:'SAST reads the recipe looking for mistakes. DAST tastes the finished cake. SCA checks the ingredients you bought were not recalled.',b:[
+ {t:'table',h:'The scanner family',hd:['Type','Looks at','Finds','Example tools'],r:[['SAST (static)','your source code, not running','SQL injection patterns, unsafe functions','Semgrep, CodeQL, SonarQube'],['SCA / dependency scan','libraries you import','known CVEs in packages, bad licences','Dependabot, Trivy, Snyk, OWASP Dependency-Check'],['Container image scan','OS packages + libs inside the image','CVEs in base image (openssl, glibc...)','Trivy, Grype, Amazon ECR scanning'],['IaC scan','Terraform, K8s YAML, Dockerfiles','public buckets, root containers, open ports','Trivy config, Checkov'],['DAST (dynamic)','the running app, from outside','XSS, missing headers, auth issues','OWASP ZAP, Burp Suite']]},
+ {t:'viz',h:'Scan an image with Trivy, then gate the pipeline',id:'trivy'},
+ {t:'code',h:'Trivy commands',x:'trivy image python:3.12-slim                 # scan an image\ntrivy image --severity HIGH,CRITICAL --exit-code 1 myapp:1.0   # fail CI on bad findings\ntrivy fs .                                   # scan project dependencies\ntrivy config .                               # scan IaC / Dockerfiles for misconfig\ntrivy image --format cyclonedx --output sbom.json myapp:1.0    # make an SBOM'},
+ {t:'cols',h:'SBOM = Software Bill of Materials',i:[['📋 What','A list of every component and version in your software','Like the ingredient label on food'],['🧾 Formats + tools','Formats: CycloneDX, SPDX','Tools: Trivy, Syft, docker buildx --sbom'],['💡 Why','New CVE announced? Search SBOMs to know in minutes which apps are affected']]},
+ {t:'pin',x:'Small base images (slim, alpine, distroless) = fewer packages = fewer CVEs to fix.'}]},
+{id:'supply',g:'⛓️ Supply chain',t:'Supply chain: pinned versions, signed images, policy as code (OPA)',v:'Know exactly what you run, prove who built it, and let code enforce the rules automatically.',e:'Buy food in sealed packages (signed), check the exact batch number (pinned), and have a guard at the door with a checklist (policy).',b:[
+ {t:'tiles',h:'Supply chain basics',i:[['📌','Pin versions','lockfiles (package-lock.json, poetry.lock), exact image tags'],['#️⃣','Pin by digest','image@sha256:... never changes, a tag can'],['🤖','Pin CI actions','uses: owner/action@<full commit SHA>'],['✍️','Sign images','cosign sign, then cosign verify before deploy'],['🏷️','Trusted registries','only pull from your ECR / approved list'],['🧾','SBOM + provenance','what is inside and how it was built (SLSA)']]},
+ {t:'code',h:'Pin and sign',x:'# A tag can move; a digest cannot\nFROM python:3.12-slim@sha256:<digest>\n\n# Sign and verify with Sigstore cosign\ncosign sign --key cosign.key myregistry/myapp@sha256:<digest>\ncosign verify --key cosign.pub myregistry/myapp@sha256:<digest>'},
+ {t:'viz',h:'Policy as code: an OPA-style admission check',id:'opa'},
+ {t:'code',h:'Rego (OPA) policy: no :latest images',x:'package k8s.admission\n\ndeny contains msg if {\n  some c in input.request.object.spec.containers\n  endswith(c.image, ":latest")\n  msg := sprintf("container %v uses :latest, pin a version", [c.name])\n}'},
+ {t:'tiles',h:'Where policy as code runs',i:[['🧑‍⚖️','OPA','general engine, Rego language'],['🚪','Gatekeeper / Kyverno','Kubernetes admission control'],['🧪','Conftest','test Terraform / YAML in CI with Rego'],['☁️','AWS SCPs / Config rules','cloud-wide guardrails']]},
+ {t:'pin',x:'Policy as code means rules are reviewed in PRs, versioned in git, and applied the same way every time.'}]},
+{id:'net',g:'🧱 Defense in depth',t:'Network security basics and OWASP Top 10 at a glance',v:'Layer your defenses so one failure is not a breach, and know the 10 most common web app risks.',e:'A castle has a moat, a wall, a gate and guards. If one fails, the others still protect the treasure.',b:[
+ {t:'flow',h:'Layers from the internet to your data',i:[['🌍','Internet','anyone'],['🛡️','WAF + DDoS','blocks known attacks'],['⚖️','Load balancer','only 443 open, TLS'],['🖥️','App in private subnet','security group: from LB only'],['🗄️','Database','private, from app SG only, encrypted']]},
+ {t:'tiles',h:'Network rules of thumb',i:[['🚫','No 0.0.0.0/0 on 22 or 3389','use SSM Session Manager or a VPN'],['🔒','TLS everywhere','HTTPS outside, TLS inside too'],['🏠','Private by default','databases never get public IPs'],['🧱','Security groups','allow by source SG, not wide IP ranges'],['📜','Flow logs','record who talked to whom']]},
+ {t:'table',h:'OWASP Top 10 (2025 edition)',hd:['#','Risk','In plain words','DevOps fix'],r:[['A01','Broken Access Control','users reach data they should not','deny by default, test authz'],['A02','Security Misconfiguration','defaults, open buckets, debug on','IaC scanning, hardened templates'],['A03','Software Supply Chain Failures','bad or compromised dependencies','SCA, pinning, SBOM, signing'],['A04','Cryptographic Failures','weak or missing encryption','TLS, KMS, no home-made crypto'],['A05','Injection','SQL / command injection, XSS','parameterized queries, SAST'],['A06','Insecure Design','flaw in the plan itself','threat modeling'],['A07','Authentication Failures','weak logins, no MFA','MFA, rate limiting, SSO'],['A08','Software or Data Integrity Failures','untrusted updates or data','signed artifacts, verified CI'],['A09','Security Logging and Alerting Failures','attacks go unnoticed','central logs + alerts'],['A10','Mishandling of Exceptional Conditions','errors that fail open or leak info','fail closed, safe error handling']]},
+ {t:'pin',x:'Learn the top 3 deeply: access control, misconfiguration, supply chain. DevOps pipelines can catch a lot of all three.'}]},
+{id:'pipe',g:'🗺️ Putting it together',t:'Security in the pipeline map',v:'Every pipeline stage gets an automatic security gate. A bad change gets stopped at the first gate that can see it.',e:'Airport security has several checks: ticket, bag scanner, passport, gate. Each one catches different problems.',b:[
+ {t:'viz',h:'Inject a problem and watch which gate catches it',id:'pipe'},
+ {t:'table',h:'Cheat sheet: gate, tool, command',hd:['Stage','Check','Tool / command'],r:[['pre-commit','secret scan','gitleaks git (or gitleaks detect in older versions)'],['pull request','SAST','semgrep scan --config auto'],['pull request','dependencies','Dependabot alerts, trivy fs .'],['build','image CVEs','trivy image --exit-code 1 --severity CRITICAL app:1.0'],['build','SBOM','trivy image --format cyclonedx -o sbom.json app:1.0'],['publish','sign','cosign sign --key cosign.key app@sha256:...'],['deploy','policy','conftest test k8s.yaml · Gatekeeper / Kyverno'],['run','DAST + monitor','OWASP ZAP baseline scan, GuardDuty, alerts']]},
+ {t:'pin',x:'Start with 3 gates: secret scanning, dependency scanning, image scanning. Add the rest one at a time.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'All free. Start with the OWASP Top 10 and Trivy.',e:'Security people share a lot for free. These are the best starting points.',b:[
+ {t:'tiles',h:'Pick one, finish it',i:[['🛡️','OWASP Top 10','<a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">owasp.org/www-project-top-ten</a> · free · the 10 big web risks, with prevention tips'],['🔎','Trivy docs','<a href="https://trivy.dev" target="_blank" rel="noopener">trivy.dev</a> · free · scan images, repos, IaC; make SBOMs'],['🏦','HashiCorp Vault tutorials','<a href="https://developer.hashicorp.com/vault/tutorials" target="_blank" rel="noopener">developer.hashicorp.com/vault/tutorials</a> · free · secrets, dynamic credentials'],['🐙','GitHub security features','<a href="https://docs.github.com/en/code-security" target="_blank" rel="noopener">docs.github.com/en/code-security</a> · free for public repos · Dependabot, secret scanning, code scanning']]},
+ {t:'pin',x:'Turn on Dependabot and secret scanning in one of your own repos today. It takes 2 minutes.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: a DevSecOps pipeline, then secrets + least privilege',v:'Build the three starter gates in GitHub Actions, then store a secret properly and lock down access.',e:'First you put locks on the doors, then you hide the spare key in a real safe.',b:[
+ {t:'steps',h:'Project 1: three security gates in GitHub Actions (60 min)',k:'c12-pipe',i:[['Create a small repo with an app + Dockerfile','any language; use a slim base image'],['Turn on Dependabot alerts and secret scanning','repo Settings → Code security'],['Add .github/workflows/security.yml on: [push, pull_request]','jobs: secrets, deps, image'],['Job secrets: run gitleaks','gitleaks/gitleaks-action, pinned to a commit SHA'],['Job deps: trivy fs --exit-code 1 --severity HIGH,CRITICAL .','or aquasecurity/trivy-action with scan-type fs'],['Job image: docker build, then trivy image --exit-code 1 --severity CRITICAL','the gate'],['Upload an SBOM','trivy image --format cyclonedx -o sbom.json, then actions/upload-artifact'],['Prove it: push a branch with an old base image (e.g. an end-of-life Python)','pipeline goes red ❌, fix it, goes green ✅'],['✅ Done when','one PR shows a red security gate, a fix PR shows green, and sbom.json is attached to the run']]},
+ {t:'steps',h:'Project 2: a real secret store + least privilege (45 min)',k:'c12-vault',i:[['Install Vault, start a dev server','vault server -dev (in-memory, listens on 127.0.0.1:8200, for learning only)'],['Point the CLI at it','export VAULT_ADDR=http://127.0.0.1:8200 and the printed root token'],['Store and read a secret','vault kv put secret/myapp db_password=example-only · vault kv get secret/myapp'],['Read it from a script instead of hard-coding','DB_PASSWORD=$(vault kv get -field=db_password secret/myapp)'],['In a sandbox AWS account, create a role or user with only s3:GetObject on one bucket','use the JSON policy from lesson 3'],['Test it','aws s3 cp s3://that-bucket/file . works · aws s3 ls (all buckets) is AccessDenied ✅'],['✅ Done when','no secret appears in your git history and the denied call is denied']]},
+ {t:'tiles',h:'Stretch goals',i:[['✍️','Sign','cosign sign your image, cosign verify in the deploy job'],['🧑‍⚖️','Conftest','Rego policy: fail if Dockerfile has USER root or :latest'],['🧪','DAST','OWASP ZAP baseline scan against a test deploy'],['🔐','OIDC','GitHub Actions → AWS role with no stored keys'],['🧾','CodeQL','turn on code scanning (SAST)'],['📌','Pin','every image by digest, every action by SHA']]},
+ {t:'pin',x:'Only scan and test systems you own or have permission to test. Use sandbox accounts and delete what you create.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const css12=s=>{const e=document.createElement('style');e.textContent=s;document.head.appendChild(e)};
+css12(`.tile small a{word-break:break-all}.g12{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:800px){.g12{grid-template-columns:1fr}}
+.x12{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.x12 h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:8px}
+.ed{width:100%;height:170px;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#111118;color:#e5e7eb;border:0;border-radius:10px;padding:10px;resize:vertical}
+.out{font:12.5px/1.55 ui-monospace,Menlo,monospace;background:#111118;color:#e5e7eb;border-radius:10px;padding:10px;min-height:170px;white-space:pre-wrap}.out .r{color:#f87171}.out .g{color:#34d399}.out .y{color:#fbbf24}
+.ac{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;margin:5px 0;background:var(--bg);font-size:13.5px}.ac.ok{background:#fef2f2;color:#991b1b}.ac.no{background:#f0fdf4;color:#065f46}.ac b{white-space:nowrap}
+.sev{display:inline-block;width:74px;text-align:center;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:800;color:#fff}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:13.5px;cursor:pointer}.chk input{accent-color:var(--a);width:16px;height:16px}
+.stg{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px}.sg{flex:1 1 120px;border:2px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;background:#fff;transition:.3s}.sg .ic{font-size:26px}.sg b{display:block;font-size:13px}.sg small{display:block;font-size:11.5px;color:var(--mut)}
+.sg.pass{border-color:var(--good);background:#f0fdf4}.sg.fail{border-color:var(--bad);background:#fef2f2;transform:scale(1.04)}.sg.cur{border-color:var(--a)}`);
+
+VIZ.leak=el=>{const S={bad:'# config.py\nDB_HOST = "db.internal"\nDB_PASSWORD = "SuperSecret123!"\nAWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"\n',good:'# config.py\nimport os\nDB_HOST = "db.internal"\nDB_PASSWORD = os.environ["DB_PASSWORD"]   # injected from Secrets Manager\n# no AWS keys: the app uses an IAM role\n'};
+ const R=[[/AKIA[0-9A-Z]{16}/,'AWS access key ID'],[/(password|passwd|secret|token)\s*=\s*["'][^"']{6,}["']/i,'hard-coded password / secret'],[/gh[pousr]_[A-Za-z0-9]{30,}/,'GitHub token'],[/-----BEGIN [A-Z ]*PRIVATE KEY-----/,'private key']];
+ el.innerHTML=`<div class="btns"><button data-s="bad">😬 Load a risky file</button><button data-s="good">😎 Load a safe file</button></div><div class="g12"><div><textarea class="ed" spellcheck="false"></textarea><div class="btns" style="margin-top:8px"><button data-c class="on">git commit -m "add config"</button></div></div><div class="out">$ edit the file, then commit</div></div><div class="cap">Real tools: gitleaks, TruffleHog, GitHub push protection. AKIAIOSFODNN7EXAMPLE is AWS's official fake example key.</div>`;
+ const ed=el.querySelector('.ed'),out=el.querySelector('.out');ed.value=S.bad;
+ el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ed.value=S[b.dataset.s];out.textContent='$ edit the file, then commit'});
+ el.querySelector('[data-c]').onclick=()=>{const lines=ed.value.split('\n'),hits=[];lines.forEach((l,i)=>R.forEach(([re,nm])=>{if(re.test(l))hits.push([i+1,nm])}));
+  out.innerHTML='$ git commit -m "add config"\n<span class="y">running pre-commit hook: secret scan...</span>\n'+(hits.length?hits.map(([n,nm])=>`<span class="r">✖ Finding: ${nm}\n  File: config.py  Line: ${n}</span>`).join('\n')+`\n\n<span class="r">❌ ${hits.length} leak${hits.length>1?'s':''} found. Commit BLOCKED.</span>\nMove it to a secrets manager and read it at runtime.`:'<span class="g">✔ no leaks found</span>\n[main 3f2a1c9] add config\n 1 file changed\n<span class="g">✅ Committed. Nothing secret in git.</span>')}};
+
+VIZ.iam=el=>{const P=[['🔥 Admin','"Action": "*", "Resource": "*"',()=>true],['⚠️ All of S3','"Action": "s3:*", "Resource": "*"',a=>a.s==='s3'],['✅ Least privilege','"Action": "s3:GetObject", "Resource": "arn:aws:s3:::my-app-assets/*"',a=>a.id==='read']];
+ const A=[{id:'read',s:'s3',t:'📖 Read files in my-app-assets'},{id:'all',s:'s3',t:'📦 Download every bucket (customer data)'},{id:'del',s:'s3',t:'🗑️ Delete the backups bucket'},{id:'ec2',s:'ec2',t:'⛏️ Launch 50 crypto-mining servers'},{id:'iam',s:'iam',t:'👤 Create a new admin user (stay forever)'},{id:'sec',s:'sm',t:'🗝️ Read all secrets in Secrets Manager'}];let p=0,stolen=false;
+ el.innerHTML=`<div class="btns">${P.map((x,i)=>`<button data-p="${i}">${x[0]}</button>`).join('')}</div><pre class="pol"></pre><div class="btns" style="margin-top:10px"><button data-x>🦹 Attacker steals the app's key</button></div><div class="acts"></div><div class="cap res" style="font-size:15px;font-weight:700"></div>`;
+ const up=()=>{el.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===p));el.querySelector('.pol').textContent='{ "Effect": "Allow", '+P[p][1]+' }';
+  const box=el.querySelector('.acts');if(!stolen){box.innerHTML='<div class="cap">The app only needs to read files from my-app-assets.</div>';el.querySelector('.res').textContent='';return}
+  let n=0;box.innerHTML=A.map(a=>{const ok=P[p][2](a);if(ok&&a.id!=='read')n++;return a.id==='read'?`<div class="ac"><span>${a.t}</span><b>✅ allowed (the app needs this)</b></div>`:`<div class="ac ${ok?'ok':'no'}"><span>${a.t}</span><b>${ok?'💥 ALLOWED':'🛡️ AccessDenied'}</b></div>`}).join('');
+  el.querySelector('.res').textContent=n?`Blast radius: ${n} extra harmful action${n>1?'s':''} possible.`:'Blast radius: tiny. The thief can only read public-ish assets. 🎉'};
+ el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{p=+b.dataset.p;up()});el.querySelector('[data-x]').onclick=()=>{stolen=true;up()};up()};
+
+VIZ.trivy=el=>{const IMG={'ubuntu:20.04 (old, full)':[['openssl','CRITICAL'],['glibc','HIGH'],['curl','HIGH'],['zlib','CRITICAL'],['perl','MEDIUM'],['tar','LOW'],['bash','LOW'],['libssh','MEDIUM']],'python:3.12 (full)':[['libexpat','HIGH'],['curl','MEDIUM'],['openssl','HIGH'],['imagemagick','MEDIUM'],['git','LOW']],'python:3.12-slim':[['libc','MEDIUM'],['ncurses','LOW']],'distroless / chainguard':[]};
+ const col={CRITICAL:C.r,HIGH:C.y,MEDIUM:C.c,LOW:C.m};let im=Object.keys(IMG)[0],gate='CRITICAL';
+ el.innerHTML=`<div class="btns">${Object.keys(IMG).map(k=>`<button data-i="${k}">${k}</button>`).join('')}</div><div class="btns">Fail pipeline on: ${['CRITICAL','HIGH,CRITICAL'].map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div><div class="out"></div><div class="cap">Counts are an illustration; real results change daily as new CVEs are published.</div>`;
+ const out=el.querySelector('.out');
+ const up=()=>{el.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',b.dataset.i===im));el.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===gate));
+  const all=IMG[im],sev=gate.split(','),f=all.filter(x=>sev.includes(x[1])),cnt=s=>f.filter(x=>x[1]===s).length,bad=f.length,hid=all.length-f.length,tag=im.split(' ')[0];
+  out.innerHTML=`$ trivy image --severity ${gate} --exit-code 1 ${tag}\n\nTotal: ${f.length} (${sev.map(x=>x+': '+cnt(x)).join(', ')})${hid?`  <span class="y">· ${hid} lower-severity finding${hid>1?'s':''} hidden by --severity</span>`:''}\n\n`+(f.length?f.map(([p,s])=>`<span class="sev" style="background:${col[s]}">${s}</span> ${p.padEnd(12)} fixed version available`).join('\n'):'<span class="g">no findings at this severity</span>')+`\n\n`+(bad?`<span class="r">exit code 1 ❌ ${bad} finding${bad>1?'s':''} at ${gate}: pipeline BLOCKED</span>`:`<span class="g">exit code 0 ✅ gate passed: ship it</span>`)};
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{im=b.dataset.i;up()});el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gate=b.dataset.g;up()});up()};
+
+VIZ.opa=el=>{const F=[['latest','Image uses :latest tag',true,'container web uses :latest, pin a version'],['root','Runs as root (runAsNonRoot: false)',true,'container web must set runAsNonRoot: true'],['reg','Image from docker.io (not our registry)',false,'image must come from 123456789012.dkr.ecr...'],['sig','Image is not signed',false,'image signature not verified (cosign)'],['lim','No CPU / memory limits',true,'container web has no resource limits']];
+ el.innerHTML=`<div class="g12"><div class="x12"><h5>📄 deployment.yaml (toggle the problems)</h5>${F.map(f=>`<label class="chk"><input type="checkbox" data-f="${f[0]}"${f[2]?' checked':''}> ${f[1]}</label>`).join('')}<div class="btns" style="margin-top:8px"><button data-a class="on">kubectl apply -f deployment.yaml</button></div></div><div class="x12"><h5>🧑‍⚖️ Admission controller (policy as code)</h5><div class="out">waiting for a request...</div></div></div>`;
+ const out=el.querySelector('.out');
+ el.querySelector('[data-a]').onclick=()=>{const bad=F.filter(f=>el.querySelector(`[data-f="${f[0]}"]`).checked);
+  out.innerHTML='$ kubectl apply -f deployment.yaml\n'+(bad.length?`<span class="r">Error from server (Forbidden): admission webhook denied the request:</span>\n`+bad.map(f=>`<span class="r">  ✖ ${f[3]}</span>`).join('\n')+`\n\n<span class="y">${bad.length} polic${bad.length>1?'ies':'y'} violated. Fix the YAML and retry.</span>`:'<span class="g">deployment.apps/web created ✅\nAll policies passed.</span>')}};
+
+VIZ.pipe=el=>{const ST=[['⌨️','pre-commit','secret scan'],['🔀','pull request','SAST + SCA'],['🔨','build','image scan + SBOM'],['✍️','publish','sign image'],['🚀','deploy','policy check'],['🏃','run','DAST + monitoring']];
+ const BUG=[['🔑 Commit an API key',0,'gitleaks: AWS access key found in config.py'],['💉 Write SQL by string concatenation',1,'SAST: possible SQL injection (user input in query)'],['📦 Add a library with a known CVE',1,'SCA: dependency has a HIGH CVE, upgrade available'],['🧓 Use an old base image',2,'Trivy: 3 CRITICAL CVEs in OS packages'],['🕵️ Push an unsigned image',4,'policy: image signature not verified'],['👑 Deploy a container as root',4,'policy: runAsNonRoot must be true'],['🌐 Forget a security header',5,'DAST (ZAP): missing Content-Security-Policy header'],['✅ Clean change',9,'']];
+ el.innerHTML=`<div class="btns">${BUG.map((b,i)=>`<button data-b="${i}">${b[0]}</button>`).join('')}</div><div class="stg">${ST.map(s=>`<div class="sg"><div class="ic">${s[0]}</div><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div><div class="cap res" style="font-size:15px;font-weight:700;margin-top:12px">Pick a change to send down the pipeline.</div>`;
+ const gs=[...el.querySelectorAll('.sg')],res=el.querySelector('.res');let tm=[];
+ el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{tm.forEach(clearTimeout);tm=[];el.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));const [nm,at,msg]=BUG[+b.dataset.b];gs.forEach(g=>g.className='sg');res.textContent='🚚 travelling...';
+  gs.forEach((g,i)=>{if(i>at)return;tm.push(setTimeout(()=>{g.className='sg '+(i===at?'fail':'pass');if(i===at)res.innerHTML=`🛑 Stopped at <b>${ST[i][1]}</b>: ${msg}`;if(at>5&&i===5)res.textContent='🎉 All 6 gates green. Shipped safely.'},i*350))})})};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['Shift left','Do security checks early (design, code, PR) where fixes are cheap.'],
+['DevSecOps','Security built into DevOps pipelines, automated, owned by everyone.'],
+['Where should secrets live?','In a secrets manager (AWS Secrets Manager, Vault), fetched at runtime. Never in git.'],
+['Leaked a key in git. First step?','Rotate / revoke it immediately. Then clean history.'],
+['Secret scanning tools','GitHub push protection, gitleaks, TruffleHog.'],
+['Least privilege','Grant only the permissions needed for the task, nothing more.'],
+['Why IAM roles over access keys?','Roles give short-lived credentials; nothing long-lived to leak.'],
+['SAST','Static analysis: scans source code without running it.'],
+['DAST','Dynamic analysis: attacks the running app from outside.'],
+['SCA','Software Composition Analysis: finds known CVEs and licence issues in dependencies.'],
+['CVE','A public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).'],
+['Trivy','Open source scanner for images, filesystems, repos and IaC; can make SBOMs.'],
+['trivy --exit-code 1','Makes Trivy fail (non-zero) when findings match, so CI stops.'],
+['SBOM','Software Bill of Materials: list of every component + version. Formats: CycloneDX, SPDX.'],
+['Pin by digest','image@sha256:... always means exactly the same image; tags can move.'],
+['cosign','Sigstore tool to sign and verify container images.'],
+['Policy as code','Rules written as code (e.g. OPA Rego) and enforced automatically.'],
+['OPA','Open Policy Agent: a general policy engine; Gatekeeper uses it in Kubernetes.'],
+['Defense in depth','Multiple layers of security so one failure is not a breach.'],
+['OWASP Top 10 #1 (2025)','Broken Access Control.'],
+['Never open to 0.0.0.0/0','SSH (22) and RDP (3389). Use SSM Session Manager or a VPN.']];
+const Q=[
+['Q1','What does "shift left" mean?',['Move servers to another region','Do security checks earlier in the lifecycle','Only test in production','Hire more security staff'],1,'Earlier = cheaper and faster to fix.'],
+['Q2','Where should a production database password live?',['In config.py in git','In a README','In a secrets manager, fetched at runtime','In the Docker image'],2,'Secrets managers store, audit and rotate secrets.'],
+['Q3','You pushed an AWS key to a public repo. What first?',['Delete the repo','Revoke / rotate the key','Force-push to remove the commit','Wait and see'],1,'Bots scan GitHub in minutes; make the key useless first.'],
+['Q4','Which policy follows least privilege for an app that reads one bucket?',['"Action": "*"','"Action": "s3:*", "Resource": "*"','"Action": "s3:GetObject" on that bucket','AdministratorAccess'],2,'Only the action and resource needed.'],
+['Q5','Which scanner tests the RUNNING application from outside?',['SAST','SCA','DAST','SBOM'],2,'DAST = dynamic, black-box testing.'],
+['Q6','Which finds known CVEs in your npm or pip dependencies?',['SCA / dependency scanning','DAST','A load balancer','A WAF'],0,'SCA checks third-party components against vulnerability databases.'],
+['Q7','What does trivy image --exit-code 1 --severity CRITICAL app:1.0 do in CI?',['Fixes the CVEs','Fails the job if CRITICAL findings exist','Signs the image','Uploads the image'],1,'A non-zero exit code stops the pipeline.'],
+['Q8','An SBOM is...',['A firewall rule','A list of all components and versions in your software','A signing key','A type of CVE'],1,'Bill of materials, e.g. CycloneDX or SPDX.'],
+['Q9','Why pin an image by digest instead of a tag like :latest?',['Digests are shorter','A tag can point to a different image later; a digest cannot','Tags are not allowed','Digests skip scanning'],1,'Digest = exact content hash.'],
+['Q10','What is OPA used for?',['Writing policies as code and evaluating them','Storing secrets','Scanning images','Load balancing'],0,'Open Policy Agent evaluates Rego policies, e.g. in admission control.'],
+['Q11','Which is #1 in the OWASP Top 10 (2025)?',['Injection','Broken Access Control','Insecure Design','Cryptographic Failures'],1,'Broken Access Control stays at A01.'],
+['Q12','A database should usually be...',['Public with a strong password','In a private subnet, reachable only from the app','Open on 0.0.0.0/0 port 5432','On the load balancer'],1,'Private by default; allow only the app security group.'],
+['Q13','Best way for GitHub Actions to access AWS?',['Store a root access key as a secret','OIDC to assume a role with short-lived credentials','Hard-code keys in the workflow','Share a teammate\'s keys'],1,'No long-lived keys to leak.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 12 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

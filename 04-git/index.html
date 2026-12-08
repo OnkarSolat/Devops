@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 4 · Git and version control · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🌿 Chapter 4<small>Git and version control</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Git and version control</h1>
+    <div class="v">Save points, branches and teamwork: Git is how every DevOps change starts.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'save',g:'🌱 Basics',t:'Save points for code: repo, staging, commit',v:'Git is a time machine for your folder: every commit is a save point you can go back to.',e:'Like save points in a video game: you can try the scary boss fight, and if it goes badly you load your last save.',b:[
+ {t:'vs',h:'Life without vs with version control',a:['😱 Without','report_final.doc','report_final_v2_REAL.doc','"Who changed this?" nobody knows','One laptop dies = work gone'],b:['😎 With Git','One folder, full history','Every change: who, when, why','Undo any mistake','Copies on every teammate machine + GitHub']},
+ {t:'bigs',h:'Git in numbers',i:[['2005','Born','Linus Torvalds wrote it for the Linux kernel'],['3','Areas','working dir · staging · repo'],['40','Hex chars','in a full commit ID (SHA-1), you usually type the first 7'],['1','Command to start','git init']]},
+ {t:'flow',h:'The three areas a file moves through',n:1,i:[['📝','Working directory','the files you edit'],['📋','Staging area','"put in the box" with git add'],['🗃️','Repository (.git)','sealed save point with git commit']]},
+ {t:'viz',h:'Try it: edit, add, commit',id:'areas'},
+ {t:'code',h:'Your first repo',x:'git init -b main            # start a repo, first branch called main\ngit status                  # what changed? what is staged?\ngit add index.html          # stage one file (git add . = everything)\ngit commit -m "Add homepage" # save point with a message\ngit log --oneline           # list save points\ngit diff                    # unstaged changes\ngit diff --staged           # staged changes'},
+ {t:'pin',x:'One-time setup: git config --global user.name "Your Name" and git config --global user.email "you@example.com". Every commit carries this name.'}]},
+
+{id:'branch',g:'🌿 Branches',t:'Branches, merges and merge conflicts',v:'A branch is a cheap movable sticky note pointing at a commit. Merge joins two lines of work.',e:'Branches are parallel universes for your code. Merging is when two universes agree to become one again.',b:[
+ {t:'tiles',h:'Key ideas',i:[['🏷️','Branch','just a name pointing to a commit'],['👉','HEAD','"you are here": the branch you have checked out'],['⏩','Fast-forward merge','no new work on main? just slide the label forward'],['🔀','Merge commit','both sides moved: a new commit with 2 parents']]},
+ {t:'viz',h:'Git graph playground: commit, branch, switch, merge',id:'graph'},
+ {t:'code',h:'Branch commands',x:'git switch -c feature/login   # create + move to a new branch\ngit switch main               # go back to main\ngit branch                    # list branches (* = current)\ngit merge feature/login       # bring feature into the CURRENT branch\ngit branch -d feature/login   # delete a merged branch\ngit log --oneline --graph --all   # draw the graph in the terminal'},
+ {t:'flow',h:'Why conflicts happen',i:[['👩‍💻','main edits line 1','"Hello, world!"'],['🧑‍💻','feature edits line 1','"Hi there, world!"'],['🤷','git merge','Git cannot pick for you'],['🧩','You decide','edit file, add, commit']]},
+ {t:'viz',h:'Resolve a merge conflict',id:'conflict'},
+ {t:'pin',x:'Conflicts are normal and safe. Nothing is lost. If you panic mid-merge: git merge --abort puts everything back.'}]},
+
+{id:'rebase',g:'🌿 Branches',t:'Rebase vs merge',v:'Merge keeps the true history with a join point. Rebase replays your commits on top for a straight line.',e:'Merge is stapling two stories together. Rebase is rewriting your story so it starts after the latest chapter of theirs.',b:[
+ {t:'viz',h:'Same starting point, two ways to combine',id:'rebase'},
+ {t:'vs',h:'Pick one',a:['🔀 git merge','Never rewrites commits','Adds a merge commit','Safe on shared branches','History can look busy'],b:['📏 git rebase','Creates NEW commits (new IDs)','Straight, tidy line','Great for YOUR local branch','Never on commits others already pulled']},
+ {t:'code',h:'Typical rebase flow',x:'git switch feature/login\ngit fetch origin\ngit rebase origin/main     # replay my commits after the latest main\n# conflict? fix file, then:\ngit add file.txt\ngit rebase --continue      # or: git rebase --abort'},
+ {t:'pin',x:'Golden rule of rebase: do not rebase commits that you have already pushed and others are using.'}]},
+
+{id:'remote',g:'☁️ Teamwork',t:'Remotes, GitHub flow and pull requests',v:'Your repo lives on your laptop AND on GitHub. push sends, fetch looks, pull grabs and merges.',e:'GitHub is the shared class notebook. You copy it home (clone), add pages (commit), and hand them back (push).',b:[
+ {t:'tiles',h:'Remote verbs',i:[['📥','git clone URL','copy a whole repo + history to your machine'],['⬆️','git push','send your commits to the remote'],['👀','git fetch','download new commits, change nothing in your files'],['⬇️','git pull','fetch + merge into your branch']]},
+ {t:'viz',h:'Laptop vs GitHub simulator',id:'remote'},
+ {t:'flow',h:'GitHub flow: the everyday team loop',n:1,i:[['🌿','Branch','git switch -c fix-typo'],['💾','Commit','small commits'],['⬆️','Push','git push -u origin fix-typo'],['📬','Pull request','"please review + merge"'],['🧐','Review + CI','comments, green checks'],['🚀','Merge + deploy','main is always shippable']]},
+ {t:'cols',h:'Good code review',i:[['✍️ Author','Small PR (under ~400 lines)','Clear title + "why"','Screenshots for UI','Tests included'],['🧐 Reviewer','Be kind, be specific','Ask questions, do not command','Check logic, tests, security','Approve or request changes']]},
+ {t:'pin',x:'origin is just the default nickname for the remote you cloned from. git remote -v shows it.'}]},
+
+{id:'ship',g:'📦 Shipping',t:'.gitignore, tags, versions and team workflows',v:'Ignore junk, tag releases with semantic versions, and pick a branching style your team can live with.',e:'.gitignore is the "do not pack" list for your suitcase. A tag is a name sticker on one save point: "this is version 1.0".',b:[
+ {t:'code',h:'.gitignore example',x:'# dependencies + build output\nnode_modules/\ndist/\n.venv/\n__pycache__/\n# secrets: NEVER commit these\n.env\n*.pem\n# OS junk\n.DS_Store'},
+ {t:'pin',x:'.gitignore only ignores files not yet tracked. Already committed it? git rm --cached file then commit. A leaked secret must be rotated, deleting it is not enough.'},
+ {t:'bigs',h:'Semantic versioning: MAJOR.MINOR.PATCH',i:[['2.0.0','MAJOR','breaking change: old users must change their code'],['1.4.0','MINOR','new feature, still compatible'],['1.3.1','PATCH','bug fix only']]},
+ {t:'code',h:'Tags',x:'git tag -a v1.4.0 -m "Release 1.4.0"   # annotated tag on current commit\ngit tag                                # list tags\ngit push origin v1.4.0                 # tags are NOT pushed by default\ngit push origin --tags                 # push all tags'},
+ {t:'vs',h:'Branching strategies',a:['🚂 Trunk-based','Everyone merges to main daily','Short-lived branches (hours, a day or two)','Feature flags hide unfinished work','Loves CI/CD, used by most fast teams'],b:['🌳 GitFlow','main + develop + feature/ + release/ + hotfix/','Long-lived branches','Fits scheduled, versioned releases','More merges, slower feedback']},
+ {t:'pin',x:'Beginners: start with GitHub flow (one main + short feature branches + PRs). It is trunk-based in spirit.'}]},
+
+{id:'undo',g:'⏪ Undo',t:'Undoing things + cheat sheet',v:'restore fixes files, reset moves your branch back, revert adds an "anti-commit". Pushed already? Use revert.',e:'reset is erasing your diary page. revert is writing a new page saying "ignore what I wrote yesterday". If friends already read the diary, write the new page.',b:[
+ {t:'fork',h:'Which undo?',q:'Is the commit already pushed and shared?',l:['✅ No, only on my laptop','git reset --soft HEAD~1 : undo commit, keep changes staged','git reset HEAD~1 : undo commit, keep changes unstaged (--mixed, the default)','git reset --hard HEAD~1 : undo commit AND throw changes away ⚠️'],r:['🌍 Yes, others have it','git revert &lt;commit-id&gt;','makes a NEW commit that undoes it','history stays honest, nobody breaks']},
+ {t:'table',h:'Undo cheat sheet',hd:['I want to...','Command','Danger'],r:[['Throw away edits in a file','git restore file.txt','loses those edits'],['Unstage a file (keep edits)','git restore --staged file.txt','safe'],['Fix the last commit message','git commit --amend -m "better"','local only'],['Undo last commit, keep work','git reset --soft HEAD~1','local only'],['Undo a pushed commit','git revert abc1234','safe'],['Find a "lost" commit','git reflog','safe, your safety net']]},
+ {t:'table',h:'Everyday cheat sheet',hd:['Task','Command'],r:[['Start / copy','git init -b main · git clone URL'],['See state','git status · git log --oneline --graph · git diff'],['Save','git add . · git commit -m "msg"'],['Branch','git switch -c name · git switch main · git branch -d name'],['Combine','git merge name · git rebase main'],['Share','git push -u origin name · git fetch · git pull'],['Park work','git stash · git stash pop'],['Release','git tag -a v1.0.0 -m "v1" · git push origin --tags']]},
+ {t:'pin',x:'Almost nothing in Git is truly lost for about 90 days: git reflog remembers where HEAD has been.'}]},
+
+{id:'res',g:'📚 Resources',t:'📚 Best resources',v:'Play a game first, then read the book when you are curious.',e:'Learn to ride with training wheels (games), then read the manual (Pro Git) when you want to know how the bike works.',b:[
+ {t:'tiles',h:'Start here',i:[['🎮','Learn Git Branching','<a href="https://learngitbranching.js.org" target="_blank" rel="noopener" style="overflow-wrap:anywhere">learngitbranching.js.org</a> · visual levels for branch, merge, rebase · free'],['📖','Pro Git book','<a href="https://git-scm.com/book" target="_blank" rel="noopener" style="overflow-wrap:anywhere">git-scm.com/book</a> · the official, complete book · free'],['🕹️','Oh My Git!','<a href="https://ohmygit.org" target="_blank" rel="noopener" style="overflow-wrap:anywhere">ohmygit.org</a> · card game that teaches Git · free'],['🐙','GitHub Skills','<a href="https://skills.github.com" target="_blank" rel="noopener" style="overflow-wrap:anywhere">skills.github.com</a> · hands-on courses inside real repos: PRs, Actions · free']]},
+ {t:'table',h:'Which one when',hd:['Resource','Best for','Cost'],r:[['Learn Git Branching','Seeing branches move, rebase practice','Free'],['Oh My Git!','Absolute first contact, fun','Free'],['GitHub Skills','Pull requests, review, GitHub features','Free'],['Pro Git','Deep understanding, reference','Free']]},
+ {t:'pin',x:'Do the first 4 levels of Learn Git Branching today. 20 minutes, and branches will "click".'}]},
+
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: a tiny repo with a real PR',v:'Make a repo, branch, cause a conflict on purpose, fix it, open a pull request, tag a release.',e:'You will break things on purpose in a safe sandbox, so the real thing never scares you.',b:[
+ {t:'steps',h:'Project 1: Conflict on purpose (30 min)',k:'git-p1',i:[['Make a repo','mkdir git-play && cd git-play && git init -b main'],['First commit','echo "Hello, world!" > greeting.txt && git add . && git commit -m "First"'],['Branch + change line 1','git switch -c friendly · edit to "Hi there, world!" · commit'],['Change the same line on main','git switch main · edit to "Hello, everyone!" · commit'],['Merge and see the conflict','git merge friendly · open greeting.txt, read the <<<<<<< ======= >>>>>>> markers'],['Resolve','pick a line, delete markers, git add greeting.txt && git commit'],['Look at the graph','git log --oneline --graph --all'],['✅ Done when','the graph shows a merge commit with two parents and git status says "nothing to commit"']]},
+ {t:'steps',h:'Project 2: GitHub flow with a PR and a tag (45 min)',k:'git-p2',i:[['Create a GitHub repo','github.com → New repository, add a README'],['Clone it','git clone https://github.com/YOU/REPO.git'],['Add a .gitignore','include .env and .DS_Store, commit on main, git push'],['Feature branch','git switch -c add-about · create about.md · commit'],['Push the branch','git push -u origin add-about'],['Open a pull request','write what + why, review your own diff, merge it'],['Update + tag','git switch main && git pull · git tag -a v1.0.0 -m "First release" · git push origin v1.0.0'],['✅ Done when','GitHub shows the merged PR and a v1.0.0 tag under Releases/Tags']]},
+ {t:'tiles',h:'Stretch goals',i:[['📏','Rebase it','redo project 2 with git rebase main before merging'],['⏪','Revert practice','git revert a pushed commit, see the anti-commit'],['🔐','Protect main','GitHub settings: require a PR before merging'],['🎮','Finish a level set','Learn Git Branching "Main" tab, all of section 1']]},
+ {t:'pin',x:'If you can create, conflict, resolve and PR without notes, you know enough Git for every chapter that follows.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const gbtn=(t,on)=>{const b=H('button',on?'on':'',t);return b};
+const term=(h)=>`<pre style="margin-top:10px;min-height:${h||60}px;white-space:pre-wrap"></pre>`;
+
+VIZ.areas=el=>{const F=['index.html','style.css','README.md'];let st={},commits=[];
+ const reset=()=>{st={};F.forEach(f=>st[f]='untracked');commits=[]};reset();
+ const hx=()=>Math.random().toString(16).slice(2,9);
+ el.innerHTML=`<div class="cap" style="text-align:left;margin:0 0 8px">Click a file in the working directory to <b>git add</b> it. Click ✏️ on a committed file to edit it again.</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" class="ar3"></div><div class="btns" style="margin-top:10px"></div>${term(90)}`;
+ const g=el.querySelector('.ar3'),bs=el.querySelector('.btns'),out=el.querySelector('pre');let last='$ git init -b main\nInitialized empty Git repository';
+ const box=(t,c,inner)=>`<div style="border:2px solid ${c};border-radius:12px;padding:10px;min-height:170px"><div style="font-weight:800;font-size:13px;color:${c};margin-bottom:8px">${t}</div>${inner}</div>`;
+ const chip=(f,c,act,lab)=>`<button data-f="${f}" data-a="${act}" class="tg" style="display:block;width:100%;margin:5px 0;text-align:left;border-color:${c};color:${c}">${lab}</button>`;
+ const draw=()=>{
+  const w=F.filter(f=>st[f]==='untracked'||st[f]==='modified').map(f=>chip(f,st[f]==='untracked'?C.r:C.y,'add',`${st[f]==='untracked'?'🆕':'✏️'} ${f} <small style="font-weight:500">(${st[f]})</small>`)).join('')||'<div class="cap">clean ✨</div>';
+  const s=F.filter(f=>st[f]==='staged').map(f=>chip(f,C.g,'unstage',`📋 ${f}`)).join('')||'<div class="cap">empty</div>';
+  const r=(commits.length?commits.slice().reverse().map(c=>`<div style="font:12px ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:5px 7px;margin:5px 0"><b style="color:${C.a}">${c.id}</b> ${c.m}<br><span style="color:${C.m}">${c.f.join(', ')}</span></div>`).join(''):'<div class="cap">no commits yet</div>')+F.filter(f=>st[f]==='clean').map(f=>chip(f,C.m,'edit',`✏️ edit ${f}`)).join('');
+  g.innerHTML=box('📝 Working directory',C.y,w)+box('📋 Staging area',C.g,s)+box('🗃️ Repository',C.a,r);
+  const stg=F.filter(f=>st[f]==='staged'),mod=F.filter(f=>st[f]==='modified'),un=F.filter(f=>st[f]==='untracked');
+  let o='$ git status\n';if(stg.length)o+='Changes to be committed:\n'+stg.map(f=>'   '+f).join('\n')+'\n';if(mod.length)o+='Changes not staged for commit:\n'+mod.map(f=>'   modified: '+f).join('\n')+'\n';if(un.length)o+='Untracked files:\n'+un.map(f=>'   '+f).join('\n')+'\n';if(!stg.length&&!mod.length&&!un.length)o+='nothing to commit, working tree clean\n';
+  out.innerHTML=`<span style="color:#a5b4fc">${esc(last)}</span>\n\n${esc(o)}`;
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=b.dataset.f,a=b.dataset.a;if(a==='add'){st[f]='staged';last='$ git add '+f}else if(a==='unstage'){st[f]=commits.some(c=>c.f.includes(f))?'modified':'untracked';last='$ git restore --staged '+f}else{st[f]='modified';last='(you edited '+f+' in your editor)'}draw()});
+  bs.innerHTML='';const cm=H('button','on','💾 git commit -m "..."');cm.onclick=()=>{const s2=F.filter(f=>st[f]==='staged');if(!s2.length){last='$ git commit -m "save"\nnothing added to commit (use "git add")';draw();return}const ms=['First commit','Add styles','Update readme','Tweak homepage','Fix typo','More polish'];const c={id:hx(),m:ms[commits.length%ms.length],f:s2};commits.push(c);s2.forEach(f=>st[f]='clean');last=`$ git commit -m "${c.m}"\n[main ${c.id}] ${c.m}\n ${s2.length} file(s) changed`;draw()};
+  const al=H('button','','➕ git add .');al.onclick=()=>{F.forEach(f=>{if(st[f]==='untracked'||st[f]==='modified')st[f]='staged'});last='$ git add .';draw()};
+  const rs=H('button','','↺ start over');rs.onclick=()=>{reset();last='$ git init -b main\nInitialized empty Git repository';draw()};bs.append(al,cm,rs)};
+ draw()};
+
+VIZ.graph=el=>{let cm,br,head,n,nb;const LN=['main','feature-1','feature-2'],LC=[C.a,C.p,C.c];
+ const reset=()=>{cm=[{id:0,p:[],lane:0,m:'C0'}];br={main:0};head='main';n=1;nb=0};reset();
+ el.innerHTML=`<div class="btns"></div><div class="sw" style="overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)"></div>${term(40)}`;
+ const bs=el.querySelector('.btns'),sw=el.querySelector('.sw'),out=el.querySelector('pre');let log='$ git init -b main && git commit -m "C0"';
+ const anc=(a,b)=>{const s=[b],seen=new Set();while(s.length){const x=s.pop();if(x===a)return true;if(seen.has(x))continue;seen.add(x);cm[x].p.forEach(p=>s.push(p))}return false};
+ const draw=()=>{const X=i=>40+i*64,Y=l=>40+l*62,Wd=Math.max(700,X(cm.length)+130);
+  let s=`<svg viewBox="0 0 ${Wd} 210" style="width:${Wd}px;height:210px;display:block">`;
+    cm.forEach(c=>c.p.forEach(pi=>{const p=cm[pi],x1=X(p.id),y1=Y(p.lane),x2=X(c.id),y2=Y(c.lane);s+=`<path d="M${x1} ${y1} C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}" fill="none" stroke="${LC[c.p.length>1&&pi===c.p[1]?p.lane:c.lane]}" stroke-width="3"/>`}));
+  cm.forEach(c=>{s+=`<circle cx="${X(c.id)}" cy="${Y(c.lane)}" r="${c.p.length>1?13:11}" fill="${c.p.length>1?'#fff':LC[c.lane]}" stroke="${LC[c.lane]}" stroke-width="3"/><text x="${X(c.id)}" y="${Y(c.lane)+4}" text-anchor="middle" font-size="10" font-weight="800" fill="${c.p.length>1?LC[c.lane]:'#fff'}">${c.m}</text>`});
+  const at={};Object.entries(br).forEach(([b,id])=>{const k=at[id]=(at[id]||0)+1,c=cm[id],x=X(id)+16,y=Y(c.lane)-30+(k-1)*-18+(c.lane===2?-0:0);const lab=(b===head?'HEAD → ':'')+b,w=lab.length*6.6+12;s+=`<rect x="${x-4}" y="${y-12}" width="${w}" height="17" rx="5" fill="${b===head?C.k:'#fff'}" stroke="${LC[LN.indexOf(b)]}"/><text x="${x+2}" y="${y+1}" font-size="11" font-weight="700" fill="${b===head?'#fff':LC[LN.indexOf(b)]}">${lab}</text>`});
+  sw.innerHTML=s+'</svg>';sw.scrollLeft=9999;out.textContent=log;
+  bs.innerHTML='';const add=(t,f,on)=>{const b=H('button',on?'on':'',t);b.onclick=()=>{f();draw()};bs.appendChild(b)};
+  add('💾 Commit',()=>{const c={id:cm.length,p:[br[head]],lane:LN.indexOf(head),m:'C'+n++};cm.push(c);br[head]=c.id;log=`$ git commit -m "${c.m}"   (${head} moves forward)`},1);
+  if(nb<2)add('🌿 New branch',()=>{const b=LN[++nb];br[b]=br[head];head=b;log=`$ git switch -c ${b}   (new label on the same commit, HEAD moves to it)`});
+  Object.keys(br).filter(b=>b!==head).forEach(b=>add('👉 switch to '+b,()=>{head=b;log=`$ git switch ${b}`}));
+  Object.keys(br).filter(b=>b!==head).forEach(b=>add(`🔀 merge ${b} into ${head}`,()=>{const a=br[head],t=br[b];if(anc(t,a)){log=`$ git merge ${b}\nAlready up to date.`;return}if(anc(a,t)){br[head]=t;log=`$ git merge ${b}\nFast-forward: ${head} just slides to ${cm[t].m}, no new commit`;return}const c={id:cm.length,p:[a,t],lane:LN.indexOf(head),m:'M'};cm.push(c);br[head]=c.id;log=`$ git merge ${b}\nMerge made by the 'ort' strategy: new merge commit with 2 parents`}));
+  add('↺ reset',()=>{reset();log='$ git init -b main && git commit -m "C0"'})};
+ draw()};
+
+VIZ.conflict=el=>{const O={ours:['Hello, world!'],theirs:['Hi there, world!'],both:['Hello, world!','Hi there, world!'],own:['Hey there, everyone!']};
+ el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="rowlab">greeting.txt after git merge feature</div><pre class="f1" style="font-size:13px"></pre></div><div><div class="rowlab">your result</div><pre class="f2" style="font-size:13px;min-height:120px"></pre></div></div><div class="btns" style="margin-top:10px"></div><div class="cap"></div>`;
+ const f1=el.querySelector('.f1'),f2=el.querySelector('.f2'),bs=el.querySelector('.btns'),cap=el.querySelector('.cap');
+ f1.innerHTML=`<span style="color:#9ca3af">Greetings file</span>\n<span style="color:#fca5a5">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>   <span style="color:#9ca3af">← ours (main)</span>\n<span style="color:#a5b4fc">Hello, world!</span>\n<span style="color:#fde68a">=======</span>\n<span style="color:#f9a8d4">Hi there, world!</span>\n<span style="color:#fca5a5">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</span> <span style="color:#9ca3af">← theirs</span>\n<span style="color:#9ca3af">Have a nice day</span>`;
+ const show=k=>{[...bs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(!k){f2.innerHTML='<span style="color:#fca5a5">CONFLICT (content): Merge conflict in greeting.txt\nAutomatic merge failed; fix conflicts and then commit the result.</span>';cap.textContent='Pick how to resolve. In real life you just edit the file in your editor.';return}
+  f2.innerHTML=`<span style="color:#9ca3af">Greetings file</span>\n${O[k].map(x=>`<span style="color:#86efac">${x}</span>`).join('\n')}\n<span style="color:#9ca3af">Have a nice day</span>\n\n<span style="color:#a5b4fc">$ git add greeting.txt\n$ git commit -m "Merge feature"</span>\n<span style="color:#86efac">✔ conflict resolved, markers gone</span>`;cap.textContent='Rule: delete all three marker lines, keep the text you want, then add + commit.'};
+ [['ours','Keep ours (main)'],['theirs','Keep theirs (feature)'],['both','Keep both'],['own','Write my own'],['','↺ reset']].forEach(([k,t])=>{const b=H('button','',t);b.dataset.k=k;b.onclick=()=>show(k);bs.appendChild(b)});show('')};
+
+VIZ.rebase=el=>{const M={before:'Before: main got C3 and C4 after you branched, your feature has D and E',merge:'git merge: a new merge commit M ties both lines. Nothing rewritten.',rebase:"git rebase main: D and E are replayed after C3 as NEW commits D' and E' (new IDs). Straight line."};
+ const bs=H('div','btns'),sv=H('div',''),cap=H('div','cap');el.append(bs,sv,cap);
+ const node=(x,y,t,c,ghost)=>`<circle cx="${x}" cy="${y}" r="17" fill="${ghost?'#fff':c}" stroke="${c}" stroke-width="3" ${ghost?'stroke-dasharray="4 3" opacity=".5"':''}/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="800" font-size="13" fill="${ghost?c:'#fff'}" ${ghost?'opacity=".5"':''}>${t}</text>`;
+ const ln=(a,b,c,y1,y2,d)=>`<path d="M${a} ${y1} C${(a+b)/2} ${y1} ${(a+b)/2} ${y2} ${b} ${y2}" fill="none" stroke="${c}" stroke-width="3" ${d?'stroke-dasharray="5 4" opacity=".4"':''}/>`;
+ const tag=(x,y,t,c)=>`<rect x="${x-34}" y="${y}" width="68" height="20" rx="6" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+14}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${t}</text>`;
+ const show=k=>{[...bs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));let s=`<svg viewBox="0 0 760 200" style="width:100%">`;const a=C.a,p=C.p,y0=70,y1=150;
+  s+=ln(60,160,a,y0,y0)+ln(160,260,a,y0,y0)+ln(260,360,a,y0,y0);
+  if(k==='before'||k==='merge'){s+=ln(160,300,p,y0,y1)+ln(300,400,p,y1,y1);s+=node(300,y1,'D',p)+node(400,y1,'E',p)}
+  if(k==='merge'){s+=ln(360,500,a,y0,y0)+ln(400,500,p,y1,y0);s+=node(500,y0,'M',a)+tag(500,y0-48,'main',a)+tag(400,y1+24,'feature',p)}
+  if(k==='before')s+=tag(360,y0-48,'main',a)+tag(400,y1+24,'feature',p);
+  if(k==='rebase'){s+=ln(160,300,p,y0,y1,1)+ln(300,400,p,y1,y1,1)+node(300,y1,'D',p,1)+node(400,y1,'E',p,1);s+=ln(360,470,p,y0,y0)+ln(470,580,p,y0,y0)+node(470,y0,"D'",p)+node(580,y0,"E'",p)+tag(360,y0-48,'main',a)+tag(580,y0-48,'feature',p)+`<text x="350" y="${y1+40}" font-size="12" fill="${C.m}" text-anchor="middle">old D, E (left behind)</text>`}
+  s+=node(60,y0,'C1',a)+node(160,y0,'C2',a)+node(260,y0,'C3',a)+node(360,y0,'C4',a);sv.innerHTML=s+'</svg>';cap.textContent=M[k]};
+ [['before','1 · Before'],['merge','2a · merge'],['rebase','2b · rebase']].forEach(([k,t])=>{const b=H('button','',t);b.dataset.k=k;b.onclick=()=>show(k);bs.appendChild(b)});show('before')};
+
+VIZ.remote=el=>{let loc,rem,trk,n,tm;const reset=()=>{loc=['A','B'];rem=['A','B'];trk=['A','B'];n=1;tm=1};reset();
+ el.innerHTML=`<div class="rr2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div><div class="btns" style="margin-top:10px"></div>${term(50)}`;
+ const g=el.querySelector('.rr2'),bs=el.querySelector('.btns'),out=el.querySelector('pre');let log='$ git clone https://github.com/team/app.git';
+ const chips=(a,c)=>a.map(x=>`<span class="chip" style="border-color:${x[0]==='T'?C.p:x[0]==='M'?C.k:c};color:${x[0]==='T'?C.p:x[0]==='M'?C.k:c};margin:3px">${x}</span>`).join('<span style="color:var(--mut)">→</span>');
+ const has=(a,b)=>b.every(x=>a.includes(x));
+ const draw=()=>{g.innerHTML=`<div style="border:2px solid ${C.a};border-radius:12px;padding:12px"><b>💻 Your laptop</b><div class="rowlab">main</div><div>${chips(loc,C.a)}</div><div class="rowlab">origin/main (last time you looked)</div><div style="opacity:.75">${chips(trk,C.m)}</div></div><div style="border:2px solid ${C.k};border-radius:12px;padding:12px"><b>☁️ GitHub (origin)</b><div class="rowlab">main</div><div>${chips(rem,C.a)}</div><div class="cap" style="text-align:left">pink = teammate commits</div></div>`;out.textContent=log};
+ const act={'💾 commit':()=>{const c='L'+n++;loc.push(c);log=`$ git commit -m "${c}"   (only on your laptop)`},
+  '🧑‍💻 teammate pushes':()=>{const c='T'+tm++;rem.push(c);log=`(a teammate pushed ${c} to GitHub. Your laptop does not know yet.)`},
+  '👀 git fetch':()=>{trk=rem.slice();log='$ git fetch\norigin/main updated. Your main and files did not change.'},
+  '⬇️ git pull':()=>{trk=rem.slice();if(has(loc,trk)){log='$ git pull\nAlready up to date.';return}if(has(trk,loc)){loc=trk.slice();log='$ git pull\nFast-forward';return}loc=loc.concat(trk.filter(x=>!loc.includes(x))).concat(['M'+n++]);log='$ git pull\nfetch + merge: made merge commit '+loc[loc.length-1]},
+  '⬆️ git push':()=>{if(!has(loc,rem)){log='$ git push\n! [rejected] main -> main (fetch first)\nGitHub has commits you do not have. Pull first.';return}if(has(rem,loc)){log='$ git push\nEverything up-to-date';return}rem=loc.slice();trk=loc.slice();log='$ git push\nmain -> main ✔'},
+  '↺ reset':()=>{reset();log='$ git clone https://github.com/team/app.git'}};
+ Object.entries(act).forEach(([t,f],i)=>{const b=H('button',i===0?'on':'',t);b.onclick=()=>{f();draw()};bs.appendChild(b)});draw()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['What is a commit?','A saved snapshot (save point) of your staged files, with author, time and message'],
+['What does git add do?','Moves changes into the staging area, ready for the next commit'],
+['Working dir vs staging vs repo','Edit here → stage here → saved here'],
+['What is a branch?','A movable name that points to a commit'],
+['What is HEAD?','"You are here": the branch or commit you have checked out'],
+['Fast-forward merge','Target had no new commits, so the label just slides forward. No merge commit.'],
+['Merge conflict markers','<<<<<<< ours ======= theirs >>>>>>>'],
+['How to finish a conflict','Edit the file, remove markers, git add, git commit'],
+['git fetch vs git pull','fetch downloads only. pull = fetch + merge'],
+['What is origin?','Default nickname of the remote you cloned from'],
+['Push rejected (fetch first)?','The remote has commits you lack. git pull, then push.'],
+['Rebase golden rule','Never rebase commits others already pulled'],
+['git revert vs git reset','revert adds an undo commit (safe when pushed). reset moves the branch back (local only).'],
+['git reset --hard','Moves branch back AND deletes uncommitted changes ⚠️'],
+['git restore --staged f','Unstage f, keep your edits'],
+['.gitignore','List of file patterns Git should not track (node_modules/, .env)'],
+['SemVer 1.4.2','MAJOR 1 · MINOR 4 · PATCH 2'],
+['Breaking change bumps...','MAJOR: 1.4.2 → 2.0.0'],
+['Pull request','A request to merge a branch, with review + CI checks'],
+['Trunk-based development','Everyone merges small changes to main often'],
+['git reflog','History of where HEAD has been: your "lost commit" finder']];
+const Q=[
+['Q1','You changed app.js. Which command puts it in the staging area?',['git commit app.js','git add app.js','git push app.js','git stage --save'],1,'git add stages changes. commit saves what is staged.'],
+['Q2','What does git status show?',['Remote branches only','Which files are modified, staged or untracked','The full commit history','Your Git version'],1,'status is your "where am I" command.'],
+['Q3','You are on main. main has no new commits since feature branched off. git merge feature does what?',['Creates a merge commit','Fast-forwards main to feature','Deletes feature','Fails with a conflict'],1,'Nothing to combine, so main just slides forward.'],
+['Q4','In a conflict during git merge feature (on main), the part between <<<<<<< HEAD and ======= is...',['From feature','From main (ours)','From the remote','Random'],1,'HEAD = the branch you are on = ours.'],
+['Q5','What does git fetch change?',['Your files','Your current branch','Only remote-tracking refs like origin/main','Nothing at all'],2,'fetch updates origin/main, your work stays untouched.'],
+['Q6','git push is rejected with "fetch first". Best next step?',['git push --force','git pull, fix any conflict, then push','Delete the repo','git reset --hard'],1,'Get teammates\' commits first. Force push would erase their work.'],
+['Q7','A bad commit is already on GitHub and teammates pulled it. Safest undo?',['git reset --hard HEAD~1 then force push','git revert <id>','Delete .git','git commit --amend'],1,'revert adds a new commit, no history rewrite.'],
+['Q8','Which is true about rebase?',['It never changes commit IDs','It replays commits as new commits, giving a linear history','It is the same as git pull','It deletes branches'],1,'New commits, new IDs, straight line.'],
+['Q9','Which file should go into .gitignore?',['README.md','.env with secrets','index.html','.gitignore itself'],1,'Secrets never go in Git.'],
+['Q10','Version 2.3.4 gets a backwards-compatible new feature. Next version?',['2.3.5','2.4.0','3.0.0','2.4.4'],1,'MINOR bump resets PATCH to 0.'],
+['Q11','Which workflow uses short-lived branches merged to main very often?',['GitFlow','Trunk-based development','Waterfall','Fork-only'],1,'Trunk-based keeps main always fresh, great for CI/CD.'],
+['Q12','You want to undo your last LOCAL commit but keep the changes staged.',['git reset --soft HEAD~1','git reset --hard HEAD~1','git revert HEAD','git restore .'],0,'--soft keeps everything staged.'],
+['Q13','Tags you created locally...',['Are pushed automatically','Need git push origin <tag> or --tags','Cannot be pushed','Are branches'],1,'Tags are not pushed by default.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 4 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

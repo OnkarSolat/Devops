@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 13 · Capstone projects and your career path · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🚀 Chapter 13<small>Capstone projects and your career path</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Capstone projects and your career path</h1>
+    <div class="v">Learn by building: 9 projects from first deploy to full platform, plus the certs and plan to get hired.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const lk=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t||u}</a>`;
+const ch=(n)=>{const f={1:'01-what-is-devops',2:'02-linux',3:'03-networking',4:'04-git',5:'05-scripting',6:'06-cloud-aws',7:'07-docker',8:'08-kubernetes',9:'09-cicd',10:'10-iac',11:'11-observability-sre',12:'12-devsecops',13:'13-capstone-projects'};return `<a href="../${f[n]}/index.html">Ch ${n}</a>`};
+const PJ=(id,n,lvl,t,v,e,arch,sk,st,cv)=>({id,g:`${'⭐'.repeat(lvl)} Project ${n}`,t,v,e,b:[
+ {t:'flow',h:'Architecture',i:arch},
+ {t:'tiles',h:'Skills you use',i:sk.map(s=>[s[0],s[1],s[2]])},
+ {t:'steps',h:'Build checklist',k:'c13-'+id,i:st},
+ {t:'pin',x:'📄 On your resume: '+cv}]});
+const L=[
+{id:'pick',g:'🧭 Start here',t:'Pick your next project',v:'Nine projects, easiest first. Each one reuses the last, so your portfolio grows like stairs.',e:'Like levels in a video game: you unlock the next level by beating the one before, and each level uses the moves you already learned.',b:[
+ {t:'viz',h:'Answer 5 questions, get a project',id:'picker'},
+ {t:'table',h:'The nine, ordered by difficulty',hd:['#','Project','Level','Time','Main chapters'],r:[['1','Static site on S3 + CloudFront + GitHub Actions','⭐','1 weekend',ch(6)+' '+ch(9)],['2','Cloud Resume Challenge','⭐⭐','2 to 4 weeks',ch(6)+' '+ch(10)],['3','Dockerized 3-tier app with compose','⭐⭐','1 weekend',ch(7)],['4','Terraform VPC + EC2 + RDS, remote state','⭐⭐⭐','1 week',ch(10)+' '+ch(3)],['5','CI/CD to Kubernetes with Helm, rolling + canary','⭐⭐⭐','1 to 2 weeks',ch(8)+' '+ch(9)],['6','GitOps with Argo CD','⭐⭐⭐','1 week',ch(9)],['7','Observability: Prometheus + Grafana + SLO','⭐⭐⭐⭐','1 week',ch(11)],['8','DevSecOps pipeline: Trivy + secrets + SBOM gate','⭐⭐⭐⭐','1 week',ch(12)],['9','Full platform capstone','⭐⭐⭐⭐⭐','3 to 6 weeks','all']]},
+ {t:'pin',x:'Three finished, well-documented projects beat nine half-done ones. Cloud costs money: set an AWS budget alarm first and destroy what you are not using.'}]},
+PJ('p1',1,1,'Static site on S3 + CloudFront, deployed by GitHub Actions','Your first real cloud deploy: push to main, the site updates worldwide in a minute.','You put your drawing in a safe box (S3), and a delivery network (CloudFront) makes copies near everyone so it loads fast. A robot (GitHub Actions) does the copying for you.',
+ [['💻','git push','main branch'],['🤖','GitHub Actions','OIDC role, no keys'],['🪣','S3 bucket','private, versioned'],['🌍','CloudFront','HTTPS + cache at the edge'],['🙂','Visitors','your-site.com']],
+ [['☁️','AWS S3, CloudFront, IAM',ch(6)],['🔁','GitHub Actions',ch(9)],['🌿','Git',ch(4)],['🌐','DNS, HTTPS',ch(3)]],
+ [['Make a tiny site','index.html + style.css in a new GitHub repo'],['Create a private S3 bucket','keep Block Public Access ON; CloudFront will read it via Origin Access Control (OAC)'],['Create a CloudFront distribution','origin = the bucket, default root object index.html, redirect HTTP to HTTPS'],['Let GitHub log in to AWS without keys','IAM OIDC provider + a role trusted for your repo only'],['Write the workflow','.github/workflows/deploy.yml: aws-actions/configure-aws-credentials, then aws s3 sync ./site s3://BUCKET --delete'],['Clear the cache on deploy','aws cloudfront create-invalidation --distribution-id ID --paths "/*"'],['(Optional) custom domain','Route 53 + an ACM certificate in us-east-1 for CloudFront'],['✅ Done when','a commit to main changes the live HTTPS site with no manual step']],
+ 'Built a CI/CD pipeline (GitHub Actions + OIDC) deploying a static site to S3 + CloudFront with HTTPS and cache invalidation; zero long-lived AWS keys.'),
+PJ('p2',2,2,'Cloud Resume Challenge','The famous one: a resume website with a live visitor counter, all in code and CI/CD.','You build a website about you, plus a little counter that remembers how many people visited, like a guestbook that counts itself.',
+ [['🌍','CloudFront + S3','resume HTML/CSS'],['🧮','JavaScript','calls the API'],['🚪','API Gateway','HTTPS endpoint'],['λ','Lambda (Python)','count += 1'],['🗄️','DynamoDB','stores the count']],
+ [['☁️','Serverless on AWS',ch(6)],['🏗️','IaC: Terraform or SAM',ch(10)],['📜','Python + tests',ch(5)],['🔁','CI/CD front + back end',ch(9)]],
+ [['Read the official steps','cloudresumechallenge.dev (the AWS edition)'],['Resume as HTML + CSS','host it like Project 1 (S3 + CloudFront + HTTPS + DNS)'],['DynamoDB table','one item: id = "visits", count = number'],['Lambda in Python','atomic update with UpdateItem ADD, returns the new count'],['API Gateway','route GET /count to the Lambda, enable CORS for your domain only'],['Tests','pytest for the Lambda (mock DynamoDB with moto)'],['All in IaC','Terraform or AWS SAM, nothing clicked by hand'],['Two pipelines','front end deploys the site; back end runs tests then deploys the infra'],['✅ Done when','the counter goes up on refresh and you wrote a blog post about it']],
+ 'Completed the Cloud Resume Challenge: serverless API (API Gateway, Lambda, DynamoDB) with Terraform and tested CI/CD; blog post linked.'),
+PJ('p3',3,2,'Dockerized 3-tier app with docker compose','Frontend, API and database, each in its own container, started with one command.','Three toy blocks that snap together: the window you look through (frontend), the brain (API), and the memory box (database).',
+ [['🖥️','Frontend','nginx serving the UI'],['🧠','API','Python or Node in a container'],['🐘','PostgreSQL','official image'],['💾','Volume','data survives restarts']],
+ [['🐳','Dockerfile, compose',ch(7)],['🌐','ports, networks',ch(3)],['🐧','logs, exec',ch(2)],['🔐','.env, non-root user',ch(12)]],
+ [['Write the API','2 endpoints: GET /health and GET /items reading from Postgres'],['Dockerfile per service','multi-stage, small base image, USER non-root, .dockerignore'],['compose.yaml','services: web, api, db; a named volume for db data'],['Health checks','db healthcheck with pg_isready; api depends_on db condition: service_healthy'],['Config by env','DATABASE_URL from a .env file that is in .gitignore'],['Run it','docker compose up -d --build, then docker compose logs -f api'],['Prove persistence','add data, docker compose down, up again: data still there'],['✅ Done when','a fresh clone runs with one command and the README shows how']],
+ 'Containerized a 3-tier app (nginx, API, PostgreSQL) with multi-stage images, health checks, persistent volumes and one-command local setup.'),
+PJ('p4',4,3,'Terraform a VPC + EC2 + RDS environment with remote state','A real network in code: public and private subnets, a server, and a private database.','You draw the blueprint of a house (Terraform) and a robot builds exactly that house, every time, and can tear it down when you are done.',
+ [['📝','Terraform code','modules + variables'],['🗃️','Remote state','S3 backend + locking'],['🌐','VPC','public + private subnets in 2 AZs'],['🖥️','EC2','public subnet, SSM access'],['🐘','RDS','private subnets only']],
+ [['🏗️','Terraform',ch(10)],['🌐','CIDR, subnets, routes',ch(3)],['☁️','VPC, SG, IAM',ch(6)],['🔐','least privilege',ch(12)]],
+ [['State first','S3 bucket (versioning ON) as backend; enable locking (use_lockfile = true on Terraform 1.10+, or a DynamoDB table)'],['VPC module','10.0.0.0/16, 2 public /24 + 2 private /24 across 2 AZs, IGW, route tables'],['Security groups','EC2: 443 from the internet; RDS: 5432 only from the EC2 security group'],['EC2','Amazon Linux 2023, IAM role for SSM Session Manager instead of open SSH'],['RDS','PostgreSQL in a DB subnet group (private), password in Secrets Manager'],['Plan like a pro','terraform fmt, validate, plan -out tfplan, apply tfplan'],['Show drift','change a tag in the console, run plan, watch Terraform notice'],['Clean up','terraform destroy (RDS and NAT cost money by the hour)'],['✅ Done when','destroy + apply rebuilds the same environment from zero']],
+ 'Provisioned a multi-AZ AWS environment (VPC, EC2, RDS) with Terraform modules and S3 remote state with locking; reproducible with one apply.'),
+PJ('p5',5,3,'CI/CD pipeline to Kubernetes with Helm, rolling + canary','Every merge builds, tests, ships an image and rolls it into a cluster with no downtime.','Instead of swapping every light bulb in a stadium at once, you change a few, check they shine, then do the rest.',
+ [['🌿','Pull request','tests run'],['🏗️','Build + push','image tagged with git SHA'],['📦','Registry','GHCR or ECR'],['⛵','helm upgrade','--install --atomic'],['☸️','Cluster','kind locally or EKS']],
+ [['☸️','Deployments, Services, probes',ch(8)],['🔁','GitHub Actions',ch(9)],['🐳','images',ch(7)],['📈','watch rollouts',ch(11)]],
+ [['Local cluster','kind create cluster (or EKS with Terraform from Project 4)'],['Helm chart','helm create app; set image.repository, readiness + liveness probes, resources'],['CI on PR','lint, unit tests, docker build'],['CD on main','build + push image:SHA, then helm upgrade --install app ./chart --set image.tag=SHA --atomic'],['Rolling update','strategy maxSurge 1, maxUnavailable 0; watch kubectl rollout status'],['Canary','a second release with 1 of 10 replicas on the new version behind the same Service; check errors, then promote'],['Rollback','helm rollback app (and show it in the README)'],['✅ Done when','a bad image is caught by probes and the release rolls back automatically']],
+ 'Built a GitHub Actions pipeline deploying Helm releases to Kubernetes with rolling and canary strategies and automatic rollback on failed health checks.'),
+PJ('p6',6,3,'GitOps with Argo CD','Git becomes the remote control: merge a pull request and the cluster changes itself.','The cluster has a picture of how its room should look (Git). Argo CD keeps tidying the room until it matches the picture.',
+ [['🌿','Config repo','Helm values / manifests'],['👀','Argo CD','watches the repo'],['🔄','Sync','apply the difference'],['☸️','Cluster','matches Git'],['🩹','Self-heal','undo manual changes']],
+ [['🔁','GitOps',ch(9)],['☸️','Kubernetes',ch(8)],['🌿','PRs + revert',ch(4)],['🏗️','declarative config',ch(10)]],
+ [['Install Argo CD','kubectl create namespace argocd, then apply the stable install.yaml from the Argo CD docs'],['Open the UI','kubectl port-forward svc/argocd-server -n argocd 8080:443; password: argocd admin initial-password -n argocd'],['Split repos','app code repo + a config repo (environments/dev, environments/prod)'],['Application','an Argo CD Application pointing to the config repo path, syncPolicy automated with prune + selfHeal'],['Promote by PR','CI from Project 5 opens a PR that bumps the image tag in the config repo'],['Test self-heal','kubectl scale the deployment by hand, watch Argo CD put it back'],['Roll back with git','git revert the bump commit, Argo CD syncs the old version'],['✅ Done when','nobody runs kubectl apply anymore; every change is a reviewed commit']],
+ 'Implemented GitOps with Argo CD (automated sync, prune, self-heal) and PR-based promotion across environments; rollbacks via git revert.'),
+PJ('p7',7,4,'Observability stack: Prometheus + Grafana + alerts + SLO dashboard','See inside your app: metrics, dashboards, alerts that matter, and an error budget.','Like a car dashboard: speed, fuel, warning lights. The SLO is the promise “I will be on time 999 days out of 1000”.',
+ [['🧠','App','/metrics endpoint'],['🔥','Prometheus','scrapes every 15 to 30 s'],['📊','Grafana','RED + SLO dashboards'],['🚨','Alertmanager','pages on burn rate'],['📝','Runbook','what to do when paged']],
+ [['📈','metrics, PromQL, SLOs',ch(11)],['☸️','Helm, ServiceMonitor',ch(8)],['📜','instrument code',ch(5)],['🔁','alerts in Git',ch(9)]],
+ [['Install the stack','helm install monitoring prometheus-community/kube-prometheus-stack'],['Instrument the app','Prometheus client library: http_requests_total and a request duration histogram'],['Scrape it','a ServiceMonitor that selects your app’s Service'],['RED dashboard','rate, errors, duration (p95 with histogram_quantile)'],['Define an SLO','99.9% of requests succeed over 30 days = about 43 min of error budget'],['Alert on burn rate','PrometheusRule: page if the budget burns fast, ticket if slow'],['Write a runbook','each alert links to steps: check, mitigate, escalate'],['✅ Done when','you break the app on purpose, get one useful alert, and the SLO panel shows budget spent']],
+ 'Deployed Prometheus, Grafana and Alertmanager; instrumented services with RED metrics and defined a 99.9% SLO with burn-rate alerts and runbooks.'),
+PJ('p8',8,4,'DevSecOps pipeline: Trivy + secret scanning + SBOM gate','Security checks run on every pull request and block anything risky before it ships.','Airport security for code: every bag (commit) goes through the scanner, and anything dangerous does not get on the plane.',
+ [['🌿','Pull request','trigger'],['🔑','Secret scan','gitleaks / GitHub secret scanning'],['📦','Dependency + IaC scan','trivy fs . / trivy config .'],['🐳','Image scan','trivy image, fail on HIGH/CRITICAL'],['🧾','SBOM','CycloneDX artifact'],['🚦','Gate','merge only if green']],
+ [['🔐','shift left, SBOM',ch(12)],['🔁','pipeline gates',ch(9)],['🐳','image hardening',ch(7)],['🏗️','IaC misconfig',ch(10)]],
+ [['Plant a fake secret','commit a fake key on a test branch, watch gitleaks fail the job, then remove it from history'],['Dependency scan','trivy fs --exit-code 1 --severity HIGH,CRITICAL .'],['IaC scan','trivy config . on your Terraform from Project 4'],['Image scan','trivy image --exit-code 1 --severity HIGH,CRITICAL app:SHA'],['Make an SBOM','trivy image --format cyclonedx --output sbom.json app:SHA, upload as an artifact'],['Show results','upload SARIF to GitHub code scanning; turn on Dependabot'],['Protect main','branch protection: required checks must pass'],['✅ Done when','a vulnerable base image blocks the merge and the fix turns it green']],
+ 'Built a DevSecOps pipeline with secret scanning, dependency, IaC and image scanning (Trivy), SBOM generation and blocking quality gates.'),
+{id:'p9',g:'⭐⭐⭐⭐⭐ Project 9',t:'Full platform capstone',v:'Combine everything: code to cloud with IaC, CI, security gates, GitOps, Kubernetes and observability.',e:'This is your final boss: you build the whole theme park, not just one ride, and show visitors the map.',b:[
+ {t:'viz',h:'Click each box: what it does and where you learned it',id:'arch'},
+ {t:'steps',h:'Build checklist',k:'c13-p9',i:[['Write the design doc first','1 page: goals, diagram, costs, what is out of scope'],['Infra with Terraform','VPC + EKS (or kind for a free version) + ECR, remote state, modules'],['CI','test, build, scan (Project 8), push image:SHA to ECR, open a config PR'],['GitOps CD','Argo CD syncs dev automatically, prod after PR approval (Project 6)'],['Observability','kube-prometheus-stack, RED dashboard, SLO + burn-rate alerts (Project 7)'],['Game day','kill a pod, break a deploy, roll back; write a blameless postmortem'],['Cost + cleanup','budget alarm, tags, terraform destroy script'],['Show it','README with diagram, 3-minute demo video, blog post'],['✅ Done when','a stranger can follow the README and see a commit reach production safely']]},
+ {t:'pin',x:'📄 On your resume: Designed and built an end-to-end platform on AWS (Terraform, EKS, GitHub Actions, Argo CD, Prometheus) with security gates, SLOs and documented incident drills.'}]},
+{id:'career',g:'💼 Career',t:'Portfolio checklist and certification ladder',v:'Projects prove you can do it, certifications prove you know the words. Do both, projects first.',e:'Certificates are like swimming badges; the portfolio is the video of you actually swimming. Employers want to see the video.',b:[
+ {t:'steps',h:'Portfolio checklist',k:'c13-portfolio',i:[['GitHub profile README','who you are, what you are learning, links to your best 3 projects'],['Pinned repos','3 to 6 projects, each with a clear name and description'],['Every README has','problem, architecture diagram, how to run, what I learned, cost notes'],['Diagrams','draw them in draw.io or Excalidraw, export as PNG into the repo'],['Green CI badges','proof the pipelines really run'],['Demo videos','2 to 3 minutes each, linked at the top of the README'],['Blog posts','one per project: what broke and how you fixed it'],['Resume bullets','action + tool + result, e.g. “cut deploy time from 20 to 3 minutes”'],['✅ Done when','a recruiter can understand each project in 30 seconds']]},
+ {t:'viz',h:'Certification ladder (click a rung)',id:'ladder'},
+ {t:'pin',x:'Exam prices and versions change. Check the official exam page before booking; prices shown are approximate in USD.'}]},
+{id:'plan',g:'🗓️ Plan',t:'12-week study plan',v:'About 8 to 10 hours a week: learn a chapter, build a small thing, tick the week.',e:'Like training for a race: a little every week, a longer run on weekends, and by week 12 you can run the whole thing.',b:[
+ {t:'viz',h:'Your 12 weeks (click to tick a week, saved in this browser)',id:'plan'},
+ {t:'bigs',h:'The rhythm',i:[['5 h','weekdays','1 hour a day: read + labs'],['4 h','weekend','build the mini project'],['1','post a week','share what you learned'],['12','weeks','to a job-ready portfolio start']]},
+ {t:'pin',x:'Fell behind? Skip nothing, just slide the plan. Consistency beats speed.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'Practice sites with real terminals, project idea lists, and friendly communities.',e:'These are the playgrounds and clubhouses where DevOps learners practice and ask questions.',b:[
+ {t:'tiles',h:'Practice',i:[['📅','90DaysOfDevOps',lk('github.com/MichaelCade/90DaysOfDevOps')+' · free · a day-by-day journey'],['🏋️','devops-exercises',lk('github.com/bregman-arie/devops-exercises')+' · free · thousands of interview-style questions'],['🗺️','roadmap.sh projects',lk('roadmap.sh/projects')+' · free · project ideas by level'],['🧪','iximiuz Labs',lk('labs.iximiuz.com')+' · free tier · Linux, Docker, K8s playgrounds'],['🖥️','Killercoda',lk('killercoda.com')+' · free · browser scenarios incl. CKA practice']]},
+ {t:'tiles',h:'Communities',i:[['👽','r/devops',lk('www.reddit.com/r/devops','reddit.com/r/devops')+' · free · news, career threads, advice'],['🗣️','Ask with context','share what you tried, the error and your code; people help more'],['🤝','Give back','answer beginner questions once you know the answer: best way to learn']]},
+ {t:'pin',x:'Every resource from every chapter is in the next lesson: 📚 All references.'}]},
+{id:'refs',g:'📚 Citations',t:'📚 All references',v:'Every resource used across the 13 chapters, in one table.',e:'This is the library card catalogue for the whole site: what each book or site is, where it lives, and what it is best for.',b:[
+ {t:'table',h:'All references (💲 = paid, free = free or has a free tier)',hd:['Resource','Link','Chapter','Cost','Best for'],r:[
+ ['roadmap.sh DevOps',lk('roadmap.sh/devops'),ch(1),'free','the full skill map'],
+ ['The Phoenix Project','book (Kim, Behr, Spafford)',ch(1),'💲','DevOps as a novel'],
+ ['The DevOps Handbook','book (Kim, Humble, Debois, Willis, Forsgren)',ch(1),'💲','practices behind the Three Ways'],
+ ['Accelerate','book (Forsgren, Humble, Kim)',ch(1),'💲','research behind DORA metrics'],
+ ['DORA',lk('dora.dev'),ch(1),'free','State of DevOps reports, metric definitions'],
+ ['TechWorld with Nana',lk('www.youtube.com/@TechWorldwithNana','YouTube'),ch(1),'free','visual tool tutorials'],
+ ['Linux Journey',lk('linuxjourney.com'),ch(2),'free','first steps in Linux'],
+ ['Linux Upskill Challenge',lk('linuxupskillchallenge.org'),ch(2),'free','20 days on a real server'],
+ ['OverTheWire Bandit',lk('overthewire.org/wargames/bandit','overthewire.org'),ch(2),'free','terminal skills as a game'],
+ ['The Linux Command Line',lk('linuxcommand.org/tlcl.php','linuxcommand.org'),ch(2),'free','complete beginner book'],
+ ['explainshell',lk('explainshell.com'),ch(2),'free','understand any command'],
+ ['iximiuz Labs',lk('labs.iximiuz.com'),ch(2)+' '+ch(7)+' '+ch(13),'free tier','hands-on Linux, Docker, K8s labs'],
+ ['Professor Messer Network+',lk('www.professormesser.com','professormesser.com'),ch(3),'free','networking course videos'],
+ ['Wizard Zines',lk('wizardzines.com'),ch(3),'💲','DNS, HTTP, networking comics'],
+ ['Practical Networking',lk('www.practicalnetworking.net','practicalnetworking.net'),ch(3),'free','how packets move'],
+ ['Cloudflare Learning Center',lk('www.cloudflare.com/learning','cloudflare.com/learning'),ch(3),'free','DNS, TLS, CDN explained'],
+ ['Learn Git Branching',lk('learngitbranching.js.org'),ch(4),'free','visual Git practice'],
+ ['Pro Git',lk('git-scm.com/book'),ch(4),'free','the complete Git book'],
+ ['Oh My Git!',lk('ohmygit.org'),ch(4),'free','Git as a card game'],
+ ['GitHub Skills',lk('skills.github.com'),ch(4)+' '+ch(9),'free','guided GitHub + Actions courses'],
+ ['BashGuide',lk('mywiki.wooledge.org/BashGuide','mywiki.wooledge.org'),ch(5),'free','correct Bash habits'],
+ ['ShellCheck',lk('www.shellcheck.net','shellcheck.net'),ch(5),'free','finds bugs in shell scripts'],
+ ['Automate the Boring Stuff',lk('automatetheboringstuff.com'),ch(5),'free online','Python for automation'],
+ ['Exercism',lk('exercism.org'),ch(5),'free','practice Bash and Python with mentors'],
+ ['crontab.guru',lk('crontab.guru'),ch(5),'free','read and write cron schedules'],
+ ['AWS Skill Builder',lk('skillbuilder.aws'),ch(6),'free tier','Cloud Practitioner Essentials'],
+ ['Adrian Cantrill courses',lk('learn.cantrill.io'),ch(6),'💲','deep AWS certification courses'],
+ ['Cloud Resume Challenge',lk('cloudresumechallenge.dev'),ch(6)+' '+ch(13),'free','first real cloud project'],
+ ['AWS Well-Architected',lk('aws.amazon.com/architecture/well-architected','aws.amazon.com/.../well-architected'),ch(6),'free','design best practices'],
+ ['Docker Get started',lk('docs.docker.com/get-started'),ch(7),'free','official Docker tutorial'],
+ ['Play with Docker',lk('labs.play-with-docker.com'),ch(7),'free','Docker in the browser'],
+ ['Docker Deep Dive','book (Nigel Poulton)',ch(7),'💲','containers explained clearly'],
+ ['Kubernetes tutorials',lk('kubernetes.io/docs/tutorials','kubernetes.io'),ch(8),'free','official K8s basics'],
+ ['Killercoda',lk('killercoda.com'),ch(8)+' '+ch(13),'free','K8s and Linux scenarios'],
+ ['Kubernetes the Hard Way',lk('github.com/kelseyhightower/kubernetes-the-hard-way','github.com/kelseyhightower/...'),ch(8),'free','build a cluster by hand'],
+ ['KodeKloud CKA',lk('kodekloud.com'),ch(8),'💲','CKA course with labs'],
+ ['killer.sh',lk('killer.sh'),ch(8),'💲 (2 sessions come with the CKA exam)','realistic CKA exam simulator'],
+ ['GitHub Actions docs',lk('docs.github.com/actions'),ch(9),'free','workflow syntax reference'],
+ ['GitLab CI docs',lk('docs.gitlab.com/ci'),ch(9),'free','GitLab pipelines'],
+ ['Argo CD docs',lk('argo-cd.readthedocs.io'),ch(9),'free','GitOps on Kubernetes'],
+ ['Terraform tutorials',lk('developer.hashicorp.com/terraform/tutorials','developer.hashicorp.com/terraform'),ch(10),'free','official hands-on IaC'],
+ ['Ansible docs',lk('docs.ansible.com'),ch(10),'free','playbooks and modules'],
+ ['Ansible for DevOps','book (Jeff Geerling) · '+lk('www.ansiblefordevops.com','ansiblefordevops.com'),ch(10),'💲','practical Ansible'],
+ ['CDK Workshop',lk('cdkworkshop.com'),ch(10),'free','AWS CDK step by step'],
+ ['OpenTofu',lk('opentofu.org'),ch(10),'free','open-source Terraform fork'],
+ ['Google SRE books',lk('sre.google/books'),ch(11),'free','SLOs, error budgets, on-call'],
+ ['Prometheus docs',lk('prometheus.io/docs','prometheus.io'),ch(11),'free','metrics + PromQL'],
+ ['Grafana tutorials',lk('grafana.com/tutorials'),ch(11),'free','dashboards and alerts'],
+ ['OpenTelemetry docs',lk('opentelemetry.io/docs','opentelemetry.io'),ch(11),'free','traces, metrics, logs standard'],
+ ['OWASP Top 10',lk('owasp.org/www-project-top-ten','owasp.org'),ch(12),'free','top web app risks'],
+ ['Trivy docs',lk('trivy.dev'),ch(12),'free','image, IaC and dependency scanning'],
+ ['Vault tutorials',lk('developer.hashicorp.com/vault/tutorials','developer.hashicorp.com/vault'),ch(12),'free','secrets management'],
+ ['GitHub security docs',lk('docs.github.com/en/code-security','docs.github.com/code-security'),ch(12),'free','secret scanning, Dependabot, code scanning'],
+ ['90DaysOfDevOps',lk('github.com/MichaelCade/90DaysOfDevOps','github.com/MichaelCade/90DaysOfDevOps'),ch(13),'free','daily learning journey'],
+ ['devops-exercises',lk('github.com/bregman-arie/devops-exercises','github.com/bregman-arie/devops-exercises'),ch(13),'free','interview practice questions'],
+ ['roadmap.sh projects',lk('roadmap.sh/projects'),ch(13),'free','project ideas by level'],
+ ['r/devops',lk('www.reddit.com/r/devops','reddit.com/r/devops'),ch(13),'free','community + career advice']]},
+ {t:'pin',x:'The links go to each resource’s official site. Free tiers and prices change over time.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: launch your portfolio home',v:'Before the big builds, set up the shop window every project will live in.',e:'Build the trophy shelf first, so every trophy you win has a place to go.',b:[
+ {t:'steps',h:'Portfolio home (60 min)',k:'c13-home',i:[['Create your profile repo','a public repo named exactly like your GitHub username, with a README.md'],['Write 4 lines about you','who you are, what you are learning, what you are building, how to reach you'],['Add a “Projects” table','name · what it shows · status (planned / building / done)'],['Make a README template','copy it into every project: Problem, Diagram, How to run, What I learned, Cost'],['Draw your first diagram','Project 1 in Excalidraw or draw.io, saved as docs/architecture.png'],['Set a budget alarm','AWS Budgets: e.g. 10 USD per month with an email alert'],['✅ Done when','your profile page shows your intro, the projects table and a link to Project 1’s repo']]},
+ {t:'tiles',h:'Stretch goals',i:[['🎥','Record a 60-second intro','who you are and which project is next'],['✍️','First blog post','“My 12-week DevOps plan”'],['🤝','Share it','ask for feedback in a community thread']]},
+ {t:'pin',x:'Your progress on every checklist on this page is saved in this browser. Come back and tick as you build.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+VIZ.picker=el=>{const Qs=[['🐧 Comfortable with Linux, Git and the terminal?','l'],['☁️ Built anything on AWS yet?','a'],['🐳 Used Docker for a real app?','d'],['☸️ Used Kubernetes (even kind)?','k']],F=[['☁️ Cloud','c'],['🐳 Containers + CD','x'],['📈 Reliability','r'],['🔐 Security','s']];const ans={l:null,a:null,d:null,k:null},P={p1:'Static site on S3 + CloudFront',p2:'Cloud Resume Challenge',p3:'Dockerized 3-tier app',p4:'Terraform VPC + EC2 + RDS',p5:'CI/CD to Kubernetes',p6:'GitOps with Argo CD',p7:'Observability stack',p8:'DevSecOps pipeline',p9:'Full platform capstone'};let fo=null;
+ el.innerHTML=Qs.map(q=>`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0"><b style="flex:1 1 300px;font-size:14px">${q[0]}</b><div class="btns" style="margin:0" data-q="${q[1]}"><button data-v="1">👍 Yes</button><button data-v="0">🙅 Not yet</button></div></div>`).join('')+`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0"><b style="flex:1 1 300px;font-size:14px">🎯 What excites you most?</b><div class="btns" style="margin:0" data-q="f">${F.map(f=>`<button data-v="${f[1]}">${f[0]}</button>`).join('')}</div></div><div id="pko" style="margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;min-height:80px"></div>`;
+ const o=el.querySelector('#pko');const rec=()=>{if(Object.values(ans).some(v=>v===null)||!fo){o.innerHTML=`<span style="color:${C.m}">Answer all 5 to get your recommendation 👆</span>`;return}
+  let p,why;if(!ans.l){p='p1';why='Do chapters 2 to 4 first (Linux, networking, Git), then Project 1 is the perfect first win.'}else if(!ans.a){p='p1';why='Your first cloud deploy. Then try Project 2.'}else if(!ans.d){p=fo==='c'?'p2':'p3';why=fo==='c'?'Grow your AWS skills with serverless + IaC.':'Learn containers with a real multi-service app.'}else if(!ans.k){p={c:'p4',x:'p5',r:'p4',s:'p8'}[fo];why={c:'Infrastructure as code is the core cloud skill.',x:'Time to meet Kubernetes through a real pipeline.',r:'Build solid infra first; Project 7 comes next.',s:'Security gates work on any Docker image, no cluster needed.'}[fo]}else{p={c:'p9',x:'p6',r:'p7',s:'p8'}[fo];why={c:'You have the basics: go for the full platform.',x:'GitOps is the modern way to run CD on Kubernetes.',r:'Metrics, SLOs and alerts make you SRE-ready.',s:'Shift left: scanning and SBOMs in the pipeline.'}[fo]}
+  o.style.borderColor=C.a;o.innerHTML=`<div style="font-size:13px;font-weight:800;color:${C.m};text-transform:uppercase">Your next project</div><div style="font-size:24px;font-weight:800;color:${C.a};margin:4px 0">🚀 <a href="#${p}" style="color:inherit">${P[p]}</a></div><div>${why}</div>`};
+ el.querySelectorAll('[data-q]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const q=g.dataset.q;if(q==='f')fo=b.dataset.v;else ans[q]=+b.dataset.v;rec()}));rec()};
+
+VIZ.arch=el=>{const N=[['👩‍💻','Developer','git push + pull request',4,'1 to 9'],['🤖','CI: GitHub Actions','test, build image, Trivy scan, SBOM, push',9,'1, 5, 8'],['📦','Amazon ECR','stores image:SHA',6,'5'],['🌿','Config repo','Helm values per environment',9,'6'],['🐙','Argo CD','syncs Git to the cluster',9,'6'],['☸️','Amazon EKS','runs your pods, rolling + canary',8,'5'],['🏗️','Terraform','creates VPC, EKS, ECR; S3 remote state',10,'2, 4'],['📈','Prometheus + Grafana','metrics, SLO dashboard, alerts',11,'7'],['🔐','Secrets Manager','no secrets in Git',12,'4, 8']];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px" id="arn">${N.map((n,i)=>`<button class="tg" data-i="${i}" style="padding:12px 8px;text-align:center"><div style="font-size:28px">${n[0]}</div><b style="font-size:13px">${n[1]}</b></button>`).join('')}</div><div id="aro" style="margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px;text-align:center;min-height:62px"></div><div class="cap">Flow: Developer → CI → ECR + config PR → Argo CD → EKS → Prometheus watches it all. Terraform built the ground it all stands on.</div>`;
+ const o=el.querySelector('#aro'),bs=[...el.querySelectorAll('[data-i]')];const pk=i=>{const n=N[i];bs.forEach((b,k)=>{b.style.borderColor=k===i?C.a:'';b.style.background=k===i?'#eef2ff':'#fff'});o.innerHTML=`<b style="font-size:17px">${n[0]} ${n[1]}</b><br>${n[2]}<br><span class="chip">learned in ${ch(n[3])}</span> <span class="chip">practiced in Project ${n[4]}</span>`};
+ bs.forEach(b=>b.onclick=()=>pk(+b.dataset.i));pk(0)};
+
+VIZ.ladder=el=>{const R=[['AWS Certified Cloud Practitioner','CLF-C02','Cloud basics, billing, core services. Great first badge.','~90 min · ~$100','Ch 1, 6',C.g],['AWS Solutions Architect Associate','SAA-C03','Design on AWS: VPC, EC2, S3, RDS, IAM, HA. The most asked-for AWS cert.','~130 min · ~$150','Ch 3, 6',C.c],['HashiCorp Terraform Associate','Terraform','IaC concepts, state, modules, workflow.','~60 min · ~$70','Ch 10',C.p],['Certified Kubernetes Administrator','CKA','Hands-on exam in a real cluster: troubleshoot, schedule, network.','2 h practical · ~$445 (includes a retake + killer.sh)','Ch 8',C.a],['AWS DevOps Engineer Professional','DOP-C02','CI/CD, IaC, monitoring and incident response on AWS at depth.','~180 min · ~$300','Ch 9 to 12',C.y]];
+ el.innerHTML=`<div style="display:flex;flex-direction:column-reverse;gap:8px" id="lad">${R.map((r,i)=>`<button class="tg" data-i="${i}" style="text-align:left;display:flex;align-items:center;gap:12px;padding:10px 14px;margin-left:${i*7}%;border-left:6px solid ${r[5]}"><span style="font-size:20px;font-weight:800;color:${r[5]}">${i+1}</span><span><b>${r[0]}</b> <small style="color:${C.m}">${r[1]}</small></span></button>`).join('')}</div><div id="lo" style="margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px;min-height:70px"></div>`;
+ const o=el.querySelector('#lo'),bs=[...el.querySelectorAll('[data-i]')];const pk=i=>{const r=R[i];bs.forEach((b,k)=>b.style.background=k===i?'#eef2ff':'#fff');o.innerHTML=`<b style="font-size:17px;color:${r[5]}">Rung ${i+1}: ${r[0]}</b><br>${r[2]}<br><span class="chip">⏱️ ${r[3]}</span> <span class="chip">📚 ${r[4]}</span>`};bs.forEach(b=>b.onclick=()=>pk(+b.dataset.i));pk(0)};
+
+VIZ.plan=el=>{const W=[[2,'Linux','terminal daily, Bandit 0 to 10'],[3,'Networking','trace a request, subnet a VPC'],[4,'Git','GitHub flow on your own repo'],[5,'Scripting','a Bash + Python automation'],[6,'AWS part 1','IAM, EC2, S3, budget alarm'],[6,'AWS part 2','VPC, RDS, Lambda · Project 1'],[7,'Docker','Project 3: 3-tier compose app'],[8,'Kubernetes','deploy the app to kind'],[9,'CI/CD','Project 5: pipeline to K8s'],[10,'IaC','Project 4: Terraform env'],[11,'Observability + security','Projects 7 + 8 (pick one first)'],[13,'Capstone + portfolio','polish READMEs, demo, apply!']];const F=['','','02-linux','03-networking','04-git','05-scripting','06-cloud-aws','07-docker','08-kubernetes','09-cicd','10-iac','11-observability-sre','12-devsecops','13-capstone-projects'];
+ const K='devops-plan-12w';let d=JSON.parse(localStorage.getItem(K)||'[]');
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px" id="pw"></div><div class="sbar" style="margin-top:12px"><i></i><span></span></div>`;const g=el.querySelector('#pw'),bar=el.querySelector('.sbar');
+ const u=()=>{g.innerHTML=W.map((w,i)=>`<div data-i="${i}" style="cursor:pointer;border:2px solid ${d[i]?C.g:'var(--line)'};background:${d[i]?'#f0fdf4':'#fff'};border-radius:12px;padding:10px;position:relative;transition:.2s"><div style="font-size:11px;font-weight:800;color:${i<4?C.a:i<8?C.c:i<11?C.p:C.y};text-transform:uppercase">Week ${i+1} ${d[i]?'✅':''}</div><b style="font-size:14px">${w[1]}</b><div style="font-size:12px;color:${C.m}">${w[2]}</div><a href="../${F[w[0]]}/index.html" style="font-size:12px" onclick="event.stopPropagation()">Ch ${w[0]} →</a></div>`).join('');
+  g.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{d[+x.dataset.i]=!d[+x.dataset.i];localStorage.setItem(K,JSON.stringify(d));u()});const k=d.filter(Boolean).length;bar.firstChild.style.width=(k/12*100)+'%';bar.lastChild.textContent=k+' / 12 weeks done'};u()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['Best first cloud project?','Static site on S3 + CloudFront with a GitHub Actions deploy'],['Cloud Resume Challenge stack','S3 + CloudFront, API Gateway, Lambda, DynamoDB, IaC, CI/CD'],['Why remote state with locking?','Share Terraform state safely; stop two applies at once'],['What makes a good project README?','Problem, diagram, how to run, what I learned, cost'],['GitOps in one line','Git is the source of truth; an agent syncs the cluster to it'],['Canary deploy','Send a small slice of traffic to the new version first'],['SLO 99.9% over 30 days','About 43 minutes of error budget'],['SBOM','A list of every component inside your software'],['First AWS certification','AWS Certified Cloud Practitioner'],['Hands-on Kubernetes cert','CKA (Certified Kubernetes Administrator)']];
+const Q=[['Q1','Which project should a total beginner build first?',['Full platform capstone','Static site on S3 + CloudFront with CI deploy','GitOps with Argo CD','CKA exam'],1,'It is small, cheap and touches cloud, DNS/HTTPS and CI/CD.'],
+['Q2','Why use GitHub OIDC to deploy to AWS instead of access keys?',['It is faster to type','No long-lived secrets stored in GitHub','Keys are not allowed in AWS','OIDC is cheaper'],1,'Short-lived credentials remove the risk of leaked keys.'],
+['Q3','In the 3-tier compose project, what keeps database data after docker compose down?',['A bind to /tmp','A named volume','The API container','The image layers'],1,'Named volumes live outside the container lifecycle.'],
+['Q4','In Project 4, who should be able to reach RDS on port 5432?',['The whole internet','Only the EC2 security group','Only GitHub','Nobody, ever'],1,'Reference the app’s security group: least privilege.'],
+['Q5','In GitOps, how do you roll back a bad release?',['SSH into nodes','git revert the commit; Argo CD syncs','Delete the cluster','Edit pods by hand'],1,'Git is the source of truth, so a revert is the rollback.'],
+['Q6','A good alert pages you when...',['CPU is above 50%','the SLO error budget is burning fast','any log line appears','a pod restarts once'],1,'Alert on user impact (burn rate), not on noise.'],
+['Q7','Which pipeline step should BLOCK a merge?',['A HIGH/CRITICAL vulnerability in the image','A long commit message','A new README','A green test'],0,'Gate on real risk; fix or upgrade, then merge.'],
+['Q8','What do employers value most in a junior DevOps portfolio?',['Many certificates only','A few finished, documented, working projects','A long list of tools','Private repos'],1,'Show working pipelines, diagrams and what you learned.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 13 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

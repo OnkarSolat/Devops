@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 7 · Containers with Docker · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🐳 Chapter 7<small>Containers with Docker</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Containers with Docker</h1>
+    <div class="v">Build an image once, run it anywhere: same box on your laptop, in CI and in the cloud.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'vm',g:'🧱 The big idea',t:'VMs vs containers',v:'A container packs your app plus everything it needs, and shares the host kernel. Light, fast, same everywhere.',e:'Before shipping containers, every ship loaded boxes, barrels and bags differently. One standard box fixed it. Docker is that standard box for software.',b:[
+ {t:'viz',h:'Toggle: what is inside a server?',id:'stack'},
+ {t:'vs',h:'Side by side',a:['🖥️ Virtual machine','Has its own full guest OS','Boots in about a minute','Size: gigabytes','Strong isolation (own kernel)','A few per server'],b:['📦 Container','Shares the host kernel','Starts in about a second','Size: megabytes','Process isolation (namespaces + cgroups)','Dozens per server']},
+ {t:'tiles',h:'Why teams love containers',i:[['🤝','"Works on my machine" solved','Same image on laptop, CI and prod'],['⚡','Fast','Start, stop, replace in seconds'],['🧳','Portable','Runs on any machine with a container runtime'],['🧩','One job per box','Web, API, DB each in its own container']]},
+ {t:'pin',x:'Containers are not tiny VMs. They are normal Linux processes with walls around them.'}]},
+{id:'icr',g:'🧱 The big idea',t:'Image, container, registry',v:'Image = the recipe frozen. Container = the recipe running. Registry = the shelf where images live.',e:'An image is like a cookie cutter. A container is a cookie you made with it. You can make many cookies from one cutter. The registry is the shop that sells cutters.',b:[
+ {t:'flow',h:'The life of an image',n:1,i:[['📝','Dockerfile','the recipe'],['🔨','docker build','bake the image'],['🖼️','Image','read-only, tagged'],['☁️','docker push','to a registry (Docker Hub, ECR)'],['🏃','pull + run','any machine, a live container']]},
+ {t:'cols',h:'Three words, three meanings',i:[['🖼️ Image','Read-only template','Made of layers','Named repo:tag, e.g. nginx:1.27'],['🏃 Container','A running (or stopped) image','Gets its own thin writable layer','Many containers from one image'],['☁️ Registry','Stores and shares images','Docker Hub = public default','Amazon ECR = private on AWS']]},
+ {t:'bigs',h:'Tag anatomy',i:[['nginx','repository','the image name'],[':1.27','tag','the version label'],[':latest','default tag','used if you give none, not "newest"']]},
+ {t:'pin',x:'Pin real tags like node:20-alpine in production. "latest" can change under your feet.'}]},
+{id:'run',g:'🏃 Hands on',t:'Run containers: the commands',v:'build, run, ps, logs, exec, stop, rm. Seven verbs cover most days.',e:'Running a container is like starting a toy robot: you pick which robot (image), give it a name, plug a cable from your laptop (port) into it, and switch it on.',b:[
+ {t:'viz',h:'Fake terminal: type or tap a command',id:'term'},
+ {t:'flow',h:'Ports: -p HOST:CONTAINER',i:[['🌐','Browser','localhost:8080'],['💻','Your laptop','port 8080'],['📦','Container','port 80'],['🟩','nginx','listens on 80']]},
+ {t:'table',h:'Cheat sheet',hd:['Command','What it does'],r:[
+  ['docker build -t app:1.0 .','Build an image from the Dockerfile in this folder'],
+  ['docker images','List local images'],
+  ['docker run -d -p 8080:80 --name web nginx','Run in background, map port, name it'],
+  ['docker ps / docker ps -a','Running containers / all containers'],
+  ['docker logs -f web','Follow the logs'],
+  ['docker exec -it web sh','Open a shell inside a running container'],
+  ['docker stop web / docker start web','Stop / start again'],
+  ['docker rm web / docker rmi nginx','Delete a container / an image'],
+  ['docker system prune','Clean up stopped containers, unused networks, dangling images']]},
+ {t:'pin',x:'EXPOSE in a Dockerfile only documents a port. Only -p actually publishes it to your laptop.'}]},
+{id:'df',g:'📝 Build',t:'Dockerfile, layers and cache',v:'Each instruction makes a layer. Change one layer and everything after it rebuilds, so put slow, rarely changing steps first.',e:'Building an image is like stacking pancakes. If you change pancake 3, you have to remake pancakes 3, 4 and 5, but 1 and 2 are still fine.',b:[
+ {t:'code',h:'A small Node.js Dockerfile',x:`FROM node:20-alpine          # start from a base image
+WORKDIR /app                 # cd into /app (creates it)
+ENV NODE_ENV=production      # environment variable
+COPY package*.json ./        # copy only the dependency list first
+RUN npm ci --omit=dev        # install deps (slow, cached if list unchanged)
+COPY . .                     # now copy your code
+EXPOSE 3000                  # documents the port (does not publish)
+USER node                    # do not run as root
+CMD ["node", "server.js"]    # default command when the container starts`},
+ {t:'table',h:'Instructions',hd:['Instruction','Meaning'],r:[
+  ['FROM','Base image to build on. Always first'],['RUN','Run a command at build time (install things)'],['COPY','Copy files from your folder into the image'],['WORKDIR','Set the working folder for later steps'],['ENV','Set an environment variable'],['EXPOSE','Document which port the app listens on'],['USER','Which user runs the app'],['CMD','Default command (easy to override)'],['ENTRYPOINT','Fixed executable (CMD becomes its arguments)']]},
+ {t:'viz',h:'Layer cache simulator',id:'cache'},
+ {t:'fork',h:'CMD or ENTRYPOINT?',q:'docker run myimg extra-args',l:['CMD ["node","server.js"]','extra-args REPLACE the CMD','Good default for most apps'],r:['ENTRYPOINT ["curl"]','extra-args are ADDED as arguments','Image behaves like a command']},
+ {t:'pin',x:'Copy package*.json and install before COPY . . so a code change does not reinstall every dependency.'}]},
+{id:'data',g:'💾 Data and friends',t:'Volumes, networks and docker compose',v:'Containers are disposable, data is not. Volumes keep data, networks let containers find each other by name, compose starts the whole app with one command.',e:'A container is a hotel room: when you check out, they clean it. A volume is your storage locker: it stays. Compose is the hotel manager who opens all the rooms for your group at once.',b:[
+ {t:'viz',h:'Does my data survive? Try it',id:'data'},
+ {t:'table',h:'Where can data live?',hd:['Type','Flag','Best for'],r:[
+  ['Container layer','(none)','Throwaway files. Gone on docker rm'],
+  ['Named volume','-v pgdata:/var/lib/postgresql/data','Databases. Docker manages the folder'],
+  ['Bind mount','-v "$(pwd)":/app','Live code editing in development']]},
+ {t:'tiles',h:'Networks',i:[['🌉','bridge (default)','Containers on one host talk privately'],['🏷️','User-defined network','docker network create app: containers find each other by NAME (built-in DNS)'],['🏠','host','Share the host network directly (Linux)'],['🚫','none','No network at all']]},
+ {t:'viz',h:'docker compose: three services, one command',id:'compose'},
+ {t:'code',h:'compose.yaml',x:`services:
+  web:
+    image: nginx:1.27
+    ports: ["8080:80"]
+    depends_on: [api]
+  api:
+    build: ./api            # build from ./api/Dockerfile
+    environment:
+      DB_HOST: db            # the service name is the hostname
+    depends_on: [db]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: example   # demo only, use secrets for real
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:`},
+ {t:'table',h:'Compose commands',hd:['Command','What it does'],r:[['docker compose up -d','Build if needed, create network, start all services'],['docker compose ps','Status of each service'],['docker compose logs -f api','Follow one service'],['docker compose down','Stop and remove containers + network (volumes stay)'],['docker compose down -v','Also delete named volumes (data gone!)']]},
+ {t:'pin',x:'Inside a compose network, the API reaches the database at host "db", not localhost.'}]},
+{id:'small',g:'🛡️ Ship it well',t:'Small, safe images and registries',v:'Build big, ship small: multi-stage builds, a .dockerignore, a non-root user, a scan, then push to a registry.',e:'You need a whole kitchen to bake a cake, but you only carry the cake to the party. Multi-stage builds leave the kitchen behind.',b:[
+ {t:'code',h:'Multi-stage build (Go)',x:`# stage 1: the kitchen (has the compiler)
+FROM golang:1.23 AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /app
+
+# stage 2: only the cake
+FROM gcr.io/distroless/static-debian12
+COPY --from=build /app /app
+USER nonroot
+ENTRYPOINT ["/app"]`},
+ {t:'bigs',h:'Rough image sizes',i:[['~800 MB','golang:1.23','compiler and tools'],['~10 MB','distroless + Go binary','just your app'],['~1 GB','node:20','full Debian base'],['~130 MB','node:20-alpine','tiny Alpine base']]},
+ {t:'code',h:'.dockerignore (keep junk and secrets out of the build)',x:`node_modules
+.git
+.env
+*.log
+Dockerfile
+compose.yaml`},
+ {t:'tiles',h:'Image security checklist',i:[['👤','Run as non-root','USER node / USER nonroot'],['📌','Pin versions','node:20-alpine, not latest'],['🔍','Scan images','trivy image app:1.0 or docker scout cves'],['🔑','No secrets in images','Pass at runtime, never COPY .env'],['🪶','Small base, rebuilt often','Fewer packages = fewer CVEs; rebuild to get patches']]},
+ {t:'cols',h:'Registries',i:[['🐳 Docker Hub','Default public registry','docker push you/app:1.0','Official images like nginx, postgres'],['🟧 Amazon ECR','Private registry in your AWS account','IAM controls access','Scan on push'],['Others','GitHub Container Registry (ghcr.io)','GitLab, Google Artifact Registry, Harbor']]},
+ {t:'code',h:'Push to Amazon ECR',x:`aws ecr create-repository --repository-name app
+aws ecr get-login-password --region us-east-1 \\
+  | docker login --username AWS --password-stdin 123456789012.dkr.ecr.us-east-1.amazonaws.com
+docker tag app:1.0 123456789012.dkr.ecr.us-east-1.amazonaws.com/app:1.0
+docker push 123456789012.dkr.ecr.us-east-1.amazonaws.com/app:1.0`},
+ {t:'pin',x:'Smaller image = faster pulls, faster deploys and fewer things an attacker can use.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'Start with the official tutorial, then play in a free browser lab.',e:'Reading about swimming is fine. Jumping in the pool (a browser lab) is better.',b:[
+ {t:'tiles',h:'Pick one to start',i:[
+  ['📘','Docker Get started','<a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">docs.docker.com/get-started</a> · official, free, best first stop'],
+  ['🛝','Play with Docker','<a href="https://labs.play-with-docker.com" target="_blank" rel="noopener">labs.play-with-docker.com</a> · free Docker in your browser, nothing to install'],
+  ['🧪','iximiuz Labs','<a href="https://labs.iximiuz.com" target="_blank" rel="noopener">labs.iximiuz.com</a> · hands-on playgrounds and deep explanations of how containers really work · free tier'],
+  ['📗','Docker Deep Dive','Book by Nigel Poulton · 💲 · clear, beginner friendly, updated often']]},
+ {t:'table',h:'Which resource for what',hd:['Resource','Free?','Best for'],r:[['Docker Get started','Free','First image, first compose app'],['Play with Docker','Free','Practising commands without installing'],['iximiuz Labs','Free tier','Understanding namespaces, cgroups, networking'],['Docker Deep Dive','💲','Reading the whole story in order']]}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: containerize and compose',v:'Two small builds that touch every idea in this chapter.',e:'You learn to ride a bike by riding. These two projects are your first rides.',b:[
+ {t:'steps',h:'Project 1 · Dockerize a tiny web app (45 min)',k:'c07-p1',i:[
+  ['Install Docker Desktop (or use Play with Docker)','Check with <code>docker version</code> and <code>docker run hello-world</code>'],
+  ['Make a folder with server.js and package.json','Any tiny Express or http server that answers on port 3000'],
+  ['Write a Dockerfile','FROM node:20-alpine, copy package*.json, <code>RUN npm ci</code>, <code>COPY . .</code>, <code>USER node</code>, CMD'],
+  ['Add a .dockerignore','node_modules, .git, .env'],
+  ['Build it','<code>docker build -t hello-app:1.0 .</code> then <code>docker images</code>'],
+  ['Run it','<code>docker run -d -p 3000:3000 --name hello hello-app:1.0</code>, open localhost:3000'],
+  ['Change one line of code and rebuild','Watch the dependency layer say CACHED'],
+  ['Scan it','<code>trivy image hello-app:1.0</code> (or <code>docker scout cves hello-app:1.0</code>)'],
+  ['✅ Done when','The page loads in your browser, <code>docker logs hello</code> shows requests, and a rebuild after a code change takes seconds']]},
+ {t:'steps',h:'Project 2 · App + database with compose (60 min)',k:'c07-p2',i:[
+  ['Create compose.yaml with two services','api (build: .) and db (postgres:16)'],
+  ['Give db a named volume','<code>pgdata:/var/lib/postgresql/data</code> and a POSTGRES_PASSWORD'],
+  ['Point the api at the db by name','DB_HOST=db (not localhost)'],
+  ['Start everything','<code>docker compose up -d</code> then <code>docker compose ps</code>'],
+  ['Write some data, then run docker compose down','Run <code>up -d</code> again: the data is still there'],
+  ['Try docker compose down -v','Now the volume is gone. Notice the difference'],
+  ['✅ Done when','One command starts the whole app, and you can explain why the data survived the first down but not the second']]},
+ {t:'tiles',h:'Stretch goals',i:[['🪜','Multi-stage','Add a build stage and compare image sizes'],['🟧','Push to ECR','Or to Docker Hub / ghcr.io'],['❤️','Healthcheck','Add a HEALTHCHECK and see it in docker ps'],['🧹','Prune','Use docker system df and docker system prune']]},
+ {t:'pin',x:'If you can build, run, debug with logs/exec, and compose two services, you know enough Docker for Kubernetes.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const css=(id,s)=>{if(!document.getElementById(id)){const e=H('style');e.id=id;e.textContent=s;document.head.appendChild(e)}};
+css('c07',`.tile a{word-break:break-all}.st code,.tile code,td code,.cap code{font:12px ui-monospace,Menlo,monospace;background:#eef2ff;border-radius:5px;padding:1px 5px}
+.pp{animation:pop .45s both}
+.term{background:#111118;color:#e5e7eb;border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;height:290px;overflow:auto;cursor:text}
+.term .o{white-space:pre-wrap;word-break:break-word}.term .cm{color:#a5b4fc}.term .er{color:#fca5a5}.term .ok{color:#86efac}.term .dim{color:#9ca3af}
+.term .ln{display:flex;gap:8px}.term input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit}
+.tw{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}@media(max-width:800px){.tw{grid-template-columns:1fr}}
+.pn{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}.pn h5{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:4px 0 6px}
+.ct{border:2px solid var(--line);border-radius:10px;padding:6px 9px;margin:5px 0;transition:.3s}.ct.up{border-color:var(--good);background:#ecfdf5}.ct.ex{opacity:.6;background:var(--bg)}
+.ct b{font-size:13px}.ct small{display:block;color:var(--mut);font-size:11.5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chips button{font:11.5px ui-monospace,Menlo,monospace;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer}.chips button:hover{border-color:var(--a);color:var(--a)}
+.lay{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:10px;padding:7px 12px;margin:5px 0;font:13px ui-monospace,Menlo,monospace;transition:.3s}
+.lay em{margin-left:auto;font:800 11.5px -apple-system,Helvetica,sans-serif;border-radius:99px;padding:2px 9px}
+.lay.c{border-color:#a7f3d0;background:#ecfdf5}.lay.c em{background:var(--good);color:#fff}
+.lay.r{border-color:#fde3b0;background:#fff7e6}.lay.r em{background:var(--y);color:#fff}
+.lay.w{opacity:.35}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.c2{grid-template-columns:1fr}}
+.c2 h5{font-size:13px;margin-bottom:4px}`);
+
+VIZ.stack=el=>{const bs=H('div','btns',`<button class="on">🖥️ Virtual machines</button><button>📦 Containers</button>`),sv=H('div',''),st=H('div','bigs');st.style.marginTop='12px';el.append(bs,sv,st);
+ const box=(x,y,w,h,f,t,tc='#fff',d=0)=>`<g class="pp" style="animation-delay:${d}s;transform-box:fill-box;transform-origin:center"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${t}</text></g>`;
+ const show=m=>{[...bs.children].forEach((b,i)=>b.classList.toggle('on',i===m));let s=`<svg viewBox="0 0 900 300" style="width:100%">`;
+  s+=box(20,255,860,36,C.k,'🔩 Hardware (CPU, RAM, disk)');s+=box(20,212,860,36,C.m,'🐧 Host operating system + kernel');
+  if(!m){s+=box(20,169,860,36,C.y,'Hypervisor (creates virtual hardware)');
+   [0,1,2].forEach(i=>{const x=20+i*292;s+=box(x,98,276,64,C.p,'💿 Guest OS (full copy, GBs)','#fff',.1+i*.1)+box(x,56,276,36,'#c7d2fe','Libraries','#111118',.2+i*.1)+box(x,14,276,36,C.a,'App '+'ABC'[i],'#fff',.3+i*.1)})}
+  else{s+=box(20,169,860,36,C.c,'🐳 Container runtime (Docker Engine / containerd)');
+   for(let i=0;i<6;i++){const x=20+i*145;s+=box(x,112,133,50,'#c7d2fe','Libs','#111118',.05*i)+box(x,62,133,44,C.a,'App '+'ABCDEF'[i],'#fff',.05*i+.1)}
+   s+=`<text x="450" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="${C.g}">No guest OS: all containers share one kernel, so more fit</text>`}
+  sv.innerHTML=s+'</svg>';
+  const d=m?[['~1 s','start time','a process starting'],['MBs','size','only app + libs'],['6+','apps here','same hardware']]:[['~1 min','start time','boot a whole OS'],['GBs','size','each has an OS'],['3','apps here','same hardware']];
+  st.innerHTML=d.map(x=>`<div class="big"><div class="num" style="color:${m?C.g:C.p}">${x[0]}</div><small><b>${x[1]}</b> ${x[2]}</small></div>`).join('')};
+ bs.children[0].onclick=()=>show(0);bs.children[1].onclick=()=>show(1);show(0)};
+
+VIZ.term=el=>{
+ const HUB=['nginx','redis','postgres','hello-world','alpine','node','python'];
+ let imgs=[],cts=[],inside=null,hist=[],hi=0;
+ const w=H('div','tw'),tm=H('div','term'),pn=H('div','pn'),out=H('div','o');
+ tm.innerHTML=`<div class="o dim">Welcome! This is a pretend Docker. Try: docker run -d -p 8080:80 --name web nginx\nthen: curl localhost:8080 · type help for all commands</div>`;
+ tm.appendChild(out);const ln=H('div','ln','<span class="ok">$</span><input aria-label="terminal input" spellcheck="false" autocomplete="off">');tm.appendChild(ln);
+ const inp=ln.querySelector('input'),pr=ln.querySelector('span');tm.onclick=()=>inp.focus({preventScroll:true});
+ const chips=H('div','chips');['docker run -d -p 8080:80 --name web nginx','docker ps','curl localhost:8080','docker logs web','docker exec -it web sh','docker stop web','docker ps -a','docker rm web','docker images','docker run hello-world'].forEach(c=>{const b=H('button','',c);b.onclick=()=>{exec(c)};chips.appendChild(b)});
+ const left=H('div','');left.append(tm,chips);w.append(left,pn);el.appendChild(w);
+ const P=(t,c='')=>{out.appendChild(H('div',c,esc(t)));tm.scrollTop=tm.scrollHeight};
+ const hex=()=>[...Array(12)].map(()=>'0123456789abcdef'[Math.random()*16|0]).join('');
+ const norm=i=>i.includes(':')?i:i+':latest';
+ const find=n=>cts.find(c=>c.name===n||c.id.startsWith(n));
+ const draw=()=>{pn.innerHTML=`<h5>🖼️ Images on this laptop</h5><div>${imgs.length?imgs.map(i=>`<span class="chip" style="margin:2px">${i}</span>`).join(''):'<small style="color:var(--mut)">none yet (docker pull or docker run)</small>'}</div><h5 style="margin-top:12px">🏃 Containers</h5>${cts.length?cts.map(c=>`<div class="ct ${c.up?'up':'ex'}"><b>${c.up?'🟢':'⚪'} ${c.name}</b> <span class="chip">${c.image}</span><small>${c.up?'running':'exited'}${c.port?` · localhost:${c.port[0]} → :${c.port[1]}`:''}</small></div>`).join(''):'<small style="color:var(--mut)">none</small>'}<h5 style="margin-top:12px">☁️ Docker Hub</h5><small style="color:var(--mut)">${HUB.join(' · ')}</small>`};
+ const pull=i=>{const n=norm(i),b=n.split(':')[0];if(!HUB.includes(b)){P(`Error response from daemon: pull access denied for ${b}, repository does not exist`,'er');return false}
+  if(!imgs.includes(n)){P(`${n.split(':')[1]}: Pulling from library/${b}`);P(`Status: Downloaded newer image for ${n}`,'ok');imgs.push(n)}else P(`Status: Image is up to date for ${n}`);return true};
+ const names=['brave_turing','happy_lovelace','calm_hopper','eager_curie','jolly_babbage'];
+ const cmds={
+  help:()=>P('docker pull IMG · docker images · docker run [-d] [-it] [-p H:C] [--name N] [-e K=V] IMG\ndocker ps [-a] · docker logs N · docker exec -it N sh · docker stop N · docker start N\ndocker rm N · docker rmi IMG · curl localhost:PORT · clear','dim'),
+  clear:()=>{out.innerHTML=''},
+  curl:a=>{const m=(a[0]||'').match(/(?:localhost|127\.0\.0\.1):(\d+)/);if(!m){P('curl: try curl localhost:8080','er');return}
+   const c=cts.find(c=>c.up&&c.port&&c.port[0]==m[1]);if(!c){P(`curl: (7) Failed to connect to localhost port ${m[1]}: Connection refused`,'er');return}
+   if(c.image.startsWith('nginx')&&c.port[1]=='80'){c.hits++;P('<h1>Welcome to nginx!</h1> ...','ok');P('🎉 Your browser would show the nginx welcome page.','dim')}
+   else if(c.image.startsWith('nginx'))P(`curl: (56) Recv failure: Connection reset by peer   (nginx listens on 80, you mapped to ${c.port[1]})`,'er');
+   else P('curl: (52) Empty reply from server   (that container does not speak HTTP)','er')},
+  docker:a=>{const v=a.shift();
+   if(v==='pull'){if(!a[0])return P('"docker pull" requires 1 argument','er');pull(a[0])}
+   else if(v==='images'||(v==='image'&&a[0]==='ls')){P('REPOSITORY     TAG       SIZE');imgs.forEach(i=>{const[r,t]=i.split(':');P(`${r.padEnd(15)}${t.padEnd(10)}${({nginx:'192MB',redis:'137MB',postgres:'438MB','hello-world':'13kB',alpine:'8MB',node:'1.1GB',python:'1.0GB'})[r]}`)})}
+   else if(v==='run'){let d=0,it=0,p=null,n=null,e=[],img=null,rest=[];
+    for(let i=0;i<a.length;i++){const x=a[i];if(img){rest.push(x);continue}
+     if(x==='-d')d=1;else if(x==='-it'||x==='-ti')it=1;else if(x==='--rm'){}else if(x==='-dit'||x==='-itd'){d=1;it=1}
+     else if(x==='-p'){p=(a[++i]||'').split(':');if(p.length!==2||!p[0]||!p[1]){return P('invalid publish format, use -p HOST:CONTAINER e.g. -p 8080:80','er')}}
+     else if(x==='--name')n=a[++i];else if(x==='-e')e.push(a[++i]||'');else if(x.startsWith('-'))return P(`unknown flag: ${x}`,'er');else img=x}
+    if(!img)return P('"docker run" requires at least 1 argument (the image)','er');
+    if(n&&cts.find(c=>c.name===n))return P(`docker: Error response from daemon: Conflict. The container name "/${n}" is already in use. Remove it first (docker rm ${n}).`,'er');
+    if(p&&cts.find(c=>c.up&&c.port&&c.port[0]==p[0]))return P(`docker: Error response from daemon: Bind for 0.0.0.0:${p[0]} failed: port is already allocated`,'er');
+    const nm=norm(img);if(!imgs.includes(nm)){P(`Unable to find image '${nm}' locally`);if(!pull(img))return}
+    const b=nm.split(':')[0],c={id:hex(),name:n||names[cts.length%5]+'_'+(cts.length+1),image:nm,port:p,up:1,hits:0,b};
+    if(b==='hello-world'){c.up=0;cts.push(c);P('\nHello from Docker!\nThis message shows that your installation appears to be working correctly.\n(The container printed this and exited.)','ok')}
+    else if(b==='postgres'&&!e.some(x=>x.startsWith('POSTGRES_PASSWORD='))){c.up=0;cts.push(c);P('Error: Database is uninitialized and superuser password is not specified.\n  You must specify POSTGRES_PASSWORD, e.g. -e POSTGRES_PASSWORD=secret','er')}
+    else if(['alpine','node','python'].includes(b)&&!it&&!rest.length){c.up=0;cts.push(c);P(d?c.id+'\n(It exited right away: nothing to keep it busy. Try -it, or give it a command.)':'(Exited right away: nothing to keep it busy. Try docker run -it alpine sh)','dim')}
+    else{cts.push(c);if(d)P(c.id+'0000','dim');else if(it){inside=c;pr.textContent=`root@${c.id}:/#`;P(`(you are inside ${c.name}. try: ls, hostname, ps, exit)`,'dim')}else P(`(running in the foreground. In real life press Ctrl+C. Tip: use -d)`,'dim')}}
+   else if(v==='ps'){const all=a.includes('-a');P('CONTAINER ID   IMAGE           STATUS      PORTS                  NAMES');cts.filter(c=>all||c.up).forEach(c=>P(`${c.id}   ${c.image.padEnd(16)}${(c.up?'Up':'Exited').padEnd(12)}${(c.port?`0.0.0.0:${c.port[0]}->${c.port[1]}/tcp`:'').padEnd(23)}${c.name}`))}
+   else if(v==='logs'){const c=find((a.filter(x=>!x.startsWith('-'))[0])||'');if(!c)return P('Error: No such container','er');
+    if(c.b==='nginx'){P('/docker-entrypoint.sh: Configuration complete; ready for start up');for(let i=0;i<c.hits;i++)P('172.17.0.1 - - "GET / HTTP/1.1" 200 615 "-" "curl/8.5.0"');if(!c.hits)P('(curl it and the requests will show up here)','dim')}
+    else if(c.b==='redis')P('* Ready to accept connections tcp');else if(c.b==='postgres')P(c.up?'database system is ready to accept connections':'Error: Database is uninitialized and superuser password is not specified.');else P(c.b==='hello-world'?'Hello from Docker!':'(no logs)')}
+   else if(v==='exec'){const t=a.filter(x=>!x.startsWith('-'));const c=find(t[0]||'');if(!c)return P(`Error response from daemon: No such container: ${t[0]||''}`,'er');if(!c.up)return P(`Error response from daemon: container ${c.id} is not running`,'er');inside=c;pr.textContent=`root@${c.id}:/#`;P(`(you are now INSIDE ${c.name}. try: ls, hostname, ps, exit)`,'dim')}
+   else if(v==='stop'||v==='start'){const c=find(a[0]||'');if(!c)return P(`Error response from daemon: No such container: ${a[0]||''}`,'er');
+    if(v==='start'&&c.port&&cts.find(o=>o!==c&&o.up&&o.port&&o.port[0]==c.port[0]))return P('Error: port is already allocated','er');c.up=v==='start'?1:0;P(a[0])}
+   else if(v==='rm'){const f=a.includes('-f'),c=find(a.filter(x=>x!=='-f')[0]||'');if(!c)return P('Error response from daemon: No such container','er');if(c.up&&!f)return P(`Error response from daemon: cannot remove container "/${c.name}": container is running: stop the container before removing or force remove`,'er');cts=cts.filter(x=>x!==c);P(c.name)}
+   else if(v==='rmi'){const n=norm(a[0]||'');if(!imgs.includes(n))return P(`Error response from daemon: No such image: ${n}`,'er');const u=cts.find(c=>c.image===n);if(u)return P(`Error response from daemon: conflict: unable to remove repository reference "${n}" - container ${u.id} is using its referenced image`,'er');imgs=imgs.filter(x=>x!==n);P(`Untagged: ${n}`)}
+   else if(v==='build')P('No Dockerfile in this pretend folder. In real life: docker build -t myapp:1.0 .','dim');
+   else P(`docker: '${v||''}' is not a docker command. Type help.`,'er')}};
+ const inner=t=>{const c=t.trim();if(c==='exit'){P('exit');inside=null;pr.textContent='$';return}
+  if(c==='ls')P('bin  boot  dev  etc  home  lib  proc  root  run  sbin  srv  sys  tmp  usr  var'+(inside.b==='nginx'?'\n(nginx files live in /usr/share/nginx/html)':''));
+  else if(c==='hostname')P(inside.id);else if(c==='ps'||c==='ps aux')P(`PID   COMMAND\n1     ${inside.b==='nginx'?'nginx: master process':inside.b==='redis'?'redis-server':inside.b==='postgres'?'postgres':'sh'}\n(PID 1! A container only sees its own processes)`);
+  else if(c==='whoami')P('root   (tip: real images should use a non-root USER)');else if(c)P(`sh: ${c.split(' ')[0]}: not found (this pretend shell knows ls, hostname, ps, whoami, exit)`,'er')};
+ const exec=t=>{P((inside?pr.textContent+' ':'$ ')+t,'cm');hist.push(t);hi=hist.length;if(inside)inner(t);else{const a=t.trim().split(/\s+/),c=a.shift();if(cmds[c])cmds[c](a);else if(c)P(`${c}: command not found (try: docker, curl, help)`,'er')}draw()};
+ inp.onkeydown=e=>{if(e.key==='Enter'){exec(inp.value);inp.value=''}else if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi]}else if(e.key==='ArrowDown'&&hi<hist.length){inp.value=hist[++hi]||''}};
+ draw()};
+
+VIZ.cache=el=>{const O={bad:[['FROM node:20-alpine','base',0],['WORKDIR /app','',0.1],['COPY . .','all',1],['RUN npm install','',45],['CMD ["node","server.js"]','',0]],good:[['FROM node:20-alpine','base',0],['WORKDIR /app','',0.1],['COPY package*.json ./','deps',0.2],['RUN npm ci','',45],['COPY . .','all',1],['CMD ["node","server.js"]','',0]]};
+ let ord='good',busy=0;const b1=H('div','btns',`<button data-o="bad">❌ Bad order</button><button data-o="good" class="on">✅ Good order</button>`),b2=H('div','btns',`<button data-c="first">🆕 First build</button><button data-c="code">✏️ I edited server.js</button><button data-c="deps">📦 I added a dependency</button>`),st=H('div',''),tot=H('div','sgt','');el.append(b1,b2,st,tot,H('div','cap','A layer rebuilds if its own input changed or ANY layer above it rebuilt.'));
+ const paint=(ls,res,n)=>{st.innerHTML=ls.map((l,i)=>`<div class="lay ${i<n?(res[i]?'r':'c'):'w'}">${l[0]}${i<n?`<em>${res[i]?'rebuilt '+l[2]+'s':'CACHED'}</em>`:''}</div>`).join('')};
+ const run=c=>{if(busy)return;busy=1;const ls=O[ord];let hit=0;const res=ls.map(l=>{if(c==='first'||hit)return 1;if(l[1]==='all'||(l[1]==='deps'&&c==='deps')){hit=1;return 1}return 0});
+  let n=0;tot.textContent='building...';tot.style.color=C.m;const step=()=>{n++;paint(ls,res,n);if(n<ls.length)setTimeout(step,350);else{const s=ls.reduce((a,l,i)=>a+(res[i]?l[2]:0),0);tot.textContent=`⏱️ ${s.toFixed(1)} s`;tot.style.color=s>20?C.r:C.g;busy=0}};setTimeout(step,200)};
+ b1.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(busy)return;ord=b.dataset.o;b1.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));paint(O[ord],[],0);tot.textContent='Now pick a change above'});
+ b2.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.c));paint(O[ord],[0,0,0,0,1,1],6);tot.textContent='⏱️ 1.0 s (server.js edited) · now try the bad order';tot.style.color=C.g};
+
+VIZ.data=el=>{let mode=0,s={c:1,file:0,v:0,ver:1,laptop:0};const M=['📄 No volume','🗄️ Named volume','📁 Bind mount'];
+ const bm=H('div','btns',M.map((m,i)=>`<button${i?'':' class="on"'}>${m}</button>`).join('')),ba=H('div','btns',`<button>✍️ App writes notes.txt</button><button>🗑️ docker rm (delete container)</button><button>▶️ docker run (new container)</button><button>💻 Edit file on laptop</button>`),sv=H('div',''),cap=H('div','cap');el.append(bm,ba,sv,cap);
+ const reset=()=>{s={c:1,file:0,v:0,ver:1,laptop:mode===2?1:0}};
+ const draw=msg=>{[...ba.children][3].style.display=mode===2?'':'none';const fileIn=mode?(mode===1?s.v:s.laptop):s.file;
+  let g=`<svg viewBox="0 0 900 250" style="width:100%"><rect x="10" y="10" width="880" height="230" rx="16" fill="${C.bg||'#f4f4fa'}" stroke="${C.l}" stroke-width="2"/><text x="30" y="36" font-weight="800" font-size="14" fill="${C.m}">💻 YOUR LAPTOP (host)</text>`;
+  if(s.c){g+=`<g class="pp" style="transform-box:fill-box;transform-origin:center"><rect x="40" y="56" width="360" height="160" rx="14" fill="#fff" stroke="${C.a}" stroke-width="3"/><text x="60" y="84" font-weight="800" font-size="15" fill="${C.a}">📦 Container #${s.ver}</text><text x="60" y="108" font-size="12.5" fill="${C.m}">/app/data/</text>`;
+   if(fileIn)g+=`<rect x="60" y="120" width="140" height="40" rx="8" fill="#fde68a"/><text x="130" y="145" text-anchor="middle" font-size="13" font-weight="700">📝 notes.txt${mode===2&&s.laptop>1?' (v2)':''}</text>`;else g+=`<text x="60" y="145" font-size="13" fill="${C.m}">(empty)</text>`;
+   g+=`<text x="60" y="200" font-size="12" fill="${C.m}">${mode?'this folder is a doorway ➜':'writable layer: dies with the container'}</text></g>`}
+  else g+=`<rect x="40" y="56" width="360" height="160" rx="14" fill="none" stroke="${C.l}" stroke-width="3" stroke-dasharray="8 6"/><text x="220" y="140" text-anchor="middle" font-size="15" fill="${C.m}">no container</text>`;
+  if(mode){const lab=mode===1?'🗄️ Volume "notes" (Docker manages it)':'📁 ~/project/data (your folder)',has=mode===1?s.v:s.laptop;
+   g+=`<rect x="500" y="56" width="360" height="160" rx="14" fill="#fff" stroke="${C.g}" stroke-width="3"/><text x="520" y="84" font-weight="800" font-size="14" fill="${C.g}">${lab}</text>`;
+   g+=has?`<rect x="520" y="120" width="140" height="40" rx="8" fill="#fde68a"/><text x="590" y="145" text-anchor="middle" font-size="13" font-weight="700">📝 notes.txt${mode===2&&s.laptop>1?' (v2)':''}</text>`:`<text x="520" y="145" font-size="13" fill="${C.m}">(empty)</text>`;
+   if(s.c)g+=`<line x1="400" y1="136" x2="500" y2="136" stroke="${C.g}" stroke-width="4" stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></line><text x="450" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="${C.g}">mounted</text>`}
+  else g+=`<text x="640" y="140" text-anchor="middle" font-size="14" fill="${C.m}">nothing outside the container</text>`;
+  sv.innerHTML=g+'</svg>';cap.innerHTML=msg||(mode===0?'Write a file, delete the container, start a new one. Where did it go?':mode===1?'Flag: <code>-v notes:/app/data</code> · Docker keeps the data in its own area.':'Flag: <code>-v "$(pwd)/data":/app/data</code> · the container sees your real folder.')};
+ const A=[()=>{if(!s.c)return draw('Start a container first.');mode===0?s.file=1:mode===1?s.v=1:s.laptop=Math.max(1,s.laptop);draw('✍️ Written.')},
+  ()=>{if(!s.c)return draw('Already deleted.');s.c=0;s.file=0;draw(mode?'🗑️ Container gone. Look: the file is still safe outside. ✅':'🗑️ Container gone, and its writable layer with it. notes.txt is lost. ❌')},
+  ()=>{if(s.c)return draw('A container is already running. Delete it first.');s.c=1;s.ver++;draw(mode?'▶️ New container, same mount: notes.txt is back. ✅':'▶️ Fresh container from the image: empty again.')},
+  ()=>{s.laptop=2;draw('💻 You edited the file in your editor. The container sees the change instantly: perfect for live code reload.')}];
+ [...ba.children].forEach((b,i)=>b.onclick=A[i]);[...bm.children].forEach((b,i)=>b.onclick=()=>{mode=i;[...bm.children].forEach((x,j)=>x.classList.toggle('on',i===j));reset();draw()});draw()};
+
+VIZ.compose=el=>{const N={br:[92,60,'🌐','Browser','localhost:8080'],web:[312,60,'🟩','web','nginx · 8080→80'],api:[536,60,'🟦','api','node · build ./api'],db:[760,60,'🐘','db','postgres:16'],vol:[760,190,'🗄️','pgdata','named volume']};
+ let up={web:0,api:0,db:0},net=0,vol=1,wiped=0,busy=0;const bs=H('div','btns',`<button>▶️ docker compose up -d</button><button>📨 Send a request</button><button>⏹️ docker compose down</button><button>💣 docker compose down -v</button>`),sv=H('div',''),log=H('div','cap');el.append(bs,sv,log);
+ const nd=(k,on)=>{const[x,y,ic,t,s]=N[k];return `<g><rect x="${x-80}" y="${y}" width="160" height="76" rx="14" fill="${on?'#fff':'#f4f4fa'}" stroke="${on?(k==='br'?C.k:k==='vol'?C.y:C.g):C.l}" stroke-width="3" ${on?'':'stroke-dasharray="7 5"'}/><text x="${x}" y="${y+30}" text-anchor="middle" font-size="22">${ic}</text><text x="${x}" y="${y+52}" text-anchor="middle" font-weight="800" font-size="14">${t}</text><text x="${x}" y="${y+68}" text-anchor="middle" font-size="11.5" fill="${C.m}">${s}</text></g>`};
+ const draw=()=>{let g=`<svg viewBox="0 0 900 290" style="width:100%">`;
+  g+=`<rect x="215" y="30" width="675" height="250" rx="18" fill="none" stroke="${net?C.a:C.l}" stroke-width="2.5" stroke-dasharray="10 6"/><text x="228" y="22" font-size="12.5" font-weight="800" fill="${net?C.a:C.m}">🌉 network: myapp_default ${net?'(DNS: web, api, db)':'(not created)'}</text>`;
+  [['br','web'],['web','api'],['api','db']].forEach(([a,b])=>g+=`<line x1="${N[a][0]+80}" y1="98" x2="${N[b][0]-80}" y2="98" stroke="${C.l}" stroke-width="3"/>`);
+  g+=`<line x1="760" y1="136" x2="760" y2="190" stroke="${C.l}" stroke-width="3"/>`;
+  g+=nd('br',1)+nd('web',up.web)+nd('api',up.api)+nd('db',up.db)+(vol?nd('vol',1):`<text x="760" y="230" text-anchor="middle" font-size="13" fill="${C.r}">volume deleted</text>`);
+  g+=`<circle id="pk" r="11" cx="-50" cy="98" fill="${C.p}"/></svg>`;sv.innerHTML=g};
+ const say=t=>log.innerHTML=t;
+ const A=[()=>{if(busy)return;if(up.web)return say('Already up. Running it again changes nothing (that is idempotent).');busy=1;net=1;if(!vol){vol=1}draw();say('Creating network myapp_default...');
+   const o=['db','api','web'];o.forEach((k,i)=>setTimeout(()=>{up[k]=1;draw();say(`✔ Container myapp-${k}-1 Started${i<2?' (depends_on: start before the next one)':''}`);if(i===2){busy=0;say('✔ All 3 services running. Order came from depends_on: db → api → web.')}},500+i*600))},
+  ()=>{if(busy)return;if(!up.web){say('❌ Connection refused: nothing is running on 8080. Run compose up first.');return}busy=1;const P=[[92,98],[312,98],[536,98],[760,98],[536,98],[312,98],[92,98]],L=['','web proxies to http://api:3000','api queries db:5432','','api builds the JSON','web returns it','✅ 200 OK: the page shows data from Postgres'];const pk=sv.querySelector('#pk');let t0=performance.now();
+   const f=t=>{const e=Math.max(0,t-t0)/700,i=Math.min(P.length-2,Math.floor(e)),u=Math.min(1,e-i),x=P[i][0]+(P[i+1][0]-P[i][0])*u,y=P[i][1];pk.setAttribute('cx',x);pk.setAttribute('cy',y);if(L[i+1]&&u>.95)say(L[i+1]);if(e<P.length-1)requestAnimationFrame(f);else{say(L[6]+(wiped?' (but the table is empty: the old data was deleted with down -v)':''));pk.setAttribute('cx',-50);busy=0}};requestAnimationFrame(f)},
+  ()=>{if(busy)return;up={web:0,api:0,db:0};net=0;draw();say('⏹️ Containers and network removed. The pgdata volume stays, so your data is safe.')},
+  ()=>{if(busy)return;up={web:0,api:0,db:0};net=0;vol=0;wiped=1;draw();say('💣 Containers, network AND the volume removed. Next up creates a new, empty volume.')}];
+ [...bs.children].forEach((b,i)=>b.onclick=A[i]);draw();say('Press up to start all three services.')};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['What is a container?','A normal process isolated with namespaces and cgroups, packed with its app and libraries'],
+['Container vs VM: the key difference','Containers share the host kernel. VMs each run a full guest OS'],
+['Image vs container','Image = read-only template. Container = a running (or stopped) instance of it'],
+['What is a registry?','A place that stores and shares images, e.g. Docker Hub, Amazon ECR'],
+['What does :latest mean?','The default tag when you give none. Not guaranteed to be newest'],
+['-p 8080:80','Host port 8080 forwards to container port 80'],
+['Does EXPOSE publish a port?','No, it only documents it. Use -p to publish'],
+['What makes a layer?','Instructions like RUN, COPY and ADD each add a filesystem layer'],
+['When does the cache break?','When a layer input changes; that layer and all after it rebuild'],
+['Why COPY package*.json before COPY . .?','So code changes do not reinstall dependencies'],
+['CMD vs ENTRYPOINT','CMD = default, replaced by run args. ENTRYPOINT = fixed, run args are appended'],
+['docker exec -it web sh','Open an interactive shell inside the running container "web"'],
+['docker logs -f web','Follow the output of the container "web"'],
+['What happens to files on docker rm?','Files in the container writable layer are deleted'],
+['Named volume vs bind mount','Volume = Docker-managed storage. Bind = a real host folder mounted in'],
+['How do compose services find each other?','By service name, via DNS on the compose network'],
+['docker compose down vs down -v','down keeps named volumes. down -v deletes them too'],
+['What is a multi-stage build?','Build in a big image, copy only the result into a small final image'],
+['What is .dockerignore for?','Keeps files like node_modules, .git and .env out of the build context'],
+['Why run as non-root?','If the app is hacked, the attacker has fewer powers'],
+['Name an image scanner','Trivy (trivy image app:1.0) or Docker Scout']];
+const Q=[
+['Q1','Why do containers start faster than VMs?',['They use more RAM','They do not boot a full guest OS; they share the host kernel','They run on a hypervisor','They are compiled'],1,'A container is a process on the host kernel, so there is no OS to boot.'],
+['Q2','You run docker run -d -p 3000:80 nginx. Which URL works?',['localhost:80','localhost:3000','localhost:8080','nginx:3000'],1,'Left side is the host port: 3000 on your laptop goes to 80 in the container.'],
+['Q3','Which instruction actually makes a port reachable from your laptop?',['EXPOSE','PORT','The -p flag on docker run','CMD'],2,'EXPOSE is documentation; -p (or ports: in compose) publishes.'],
+['Q4','You edit server.js. With a good Dockerfile order, which step should rebuild?',['FROM','RUN npm ci','COPY . . and after','Everything'],2,'Only the layer that copies your code (and later ones) changed.'],
+['Q5','What is the difference between an image and a container?',['None','Image is read-only template; container is a running instance','Container is stored in a registry','Image runs, container is a file'],1,'One image can start many containers.'],
+['Q6','Your Postgres container is deleted and the data vanished. What prevents this?',['A bigger image','A named volume for the data folder','EXPOSE 5432','Running as root'],1,'Volumes live outside the container lifecycle.'],
+['Q7','In compose, how should the api connect to the db service?',['localhost:5432','db:5432','127.0.0.1:5432','The container ID'],1,'Service names are DNS names on the compose network.'],
+['Q8','docker run myimg hello. The Dockerfile has CMD ["echo","hi"]. What runs?',['echo hi','echo hi hello','hello','Error'],2,'Arguments to docker run replace CMD.'],
+['Q9','Main purpose of a multi-stage build?',['Run two apps','Faster networking','Smaller final image without build tools','Encrypt the image'],2,'Only the compiled output is copied into the final stage.'],
+['Q10','Which belongs in .dockerignore?',['server.js','package.json','.env and node_modules','Dockerfile instructions'],2,'Keep secrets and bulky local folders out of the build context.'],
+['Q11','Which command shows stopped containers too?',['docker ps','docker ps -a','docker images','docker logs'],1,'-a means all, including exited containers.'],
+['Q12','Where would you store a private image on AWS?',['Amazon S3 Glacier','Amazon ECR','AWS Lambda','Route 53'],1,'Elastic Container Registry is AWS\'s private container registry.'],
+['Q13','Which is a good image security habit?',['Bake API keys into the image','Run as root','Pin versions, run as non-root, scan images','Always use :latest'],2,'Pinned, non-root, scanned images are the baseline.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 7 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

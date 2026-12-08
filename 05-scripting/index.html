@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 5 · Scripting: Bash and Python · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">📜 Chapter 5<small>Scripting: Bash and Python</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Scripting: Bash and Python</h1>
+    <div class="v">Turn the commands you type into scripts that run themselves, safely and on time.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'why',g:'🌱 Basics',t:'Why automate + anatomy of a bash script',v:'If you do it twice, script it. A script is just your terminal commands saved in a file.',e:'A script is a recipe card. Instead of remembering every step, you hand the card to the computer and it cooks the same way every time.',b:[
+ {t:'vs',h:'By hand vs scripted',a:['🥱 By hand','Typo at step 7 of 12','Different every time','Only you know the steps','Tired at 3 a.m.'],b:['🤖 Scripted','Same steps, every run','Reviewable in Git','Anyone can run it','Cron or CI runs it while you sleep']},
+ {t:'tiles',h:'What DevOps people script',i:[['💾','Backups','tar + copy + clean old ones'],['🚀','Deploys','build, upload, restart'],['🩺','Health checks','curl every service, alert on fail'],['🧹','Clean-up','old logs, temp files, stale images'],['☁️','Cloud chores','start/stop dev servers with boto3']]},
+ {t:'code',h:'hello.sh: every part labelled',x:'#!/usr/bin/env bash        # 1 shebang: "run me with bash"\nset -euo pipefail          # 2 strict mode (lesson 3)\n\n# 3 comments start with #\nname="world"               # 4 variable: NO spaces around =\necho "Hello, $name!"       # 5 commands, one per line\nexit 0                     # 6 exit code: 0 = success'},
+ {t:'flow',h:'From file to running program',n:1,i:[['📝','Write it','nano hello.sh'],['🔓','Make it executable','chmod +x hello.sh'],['▶️','Run it','./hello.sh'],['✅','Check the result','echo $? → 0']]},
+ {t:'pin',x:'"Permission denied"? You forgot chmod +x. "command not found" for hello.sh? Use ./hello.sh: the current folder is not on your PATH.'}]},
+
+{id:'vars',g:'🧱 Building blocks',t:'Variables, quoting and arguments',v:'Always wrap variables in double quotes: "$file". Arguments arrive as $1, $2... and $@ holds them all.',e:'Quotes are a lunchbox: "my report.txt" stays one sandwich. Without the box, the space cuts it into two pieces.',b:[
+ {t:'cols',h:'Variables',i:[['✍️ Set','name="Ada" (no spaces!)','today=$(date +%F) runs a command','count=$((count + 1)) does math'],['📖 Use','echo "$name"','echo "${name}_backup"','echo "${PORT:-8080}" default if unset'],['🌍 Export','export ENV=prod','child programs can see it now','env lists everything exported']]},
+ {t:'viz',h:'Quoting lab: what does the command really receive?',id:'quote'},
+ {t:'table',h:'Three kinds of quotes',hd:['Quote','Example','Result with file="my report.txt"'],r:[['"double"','echo "$file"','my report.txt (variable expanded, one argument)'],["'single'","echo '$file'",'$file (nothing expanded, literally)'],['none','rm $file','rm gets 2 args: my and report.txt 😱']]},
+ {t:'viz',h:'Argument explorer: type a command line',id:'args'},
+ {t:'pin',x:'Use "$@" (with quotes) to pass every argument on unchanged. $* glues them into one string.'}]},
+
+{id:'logic',g:'🧱 Building blocks',t:'Exit codes, strict mode, if / for / while, functions',v:'Every command returns a number: 0 means OK, anything else means trouble. set -euo pipefail makes your script stop at the first trouble.',e:'An exit code is a thumbs up (0) or a thumbs down (any other number) that every command gives when it finishes.',b:[
+ {t:'bigs',h:'Exit codes to know',i:[['0','Success','all good'],['1','General error','something failed'],['127','Not found','command does not exist'],['126','Cannot execute','missing chmod +x?'],['130','Ctrl+C','128 + signal 2']]},
+ {t:'viz',h:'Strict mode simulator: toggle the flags, run the script',id:'strict'},
+ {t:'code',h:'if, for, while',x:'if [[ -f "$file" ]]; then        # -f file exists, -d dir, -z empty string\n  echo "found $file"\nelif [[ "$env" == "prod" ]]; then\n  echo "careful!"\nelse\n  echo "nothing"\nfi\n\nfor host in web1 web2 web3; do\n  ping -c 1 "$host"\ndone\n\ncount=0\nwhile (( count < 3 )); do\n  echo "try $count"; count=$((count + 1))\ndone'},
+ {t:'code',h:'Functions + reading a file line by line',x:'log() {                          # define once\n  echo "[$(date +%T)] $*"\n}\n\ncheck() {\n  local url="$1"                  # local = only inside the function\n  curl -fsS "$url" > /dev/null    # -f: fail on HTTP errors\n}\n\nwhile IFS= read -r url; do       # one line at a time, safely\n  if check "$url"; then log "UP   $url"; else log "DOWN $url"; fi\ndone < urls.txt'},
+ {t:'tiles',h:'shellcheck: a spell-checker for bash',i:[['🔍','shellcheck myscript.sh','finds bugs before you run'],['⚠️','SC2086','"Double quote to prevent globbing and word splitting"'],['🌐','shellcheck.net','paste a script, get advice, no install'],['🧩','In your editor','VS Code extension underlines mistakes']]},
+ {t:'pin',x:'Treat every shellcheck warning as a real bug until proven otherwise. Most bash disasters are missing quotes.'}]},
+
+{id:'cron',g:'⏰ Scheduling',t:'cron: run scripts on a schedule',v:'Five fields: minute, hour, day of month, month, day of week. Then the command.',e:'cron is an alarm clock for computers. You set the time, and when it rings it runs your script, even if nobody is awake.',b:[
+ {t:'flow',h:'The 5 fields, left to right',i:[['⏱️','minute','0-59'],['🕐','hour','0-23'],['📅','day of month','1-31'],['🗓️','month','1-12'],['📆','day of week','0-7 (0 and 7 = Sunday)']]},
+ {t:'viz',h:'Cron builder: edit fields, see the next runs',id:'cron'},
+ {t:'table',h:'Symbols',hd:['Symbol','Means','Example'],r:[['*','every value','* in hour = every hour'],[',','list','1,15 = the 1st and 15th'],['-','range','1-5 = Monday to Friday'],['/','step','*/15 = every 15 minutes']]},
+ {t:'code',h:'Using cron',x:'crontab -e      # edit YOUR schedule\ncrontab -l      # list it\n\n# every night at 02:30, keep a log of output + errors\n30 2 * * * /home/ada/bin/backup.sh >> /home/ada/backup.log 2>&1'},
+ {t:'pin',x:'cron runs with a tiny PATH and no terminal: use full paths, redirect output to a log, and test the script by hand first.'}]},
+
+{id:'py',g:'🐍 Python',t:'Python for ops: venv, pip, requests, json, boto3',v:'Bash glues commands. Python shines when you need data, APIs and real logic.',e:'Bash is a remote control for programs. Python is a tiny robot that can read, think and talk to websites.',b:[
+ {t:'fork',h:'Bash or Python?',q:'What is the job?',l:['🐚 Bash','chaining CLI commands','short (under ~100 lines)','files, processes, quick glue'],r:['🐍 Python','parse JSON, call APIs','loops over lots of data, error handling','AWS automation with boto3']},
+ {t:'flow',h:'A clean Python project',n:1,i:[['📦','Make a venv','python3 -m venv .venv'],['🔌','Activate it','source .venv/bin/activate'],['⬇️','Install libs','pip install requests boto3'],['📌','Pin versions','pip freeze > requirements.txt'],['🙈','Ignore it','add .venv/ to .gitignore']]},
+ {t:'code',h:'requests + json: call an API',x:'import json\nimport requests\n\nr = requests.get("https://api.github.com/repos/git/git", timeout=10)\nr.raise_for_status()                 # crash loudly on 4xx/5xx\ndata = r.json()                      # JSON text -> Python dict\nprint(data["stargazers_count"])\n\nwith open("report.json", "w") as f:  # dict -> JSON file\n    json.dump({"stars": data["stargazers_count"]}, f, indent=2)'},
+ {t:'code',h:'boto3 hello: who am I in AWS?',x:'import boto3                         # uses your AWS CLI credentials\n\nsts = boto3.client("sts")\nprint(sts.get_caller_identity()["Arn"])\n\ns3 = boto3.client("s3")\nfor b in s3.list_buckets()["Buckets"]:\n    print(b["Name"])'},
+ {t:'pin',x:'Never paste AWS keys into a script. boto3 reads them from aws configure, environment variables or an IAM role automatically.'}]},
+
+{id:'yaml',g:'📄 Config',t:'YAML and JSON: the languages of DevOps config',v:'Same data, two spellings. JSON uses braces and quotes. YAML uses indentation and is easier to read.',e:'JSON and YAML are two handwriting styles for the same shopping list. Computers read both. Humans like YAML; strict machines like JSON.',b:[
+ {t:'viz',h:'Click a concept: see it in both languages',id:'yj'},
+ {t:'tiles',h:'Where you will meet them',i:[['🐙','GitHub Actions','.github/workflows/*.yml'],['☸️','Kubernetes','deployment.yaml'],['🐳','Docker Compose','compose.yaml'],['🏗️','CloudFormation','template.yaml or .json'],['🌐','APIs','almost always JSON']]},
+ {t:'table',h:'YAML gotchas',hd:['Trap','Fix'],r:[['Tabs for indentation','Spaces only (2 is common)'],['Wrong indent level','Children line up exactly under each other'],['country: NO becomes false in YAML 1.1 tools','Quote it: "NO"'],['version: 1.10 becomes 1.1 (a number)','Quote it: "1.10"'],['Forgot the space after the colon','key: value, not key:value']]},
+ {t:'table',h:'Bash + tools cheat sheet',hd:['Task','Command'],r:[['Make runnable','chmod +x script.sh'],['Strict mode','set -euo pipefail'],['Last exit code','echo $?'],['All args / count','"$@" · $#'],['Command output into a var','now=$(date +%F)'],['Lint a script','shellcheck script.sh'],['Pretty-print JSON','jq . file.json (or python3 -m json.tool file.json)'],['Pick a JSON field','jq -r .name file.json'],['Edit schedule','crontab -e']]},
+ {t:'pin',x:'Validate before you commit: jq . for JSON, yamllint for YAML. A broken indent can break a whole pipeline.'}]},
+
+{id:'res',g:'📚 Resources',t:'📚 Best resources',v:'One guide to read, one linter to lean on, one site to practise.',e:'Read a little, then practise a lot. The linter is your friendly teacher looking over your shoulder.',b:[
+ {t:'tiles',h:'Start here',i:[['📘','BashGuide','<a href="https://mywiki.wooledge.org/BashGuide" target="_blank" rel="noopener" style="overflow-wrap:anywhere">mywiki.wooledge.org/BashGuide</a> · correct, careful bash from the start · free'],['🔍','ShellCheck','<a href="https://www.shellcheck.net" target="_blank" rel="noopener" style="overflow-wrap:anywhere">shellcheck.net</a> · paste a script, see bugs · free'],['🐍','Automate the Boring Stuff','<a href="https://automatetheboringstuff.com" target="_blank" rel="noopener" style="overflow-wrap:anywhere">automatetheboringstuff.com</a> · Python for practical automation · free online'],['🏋️','Exercism','<a href="https://exercism.org" target="_blank" rel="noopener" style="overflow-wrap:anywhere">exercism.org</a> · Bash + Python tracks with mentors · free'],['⏰','crontab.guru','<a href="https://crontab.guru" target="_blank" rel="noopener" style="overflow-wrap:anywhere">crontab.guru</a> · cron expression to plain English · free']]},
+ {t:'table',h:'Which one when',hd:['Resource','Best for','Cost'],r:[['BashGuide','Learning bash the right way (quotes, arrays, pitfalls)','Free'],['ShellCheck','Catching bugs in every script you write','Free'],['Automate the Boring Stuff','First steps in Python with real tasks','Free online, 💲 print book'],['Exercism','Daily practice with feedback','Free'],['crontab.guru','Checking a cron line before you trust it','Free']]},
+ {t:'pin',x:'Read the BashGuide pages on quotes and arguments first: they prevent most real-world bugs.'}]},
+
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: a backup script + a health checker',v:'Write one safe bash script that runs on a schedule, and one Python script that checks websites.',e:'You will build two little robots: one that packs your files every night, one that knocks on websites to see if they are awake.',b:[
+ {t:'steps',h:'Project 1: backup.sh on a schedule (45 min)',k:'scr-p1',i:[['Create the script','backup.sh with #!/usr/bin/env bash and set -euo pipefail'],['Read arguments','src="${1:?usage: backup.sh SRC DEST}" and dest="${2:?usage: backup.sh SRC DEST}"'],['Make a dated archive','tar -czf "$dest/backup-$(date +%F-%H%M).tar.gz" "$src"'],['Keep only the newest 7','ls -1t "$dest"/backup-*.tar.gz | tail -n +8 | while IFS= read -r f; do rm -- "$f"; done'],['Lint it','shellcheck backup.sh until it is clean'],['Run it by hand','chmod +x backup.sh && ./backup.sh ~/notes /tmp/backups && echo $?'],['Schedule it','crontab -e → 30 2 * * * /full/path/backup.sh /home/you/notes /tmp/backups >> /tmp/backup.log 2>&1'],['✅ Done when','a new .tar.gz appears on schedule, at most 7 are kept, and shellcheck is silent']]},
+ {t:'steps',h:'Project 2: Python site health checker (45 min)',k:'scr-p2',i:[['Set up a venv','python3 -m venv .venv && source .venv/bin/activate && pip install requests'],['List sites in JSON','sites.json: ["https://example.com", "https://httpbin.org/status/500"]'],['Load and loop','json.load the file, requests.get each with timeout=5'],['Record results','status code + response time (r.elapsed.total_seconds())'],['Write a report','json.dump the results to report.json with indent=2'],['Exit code matters','sys.exit(1) if any site is down so cron or CI notices'],['✅ Done when','python check.py prints UP/DOWN per site, writes report.json and exits 1 because of the 500 site']]},
+ {t:'tiles',h:'Stretch goals',i:[['🔔','Alert','post to a Slack/Discord webhook when DOWN'],['☁️','boto3','upload the backup to an S3 bucket'],['📄','YAML config','read sites from sites.yaml with PyYAML'],['🤖','CI','run shellcheck in a GitHub Action on every push']]},
+ {t:'pin',x:'Commit both scripts to a Git repo with a README: that is your first DevOps portfolio piece.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const shsplit=s=>{const out=[];let cur='',q=null,has=false;for(const ch of s){if(q){if(ch===q)q=null;else cur+=ch}else if(ch==='"'||ch==="'"){q=ch;has=true}else if(/\s/.test(ch)){if(cur||has){out.push(cur);cur='';has=false}}else cur+=ch}if(cur||has)out.push(cur);return out};
+const achip=(t,c)=>`<span class="chip" style="border-color:${c};color:${c};margin:3px;white-space:pre;font-family:ui-monospace,Menlo,monospace">${esc(t)}</span>`;
+
+VIZ.quote=el=>{const M={none:{c:'rm $file',args:['my','report.txt'],o:"rm: my: No such file or directory\nrm: report.txt: No such file or directory",v:'😱 Split on the space: 2 wrong arguments. With a file called "my" it would delete the wrong thing!',col:C.r},dq:{c:'rm "$file"',args:['my report.txt'],o:'(removed my report.txt)',v:'✅ Variable expanded AND kept as one argument. Do this by default.',col:C.g},sq:{c:"rm '$file'",args:['$file'],o:'rm: $file: No such file or directory',v:'🧊 Single quotes freeze everything: the literal text $file, no variable.',col:C.y}};
+ el.innerHTML=`<pre style="margin-bottom:10px"><span style="color:#9ca3af">$</span> file="my report.txt"</pre><div class="btns"></div><div class="qbox"></div>`;
+ const bs=el.querySelector('.btns'),box=el.querySelector('.qbox');
+ const show=k=>{const m=M[k];[...bs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));box.innerHTML=`<pre><span style="color:#9ca3af">$</span> ${esc(m.c)}\n<span style="color:${k==='dq'?'#86efac':'#fca5a5'}">${esc(m.o)}</span></pre><div class="rowlab" style="margin-top:10px">rm receives ${m.args.length} argument${m.args.length>1?'s':''}</div><div>${m.args.map((a,i)=>`<span style="font-size:12px;color:var(--mut);font-weight:700">$${i+1}</span>`+achip(a,m.col)).join(' ')}</div><div class="cap" style="text-align:left;font-size:14px;font-weight:700;color:${m.col}">${m.v}</div>`};
+ [['none','no quotes'],['dq','"double quotes"'],['sq',"'single quotes'"]].forEach(([k,t])=>{const b=H('button','',t);b.dataset.k=k;b.onclick=()=>show(k);bs.appendChild(b)});show('none')};
+
+VIZ.args=el=>{el.innerHTML=`<pre style="margin-bottom:10px;font-size:12px"><span style="color:#9ca3af"># deploy.sh</span>\necho "script: $0"\necho "first: $1  second: $2"\necho "count: $#"\nfor a in "$@"; do echo "- $a"; done</pre><div style="display:flex;gap:8px;align-items:center;font:13px ui-monospace,Menlo,monospace"><b>$</b><input class="ai" style="flex:1;font:inherit;font-size:14px;padding:8px 10px;border:2px solid var(--a);border-radius:9px" value='./deploy.sh web "us east" --dry-run'></div><div class="btns" style="margin-top:8px"></div><div class="ao"></div>`;
+ const inp=el.querySelector('.ai'),out=el.querySelector('.ao'),bs=el.querySelector('.btns');
+ const run=()=>{const a=shsplit(inp.value);if(!a.length){out.innerHTML='<div class="cap">type a command</div>';return}const args=a.slice(1);
+  const v=[['$0',a[0],C.m],['$1',args[0]??'',C.a],['$2',args[1]??'',C.c],['$#',String(args.length),C.p]];
+  out.innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">${v.map(([k,x,c])=>`<div style="border:2px solid ${c};border-radius:12px;padding:8px;text-align:center"><div style="font-size:22px;font-weight:800;color:${c}">${k}</div><div style="font:13px ui-monospace,Menlo,monospace;white-space:pre;overflow:hidden;text-overflow:ellipsis">${x===''?'<span style="color:var(--mut)">(empty)</span>':esc(x)}</div></div>`).join('')}</div><div class="rowlab" style="margin-top:10px">"$@" = each argument kept whole</div><div>${args.map(x=>achip(x,C.a)).join('')||'<span class="cap">no arguments</span>'}</div>`};
+ [['./deploy.sh web "us east" --dry-run'],['./deploy.sh web us east'],['./deploy.sh'],["./deploy.sh 'a b c'"]].forEach(([t])=>{const b=H('button','',t);b.onclick=()=>{inp.value=t;run()};bs.appendChild(b)});inp.oninput=run;run()};
+
+VIZ.strict=el=>{const F={e:0,u:0,p:0};
+ el.innerHTML=`<div class="btns fl"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><pre class="src" style="font-size:12.5px"></pre><pre class="out" style="font-size:12.5px;min-height:200px"></pre></div><div class="btns" style="margin-top:10px"><button class="on go">▶ run deploy.sh</button></div><div class="cap res"></div>`;
+ const fl=el.querySelector('.fl'),src=el.querySelector('.src'),out=el.querySelector('.out'),res=el.querySelector('.res');let tm=[];
+ const lines=()=>{const f=[F.e?'e':'',F.u?'u':''].join('');const set=(f||F.p)?`set ${f?'-'+f:''}${F.p?(f?' ':'')+'-o pipefail':''}`:'# (no set flags)';return['#!/usr/bin/env bash',set,'echo "start"','cp config.yml /backup/','echo "deploying to $TARGET_ENV"','cat missing.log | wc -l','echo "done ✅"']};
+ const paint=hl=>{src.innerHTML=lines().map((l,i)=>`<span style="${i===hl?'background:#4f46e5;color:#fff;':''}${i===1?'color:#fde68a':''}">${esc(l)}</span>`).join('\n')};
+ const tog=[['e','-e  stop on error'],['u','-u  unset var = error'],['p','-o pipefail  pipes report failure']];
+ tog.forEach(([k,t])=>{const b=H('button','',t);b.onclick=()=>{F[k]^=1;b.classList.toggle('on',!!F[k]);paint(-1);out.textContent='';res.textContent=''};fl.appendChild(b)});
+ const all=H('button','','all three = set -euo pipefail');all.onclick=()=>{F.e=F.u=F.p=1;[...fl.children].forEach((b,i)=>i<3&&b.classList.add('on'));paint(-1);out.textContent='';res.textContent=''};fl.appendChild(all);
+ const sim=()=>{const ev=[[2,'start',0]];let code=0,stop=false,broke=0;
+  ev.push([3,'cp: config.yml: No such file or directory',1]);broke++;if(F.e){ev.push([3,'⛔ exit 1 (set -e)',1]);code=1;stop=true}
+  if(!stop){if(F.u){ev.push([4,'./deploy.sh: line 5: TARGET_ENV: unbound variable',1]);ev.push([4,'⛔ exit 1 (set -u)',1]);code=1;stop=true}else{ev.push([4,'deploying to ',0]);broke++}}
+  if(!stop){ev.push([5,'cat: missing.log: No such file or directory',1]);ev.push([5,'       0',0]);broke++;if(F.p&&F.e){ev.push([5,'⛔ exit 1 (pipefail + -e)',1]);code=1;stop=true}}
+  if(!stop){ev.push([6,'done ✅',0]);code=0}return{ev,code,stop,broke}};
+ el.querySelector('.go').onclick=()=>{tm.forEach(clearTimeout);tm=[];out.innerHTML='';res.textContent='';const r=sim();
+  r.ev.forEach(([ln,t,bad],i)=>tm.push(setTimeout(()=>{paint(ln);out.innerHTML+=`<span style="color:${bad?'#fca5a5':'#e5e7eb'}">${esc(t)}</span>\n`},350*i)));
+  tm.push(setTimeout(()=>{paint(-1);out.innerHTML+=`\n<span style="color:${r.code?'#fca5a5':'#86efac'}">exit code: ${r.code}</span>`;res.innerHTML=r.stop?`<b style="color:${C.g}">🛑 Stopped at the first problem. Loud failure = easy fix.</b>`:`<b style="color:${C.r}">😬 Printed "done ✅" with exit code 0, but ${r.broke} things went wrong silently.</b> Turn on all three flags.`},350*r.ev.length))};
+ paint(-1)};
+
+VIZ.cron=el=>{const NM=['minute','hour','day of month','month','day of week'],RG=[[0,59],[0,23],[1,31],[1,12],[0,7]],DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const P=[['*/5 * * * *','every 5 min'],['30 2 * * *','nightly 02:30'],['0 9 * * 1-5','weekdays 09:00'],['0 0 1 * *','1st of month'],['0 */6 * * *','every 6 hours'],['15 3 * * 0','Sunday 03:15']];
+ el.innerHTML=`<div class="btns pr"></div><div class="fs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div><div class="en" style="font-size:20px;font-weight:800;text-align:center;margin:14px 0 6px;color:${C.a}"></div><div class="rowlab">next 5 runs (your local time)</div><div class="nx" style="display:flex;flex-wrap:wrap;gap:6px"></div>`;
+ const fs=el.querySelector('.fs'),en=el.querySelector('.en'),nx=el.querySelector('.nx'),pr=el.querySelector('.pr');
+ const ins=NM.map((n,i)=>{const d=H('div','',`<input style="width:100%;font:800 22px ui-monospace,Menlo,monospace;text-align:center;padding:8px 4px;border:2px solid var(--line);border-radius:10px"><div style="text-align:center;font-size:12px;font-weight:700;color:var(--mut);margin-top:4px">${n}<br>${RG[i][0]}-${RG[i][1]}</div>`);fs.appendChild(d);return d.firstChild});
+ const parse=(s,i)=>{const[lo,hi]=RG[i],set=new Set();for(const part of s.split(',')){const m=part.match(/^(\*|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/);if(!m)return null;let a,b;if(m[1]==='*'){a=lo;b=hi}else{a=+m[2];b=m[3]!=null?+m[3]:(m[4]?hi:a)}const st=m[4]?+m[4]:1;if(a<lo||b>hi||a>b||st<1)return null;for(let v=a;v<=b;v+=st)set.add(i===4&&v===7?0:v)}return set};
+ const lst=(s,f)=>s.split(',').map(p=>{const m=p.match(/^(\d+)-(\d+)$/);return m?f(+m[1])+' to '+f(+m[2]):f(+p)}).join(', ');
+ const describe=v=>{const[mi,ho,dm,mo,dw]=v;let t;const n=x=>/^\d+$/.test(x);
+  if(n(mi)&&n(ho))t='At '+String(ho).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+  else if(mi==='*'&&ho==='*')t='Every minute';
+  else if(/^\*\/\d+$/.test(mi)&&ho==='*')t='Every '+mi.slice(2)+' minutes';
+  else if(n(mi)&&/^\*\/\d+$/.test(ho))t='At minute '+mi+', every '+ho.slice(2)+' hours';
+  else if(n(mi)&&ho==='*')t='At minute '+mi+' of every hour';
+  else t='Minute '+mi+', hour '+ho;
+  const dwT=dw==='*'?'':(/^[\d,-]+$/.test(dw)?'on '+lst(dw,x=>DW[x%7]):'day-of-week '+dw),dmT=dm==='*'?'':(/^[\d,-]+$/.test(dm)?'on day '+dm+' of the month':'day-of-month '+dm);
+  const days=dm==='*'&&dw==='*'?'every day':[dmT,dwT].filter(Boolean).join(' OR ');
+  const moT=mo==='*'?'':' in '+(/^[\d,-]+$/.test(mo)?lst(mo,x=>MO[x-1]):'month '+mo);return t+', '+days+moT};
+ const run=()=>{const v=ins.map(i=>i.value.trim());const S=v.map(parse);ins.forEach((inp,i)=>inp.style.borderColor=S[i]?C.a:C.r);
+  if(S.some(x=>!x)){en.style.color=C.r;en.textContent='⚠️ Invalid field (red). Use numbers, *, ranges a-b, lists a,b and steps */n.';nx.innerHTML='';return}
+  en.style.color=C.a;en.textContent=describe(v);const domR=!v[2].startsWith('*'),dowR=!v[4].startsWith('*');
+  const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);const res=[];
+  for(let k=0;k<600000&&res.length<5;k++){const okD=domR&&dowR?(S[2].has(d.getDate())||S[4].has(d.getDay())):(S[2].has(d.getDate())&&S[4].has(d.getDay()));
+   if(S[3].has(d.getMonth()+1)&&okD&&S[1].has(d.getHours())&&S[0].has(d.getMinutes()))res.push(new Date(d));d.setMinutes(d.getMinutes()+1)}
+  nx.innerHTML=res.map(r=>`<span class="chip" style="border-color:${C.a}">${DW[r.getDay()]} ${r.getDate()} ${MO[r.getMonth()]} · ${String(r.getHours()).padStart(2,'0')}:${String(r.getMinutes()).padStart(2,'0')}</span>`).join('')||'<span class="cap">no run in the next year (e.g. 31 Feb)</span>'};
+ const set=s=>{s.split(' ').forEach((x,i)=>ins[i].value=x);[...pr.children].forEach(b=>b.classList.toggle('on',b.dataset.c===s));run()};
+ P.forEach(([c,t])=>{const b=H('button','',`<code>${c}</code> ${t}`);b.dataset.c=c;b.onclick=()=>set(c);pr.appendChild(b)});ins.forEach(i=>i.oninput=()=>{[...pr.children].forEach(b=>b.classList.remove('on'));run()});set('30 2 * * *')};
+
+VIZ.yj=el=>{const J=[['{',''],['  "app": "shop",','kv'],['  "replicas": 3,','type'],['  "debug": false,','type'],['  "ports": [80, 443],','list'],['  "env": {','nest'],['    "REGION": "eu-west-1",','nest'],['    "TIER": "web"','nest'],['  }','nest'],['}','']];
+ const Y=[['# YAML can have comments! JSON cannot.','cmt'],['app: shop','kv'],['replicas: 3','type'],['debug: false','type'],['ports:','list'],['  - 80','list'],['  - 443','list'],['env:','nest'],['  REGION: eu-west-1','nest'],['  TIER: web','nest']];
+ const D={kv:'key: value pairs. JSON needs "quotes" on keys, YAML does not.',type:'Types: numbers and true/false are not strings. 3 ≠ "3".',list:'Lists: [a, b] in JSON, one "- item" per line in YAML.',nest:'Nesting: braces in JSON, INDENTATION (spaces) in YAML.',cmt:'Comments: # works in YAML, JSON has no comments.'};
+ el.innerHTML=`<div class="btns"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="rowlab">config.json</div><pre class="j"></pre></div><div><div class="rowlab">config.yaml</div><pre class="y"></pre></div></div><div class="cap" style="font-size:14px;font-weight:700"></div>`;
+ const bs=el.querySelector('.btns'),pj=el.querySelector('.j'),py=el.querySelector('.y'),cap=el.querySelector('.cap');
+ const r=(a,k)=>a.map(([l,t])=>`<span style="display:inline-block;width:100%;border-radius:4px;${t===k?'background:#4f46e5;color:#fff':'color:'+(t==='cmt'?'#9ca3af':'#e5e7eb')}">${esc(l)||' '}</span>`).join('\n');
+ const show=k=>{[...bs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));pj.innerHTML=r(J,k);py.innerHTML=r(Y,k);cap.textContent=D[k]};
+ [['kv','🔑 key: value'],['type','🔢 types'],['list','📋 lists'],['nest','🪆 nesting'],['cmt','💬 comments']].forEach(([k,t])=>{const b=H('button','',t);b.dataset.k=k;b.onclick=()=>show(k);bs.appendChild(b)});show('kv')};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['What is the shebang?','First line #!/usr/bin/env bash: tells the OS which interpreter runs the file'],
+['chmod +x script.sh','Makes the file executable so ./script.sh works'],
+['name = "Ada" fails. Why?','No spaces around = in bash: name="Ada"'],
+['$1, $2','First and second arguments'],
+['$#','Number of arguments'],
+['"$@"','All arguments, each kept as its own word'],
+['$?','Exit code of the last command'],
+['Exit code 0','Success. Anything else = failure'],
+['Exit code 127','Command not found'],
+['set -e','Exit the script when a command fails'],
+['set -u','Treat unset variables as an error'],
+['set -o pipefail','A pipeline fails if ANY command in it fails'],
+['Double vs single quotes','"double" expands $vars, \'single\' keeps text literally'],
+['$(command)','Command substitution: put the output into a variable or string'],
+['local in a function','Variable only exists inside that function'],
+['Read a file line by line','while IFS= read -r line; do ...; done < file'],
+['Cron fields order','minute hour day-of-month month day-of-week'],
+['*/15 * * * *','Every 15 minutes'],
+['0 9 * * 1-5','09:00 Monday to Friday'],
+['python3 -m venv .venv','Creates an isolated Python environment for one project'],
+['pip freeze > requirements.txt','Saves exact library versions'],
+['YAML indentation','Spaces only, never tabs'],
+['shellcheck','Linter that finds bash bugs like missing quotes'],
+['boto3','The AWS SDK for Python']];
+const Q=[
+['Q1','You run ./backup.sh and get "Permission denied". Fix?',['sudo rm backup.sh','chmod +x backup.sh','Add a comment','Rename it to .txt'],1,'The file needs execute permission.'],
+['Q2','file="my notes.txt". Which command deletes exactly that file?',['rm $file','rm "$file"',"rm '$file'",'rm file'],1,'Double quotes expand the variable and keep it as one argument.'],
+['Q3','./go.sh a "b c" d. What is $#?',['4','3','2','5'],1,'Three arguments: a, "b c", d.'],
+['Q4','What does exit code 0 mean?',['Error','Success','Not found','Timeout'],1,'0 is the only success code.'],
+['Q5','Without set -e, a failed cp in the middle of a script...',['stops the script','is ignored and the script continues','reboots the machine','deletes the file'],1,'Bash keeps going by default, that is why strict mode matters.'],
+['Q6','Which line runs at 02:30 every day?',['2 30 * * *','30 2 * * *','* * 2 30 *','30 * 2 * *'],1,'Minute first, then hour.'],
+['Q7','In cron, what is day of week 0?',['Monday','Sunday','Saturday','Invalid'],1,'0 and 7 both mean Sunday.'],
+['Q8','cat missing.log | wc -l prints 0 and exit code 0. Which option makes the pipeline report the cat failure?',['set -u','set -o pipefail','set -x','chmod +x'],1,'pipefail returns the failing exit code from inside the pipe.'],
+['Q9','Why use a Python venv?',['Faster CPU','Keep each project\'s libraries separate','Required by bash','To encrypt code'],1,'Isolated installs, no version clashes.'],
+['Q10','Which is valid YAML for a list of ports?',['ports: [80 443','ports: then indented lines "- 80" and "- 443"','ports = 80, 443','<ports>80</ports>'],1,'One "- item" per line, indented.'],
+['Q11','Which can JSON NOT do?',['Nested objects','Lists','Comments','Booleans'],2,'JSON has no comments. YAML does (#).'],
+['Q12','What does shellcheck do?',['Runs your script faster','Finds bugs and risky patterns in shell scripts','Schedules scripts','Formats JSON'],1,'A linter for bash/sh.'],
+['Q13','Best way to give boto3 AWS credentials?',['Hard-code keys in the script','Let it read aws configure / env vars / an IAM role','Email them','Put them in YAML in Git'],1,'Never commit keys. boto3 finds credentials automatically.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 5 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 1 · What is DevOps? · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🧭 Chapter 1<small>What is DevOps?</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>What is DevOps?</h1>
+    <div class="v">DevOps = one team that builds, ships and runs software in a fast, safe loop.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const lk=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t||u}</a>`;
+const ch=(f,t)=>`<a href="../${f}/index.html">${t}</a>`;
+const L=[
+{id:'wall',g:'🧱 The problem',t:'Dev vs Ops: the wall of confusion',v:'DevOps exists because builders and runners used to work on opposite sides of a wall.',e:'Imagine one kid bakes a cake and throws it over a fence to another kid who must serve it. If it falls apart, they just blame each other.',b:[
+ {t:'viz',h:'Watch the wall (toggle it)',id:'wall',hh:300},
+ {t:'vs',h:'Two teams, two goals',a:['👩‍💻 Developers (Dev)','Goal: ship new features fast','Measured on: change','Says: “works on my machine!”'],b:['🧑‍🔧 Operations (Ops)','Goal: keep the site up','Measured on: stability','Says: “every change is a risk!”']},
+ {t:'flow',h:'Old way: hand-off chain',i:[['👩‍💻','Dev writes code','weeks of work'],['📦','Throws it over','big zip + doc'],['🧑‍🔧','Ops installs it','by hand'],['🔥','It breaks','at 2 am'],['👉','Blame game','tickets bounce']]},
+ {t:'tiles',h:'What DevOps actually is',i:[['🤝','A culture','Dev and Ops share one goal: value to users, safely'],['🔁','A set of practices','small changes, automation, fast feedback'],['🧰','Supported by tools','Git, CI/CD, containers, cloud, monitoring'],['🚫','Not a job title only','it is how a whole team works']]},
+ {t:'pin',x:'DevOps = people + process + tools, so software flows from idea to users quickly AND safely.'}]},
+{id:'loop',g:'♾️ The lifecycle',t:'The DevOps infinity loop',v:'Eight stages that never stop: build it, ship it, watch it, learn, repeat.',e:'Like a figure 8 race track: the left loop is building the toy, the right loop is playing with it and seeing what to fix next.',b:[
+ {t:'viz',h:'Click a stage on the loop',id:'loop'},
+ {t:'flow',h:'Left loop: Dev',n:1,i:[['🗺️','Plan','what to build'],['⌨️','Code','write + review'],['🏗️','Build','compile, package'],['🧪','Test','automated checks']]},
+ {t:'flow',h:'Right loop: Ops',n:1,i:[['🏷️','Release','version it'],['🚀','Deploy','to servers'],['⚙️','Operate','keep it running'],['📈','Monitor','watch + learn']]},
+ {t:'pin',x:'Monitor feeds Plan. What you learn in production decides what you build next.'}]},
+{id:'calms',g:'🧠 The ideas',t:'CALMS and the Three Ways',v:'CALMS is a checklist of what DevOps needs. The Three Ways is the order you get there.',e:'CALMS is the five ingredients in the recipe. The Three Ways is the cooking order: make it flow, taste it often, keep trying new tricks.',b:[
+ {t:'tiles',h:'CALMS: five letters, five pillars',i:[['🤝','C · Culture','shared ownership, no blame'],['🤖','A · Automation','robots do repeatable work'],['🪶','L · Lean','small batches, less waste'],['📏','M · Measurement','measure everything that matters'],['📣','S · Sharing','share knowledge, tools, wins and failures']]},
+ {t:'viz',h:'The Three Ways (step through)',id:'ways'},
+ {t:'cols',h:'The Three Ways in one line each',i:[['1️⃣ Flow','left to right, fast','small batches','limit work in progress'],['2️⃣ Feedback','right to left, fast','tests, alerts, reviews','find problems early'],['3️⃣ Learning','experiment safely','blameless postmortems','practice failure']]},
+ {t:'pin',x:'The Three Ways come from The Phoenix Project and The DevOps Handbook (Gene Kim and friends).'}]},
+{id:'dora',g:'📏 Measuring',t:'DORA: the 4 key metrics',v:'Two metrics for speed, two for stability. Great teams are fast AND stable.',e:'Like a pizza shop: how often you send pizzas out, how long an order takes, how many come back wrong, and how fast you fix a wrong one.',b:[
+ {t:'bigs',h:'The four keys',i:[['🚀','Deploy frequency','how often you ship to production'],['⏱️','Lead time','commit to running in production'],['💥','Change failure rate','% of deploys that cause trouble'],['🩹','Time to restore','how fast you recover from a failure']]},
+ {t:'table',h:'Elite vs low (State of DevOps 2023)',hd:['Metric','🏆 Elite','🐢 Low'],r:[['Deploy frequency','on demand, many per day','monthly to every 6 months'],['Lead time for changes','less than 1 day','1 to 6 months'],['Change failure rate','about 5%','about 64%'],['Time to restore','less than 1 hour','1 to 6 months']]},
+ {t:'viz',h:'Rate your team',id:'dora'},
+ {t:'pin',x:'Speed and stability are not a trade-off. Elite teams are best at all four. (DORA now calls the 4th one “failed deployment recovery time”, see dora.dev.)'}]},
+{id:'roles',g:'👥 The jobs',t:'DevOps vs SRE vs platform engineering',v:'Same mission, different angle: DevOps is the culture, SRE is the reliability discipline, platform engineering builds the paved road.',e:'DevOps is the team spirit. SRE is the referee who keeps the game safe. Platform engineers build the playground everyone plays on.',b:[
+ {t:'cols',h:'Three roles side by side',i:[['🔁 DevOps engineer','automates build, test, deploy','CI/CD, IaC, containers','bridges Dev and Ops'],['🛟 SRE (Site Reliability Engineering)','born at Google','SLOs + error budgets','“ops as a software problem”'],['🛣️ Platform engineer','builds an internal platform','self-service “golden paths”','devs ship without tickets']]},
+ {t:'fork',h:'Which one sounds like you?',q:'What do you enjoy most?',l:['🔧 Automating pipelines','DevOps / platform','love CI/CD and tooling'],r:['🚨 Keeping systems alive','SRE','love debugging + reliability math']},
+ {t:'pin',x:'All three need the same base: Linux, networking, Git, scripting, cloud, containers. That is exactly this site.'}]},
+{id:'tools',g:'🧰 Tools + roadmap',t:'Toolchain map and your roadmap',v:'Every stage has a few popular tools. Learn one per stage, not all of them.',e:'A toolbox has a hammer, a saw and a screwdriver. You do not need ten hammers, just one good one per job.',b:[
+ {t:'viz',h:'Pick a stage, see its tools',id:'toolmap'},
+ {t:'flow',h:'Your path through this site',i:[['🐧','Linux',ch('02-linux','Ch 2')],['🌐','Networking',ch('03-networking','Ch 3')],['🌿','Git',ch('04-git','Ch 4')],['📜','Scripting',ch('05-scripting','Ch 5')],['☁️','AWS',ch('06-cloud-aws','Ch 6')],['🐳','Docker',ch('07-docker','Ch 7')],['☸️','Kubernetes',ch('08-kubernetes','Ch 8')],['🔁','CI/CD',ch('09-cicd','Ch 9')],['🏗️','IaC',ch('10-iac','Ch 10')],['📈','Observability',ch('11-observability-sre','Ch 11')],['🔐','DevSecOps',ch('12-devsecops','Ch 12')],['🚀','Capstones',ch('13-capstone-projects','Ch 13')]]},
+ {t:'pin',x:'Foundations first (2 to 5), then cloud and containers (6 to 8), then automation (9 to 12), then build real projects (13).'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'One roadmap, three books, one research site, one video channel.',e:'These are the maps and storybooks that people who already know DevOps used themselves.',b:[
+ {t:'tiles',h:'Start here',i:[['🗺️','roadmap.sh/devops',lk('roadmap.sh/devops')+' · free · the whole skill map in one picture'],['📕','The Phoenix Project','💲 novel by Gene Kim et al. · DevOps told as a story, perfect first read'],['📘','The DevOps Handbook','💲 the practical how-to behind the Three Ways'],['📗','Accelerate','💲 Forsgren, Humble, Kim · the research behind the DORA metrics'],['📊','dora.dev',lk('dora.dev')+' · free · reports, quick check, metric definitions'],['▶️','TechWorld with Nana',lk('www.youtube.com/@TechWorldwithNana','YouTube: TechWorld with Nana')+' · free · clear visual tool tutorials']]},
+ {t:'pin',x:'Read The Phoenix Project for fun this month. It makes every later chapter feel familiar.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: DevOps detective',v:'Look at a real project through DevOps eyes, then set up your own learning HQ.',e:'Be a detective: find the clues (files, releases, pipelines) that show how a real team ships software.',b:[
+ {t:'steps',h:'Project A · Diagnose a real open-source project (45 min)',k:'c1-detective',i:[['Pick a popular repo on GitHub','e.g. github.com/prometheus/prometheus or any tool you like'],['Find the CI pipeline','open the .github/workflows folder and list what each workflow runs'],['Map it to the loop','write which files or tools cover Plan, Code, Build, Test, Release, Deploy'],['Measure deploy frequency','open the Releases page: how many releases in the last 3 months?'],['Estimate lead time','open a merged pull request: hours or days from open to merged?'],['Spot the feedback','find automated checks on a PR (green ticks, bots, reviews)'],['Write a 5-line diagnosis','“They are elite/high/medium/low at X because Y”'],['✅ Done when','you have a one-page map of their DevOps loop with 2 DORA guesses']]},
+ {t:'steps',h:'Project B · Your learning HQ (30 min)',k:'c1-hq',i:[['Create a free GitHub account','github.com, pick a professional username'],['Create a repo called devops-journey','tick “Add a README”'],['Paste the 12 chapters as a checklist','use - [ ] Linux, - [ ] Networking, ... in README.md'],['Block study time in your calendar','e.g. 5 hours a week, same days each week'],['✅ Done when','your repo is public and shows your roadmap checklist']]},
+ {t:'tiles',h:'Stretch goals',i:[['📊','DORA quick check','take the free quick check at dora.dev for a team you know'],['✍️','Blog it','write a short post “What DevOps means to me”'],['📕','Read chapter 1','of The Phoenix Project and spot the wall of confusion']]},
+ {t:'pin',x:'Tick each step as you go. Your progress is saved in this browser.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+VIZ.wall=el=>{el.innerHTML=`<div class="btns"><button class="on">😬 Before: the wall</button><button>🤝 With DevOps</button></div>`;const bs=[...el.querySelectorAll('button')];let m=0,tm=0;bs.forEach((b,i)=>b.onclick=()=>{m=i;tm=performance.now();bs.forEach(x=>x.classList.toggle('on',x===b))});
+ cv(el,260,(x,W,H)=>{const t=(performance.now()-tm)/1000;x.clearRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';const dx=W*.2,ox=W*.8,gy=H-40;
+  x.fillStyle=C.l;x.fillRect(0,gy,W,3);x.font='54px sans-serif';x.fillText('👩‍💻',dx,gy-40);x.fillText('🧑‍🔧',ox,gy-40);x.font='bold 14px sans-serif';x.fillStyle=C.a;x.fillText('Dev',dx,gy+18);x.fillStyle=C.c;x.fillText('Ops',ox,gy+18);
+  if(m===0){x.fillStyle=C.m;x.fillRect(W/2-14,40,28,gy-40);x.fillStyle='#fff';for(let y=48;y<gy;y+=22)for(let k=0;k<2;k++)x.fillRect(W/2-12+k*13+(Math.floor(y/22)%2)*6-3,y,9,16);
+   const p=(t%3.2)/2.2;if(p<1){const px=dx+(ox-dx)*p,py=gy-60-Math.sin(p*Math.PI)*(gy-40);x.font='34px sans-serif';x.fillText('📦',px,py)}else{x.font='40px sans-serif';x.fillText('🔥',ox-60,gy-30)}
+   x.font='bold 14px sans-serif';x.fillStyle=C.r;x.fillText('“Works on my machine!”',dx,30);x.fillText('“Your code broke prod!”',ox,30);x.fillStyle=C.k;x.fillText('🧱 wall of confusion',W/2,22)}
+  else{const cx=W/2,cy=gy-70,r=46;x.strokeStyle=C.a;x.lineWidth=5;x.beginPath();x.arc(cx-r,cy,r,0,7);x.stroke();x.strokeStyle=C.c;x.beginPath();x.arc(cx+r,cy,r,0,7);x.stroke();
+   const a=t*2.2,s=Math.floor(a/(2*Math.PI))%2,ang=a%(2*Math.PI);const px=s?cx+r-r*Math.cos(ang):cx-r+r*Math.cos(ang),py=cy-r*Math.sin(ang);x.font='26px sans-serif';x.fillText('📦',px,py);
+   x.font='bold 14px sans-serif';x.fillStyle=C.g;x.fillText('“We ship it together, we run it together.”',W/2,24);x.fillStyle=C.m;x.font='13px sans-serif';x.fillText('small changes · automated tests · shared on-call',W/2,gy+18)}})};
+
+VIZ.loop=el=>{const S=[['🗺️','Plan','Decide what to build next from user feedback and monitoring.','Jira, GitHub Issues'],['⌨️','Code','Write code in small pieces, review each other on pull requests.','Git, GitHub, VS Code'],['🏗️','Build','Turn code into a runnable package or container image, automatically.','Docker, GitHub Actions'],['🧪','Test','Robots run unit, integration and security tests on every change.','pytest, Playwright, Trivy'],['🏷️','Release','Give the build a version and store it, ready to ship.','Git tags, ECR, Docker Hub'],['🚀','Deploy','Push the release to servers, often with zero downtime.','Kubernetes, Helm, Argo CD'],['⚙️','Operate','Run, scale and patch the system in production.','AWS, Terraform, Ansible'],['📈','Monitor','Watch metrics, logs and alerts; learn what to improve.','Prometheus, Grafana, CloudWatch']];
+ const P='M350 150 C250 20 80 20 80 150 C80 280 250 280 350 150 C450 20 620 20 620 150 C620 280 450 280 350 150';const fr=[.04,.12,.27,.39,.56,.66,.8,.92];
+ el.innerHTML=`<svg viewBox="0 0 700 300" style="width:100%;max-width:760px;display:block;margin:auto"><path id="lp" d="${P}" fill="none" stroke="${C.l}" stroke-width="22" stroke-linecap="round"/><text x="200" y="155" text-anchor="middle" font-weight="800" font-size="22" fill="${C.a}">DEV</text><text x="500" y="155" text-anchor="middle" font-weight="800" font-size="22" fill="${C.c}">OPS</text><g id="nd"></g><circle id="dot" r="9" fill="${C.y}"/></svg><div id="lpo" style="text-align:center;min-height:52px;font-size:15px"></div>`;
+ const p=el.querySelector('#lp'),Lp=p.getTotalLength(),g=el.querySelector('#nd'),o=el.querySelector('#lpo');const pick=i=>{const s=S[i];o.innerHTML=`<b style="font-size:18px">${s[0]} ${s[1]}</b><br>${s[2]}<br><span class="chip">🧰 ${s[3]}</span>`;g.querySelectorAll('circle').forEach((c,k)=>c.setAttribute('fill',k===i?C.a:'#fff'))};
+ fr.forEach((f,i)=>{const pt=p.getPointAtLength(f*Lp),col=i<4?C.a:C.c;g.insertAdjacentHTML('beforeend',`<g style="cursor:pointer" data-i="${i}"><circle cx="${pt.x}" cy="${pt.y}" r="25" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${pt.x}" y="${pt.y+7}" text-anchor="middle" font-size="20">${S[i][0]}</text><text x="${pt.x}" y="${pt.y+(pt.y<150?-32:44)}" text-anchor="middle" font-size="13" font-weight="800">${S[i][1]}</text></g>`)});
+ g.querySelectorAll('g').forEach(n=>n.onclick=()=>pick(+n.dataset.i));pick(0);const d=el.querySelector('#dot'),t0=performance.now();
+ (function lpf(t){const pt=p.getPointAtLength(((Math.max(0,t-t0)/9000)%1)*Lp);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);requestAnimationFrame(lpf)})(t0)};
+
+VIZ.ways=el=>{const W=[['1️⃣ The First Way: Flow','Work moves fast from Dev to Ops to the customer. Small batches, automation, no big hand-offs.',1],['2️⃣ The Second Way: Feedback','Problems flow back fast from Ops to Dev: tests, alerts, monitoring. Fix where it is cheap.',-1],['3️⃣ The Third Way: Learning','A culture of experiments and blameless learning. Practice failure so you get good at recovery.',0]];
+ el.innerHTML=`<div class="btns">${W.map((w,i)=>`<button${i?'':' class="on"'}>${w[0].split(':')[0]}</button>`).join('')}</div><svg viewBox="0 0 700 150" style="width:100%;max-width:760px;display:block;margin:auto"><rect x="10" y="50" width="150" height="56" rx="12" fill="#eef2ff" stroke="${C.a}" stroke-width="2"/><text x="85" y="84" text-anchor="middle" font-weight="800">👩‍💻 Dev</text><rect x="275" y="50" width="150" height="56" rx="12" fill="#ecfeff" stroke="${C.c}" stroke-width="2"/><text x="350" y="84" text-anchor="middle" font-weight="800">🧑‍🔧 Ops</text><rect x="540" y="50" width="150" height="56" rx="12" fill="#f0fdf4" stroke="${C.g}" stroke-width="2"/><text x="615" y="84" text-anchor="middle" font-weight="800">😀 Customer</text><g id="wa"></g></svg><div id="wo" style="text-align:center;font-size:15px;min-height:46px"></div>`;
+ const g=el.querySelector('#wa'),o=el.querySelector('#wo'),bs=[...el.querySelectorAll('button')];
+ const show=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));const d=W[i][2];o.innerHTML=`<b>${W[i][0]}</b><br>${W[i][1]}`;
+  g.innerHTML=d===1?`<path d="M165 78 H262" stroke="${C.a}" stroke-width="5" marker-end="url(#wh)"/><path d="M430 78 H527" stroke="${C.a}" stroke-width="5" marker-end="url(#wh)"/><text x="350" y="30" text-anchor="middle" fill="${C.a}" font-weight="800">→ fast flow of work →</text>`:d===-1?`<path d="M535 120 C450 145 260 145 165 112" fill="none" stroke="${C.y}" stroke-width="5" marker-end="url(#wh)"/><text x="350" y="30" text-anchor="middle" fill="${C.y}" font-weight="800">← fast feedback ←</text>`:`<path d="M165 78 H262" stroke="${C.a}" stroke-width="4" marker-end="url(#wh)"/><path d="M430 78 H527" stroke="${C.a}" stroke-width="4" marker-end="url(#wh)"/><path d="M535 120 C450 145 260 145 165 112" fill="none" stroke="${C.y}" stroke-width="4" marker-end="url(#wh)"/><text x="350" y="30" text-anchor="middle" fill="${C.g}" font-weight="800">🔬 experiment · learn · repeat 🔁</text>`;
+  g.insertAdjacentHTML('afterbegin',`<defs><marker id="wh" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="${C.k}"/></marker></defs>`)};
+ bs.forEach((b,i)=>b.onclick=()=>show(i));show(0)};
+
+VIZ.dora=el=>{const T=['🏆 Elite','🚀 High','🙂 Medium','🐢 Low'],TC=[C.g,C.a,C.y,C.r];
+ const M=[['🚀 How often do you deploy?',['Many times a day','Daily to weekly','Weekly to monthly','Monthly or less']],['⏱️ Commit to production takes...',['Less than a day','1 day to 1 week','1 week to 1 month','1 to 6 months']],['💥 Deploys that cause trouble',['0 to 5%','6 to 10%','11 to 15%','More than 15%']],['🩹 Recovering from a failure takes...',['Less than 1 hour','Less than 1 day','1 day to 1 week','1 to 6 months']]];
+ const v=[1,2,1,2];el.innerHTML=M.map((m,i)=>`<div style="margin:8px 0"><div style="font-weight:800;font-size:14px;margin-bottom:4px">${m[0]}</div><div class="btns" data-m="${i}">${m[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<span class="chip dt"></span></div></div>`).join('')+`<div id="dres" style="font-size:17px;font-weight:800;text-align:center;margin-top:8px"></div>`;
+ const u=()=>{el.querySelectorAll('[data-m]').forEach(r=>{const i=+r.dataset.m;r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.k===v[i]));const c=r.querySelector('.dt');c.textContent=T[v[i]];c.style.borderColor=TC[v[i]];c.style.color=TC[v[i]]});
+  const w=Math.max(...v),wi=v.indexOf(w),avg=Math.round(v.reduce((a,b)=>a+b,0)/4);el.querySelector('#dres').innerHTML=`Overall about <span style="color:${TC[avg]}">${T[avg]}</span>`+(w?` · improve first: <span style="color:${TC[w]}">${M[wi][0]}</span>`:' · amazing, keep it up! 🎉')};
+ el.querySelectorAll('[data-m] button').forEach(b=>b.onclick=()=>{v[+b.parentNode.dataset.m]=+b.dataset.k;u()});u()};
+
+VIZ.toolmap=el=>{const S={'🗺️ Plan':[['Jira','tickets + sprints'],['GitHub Issues','issues next to code'],['Trello','simple boards']],'⌨️ Code':[['Git','version control · Ch 4'],['GitHub / GitLab','hosting + pull requests'],['VS Code','editor']],'🏗️ Build':[['Docker','container images · Ch 7'],['GitHub Actions','CI builds · Ch 9'],['npm / Maven / pip','language builds']],'🧪 Test':[['pytest / JUnit','unit tests'],['Playwright','browser tests'],['Trivy','security scans · Ch 12']],'🏷️ Release':[['Git tags + SemVer','v1.4.2 · Ch 4'],['Amazon ECR','image registry · Ch 6'],['Docker Hub','public registry']],'🚀 Deploy':[['Kubernetes + Helm','Ch 8'],['Argo CD','GitOps · Ch 9'],['AWS CodePipeline','AWS CI/CD']],'⚙️ Operate':[['Terraform','infra as code · Ch 10'],['Ansible','config management · Ch 10'],['AWS','the cloud · Ch 6']],'📈 Monitor':[['Prometheus','metrics · Ch 11'],['Grafana','dashboards · Ch 11'],['CloudWatch','AWS logs + metrics']]};
+ const K=Object.keys(S);el.innerHTML=`<div class="btns">${K.map(k=>`<button>${k}</button>`).join('')}</div><div class="tiles" id="tmo"></div>`;const bs=[...el.querySelectorAll('button')],o=el.querySelector('#tmo');
+ const show=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));o.innerHTML=S[K[i]].map(t=>`<div class="tile" style="animation:pop .4s both"><span class="ic">🧰</span><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')};bs.forEach((b,i)=>b.onclick=()=>show(i));show(0)};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['What is DevOps in one line?','Culture + practices + tools so software ships fast AND safely'],['The “wall of confusion” is...','Dev throwing code over to Ops with no shared goal'],['Dev goal vs Ops goal (old way)','Dev: change fast · Ops: stay stable'],['8 stages of the DevOps loop','Plan, Code, Build, Test, Release, Deploy, Operate, Monitor'],['Which stage feeds Plan?','Monitor: what you learn in prod decides what is next'],['CALMS stands for','Culture, Automation, Lean, Measurement, Sharing'],['The First Way','Flow: fast, small batches from Dev to customer'],['The Second Way','Feedback: problems flow back fast to Dev'],['The Third Way','Continual learning and experimentation'],['DORA speed metrics','Deploy frequency + lead time for changes'],['DORA stability metrics','Change failure rate + time to restore'],['Lead time for changes','Time from commit to running in production'],['Change failure rate','% of deploys that cause a failure in prod'],['Elite deploy frequency','On demand, many times per day'],['Elite time to restore','Less than 1 hour'],['Speed vs stability?','Not a trade-off: elite teams win at both'],['What is SRE?','Reliability as an engineering discipline (SLOs, error budgets), from Google'],['Platform engineering','Building a self-service internal platform (golden paths) for devs'],['Book that tells DevOps as a novel','The Phoenix Project'],['Book with the DORA research','Accelerate']];
+const Q=[['Q1','What best describes DevOps?',['A single tool you install','A culture and set of practices, supported by tools','A job only for operations people','A programming language'],1,'DevOps is how people work together, with practices and tools helping.'],
+['Q2','In the old “wall of confusion”, what typically happened?',['Dev and Ops shared on-call','Dev handed code to Ops who ran it alone, and they blamed each other','Customers deployed the code','Ops wrote the features'],1,'Separate goals and a hand-off created blame instead of shared ownership.'],
+['Q3','Which stage comes right after Test in the DevOps loop?',['Plan','Monitor','Release','Code'],2,'Plan, Code, Build, Test, Release, Deploy, Operate, Monitor.'],
+['Q4','What does the L in CALMS stand for?',['Linux','Lean','Logging','Load'],1,'Lean: small batches and removing waste.'],
+['Q5','The Second Way is about...',['Fast feedback from right to left','Buying more servers','Writing longer documents','Releasing once a year'],0,'Feedback flows from Ops and users back to Dev quickly.'],
+['Q6','Which pair are the DORA speed metrics?',['Change failure rate and time to restore','Deploy frequency and lead time for changes','CPU and memory','Uptime and cost'],1,'Speed = how often and how fast. Stability = how often it breaks and how fast you recover.'],
+['Q7','A team deploys monthly, and 1 in 3 deploys breaks something. What should they work on?',['Bigger, rarer releases','Smaller, more frequent changes with automated tests','Removing monitoring','Adding more approval meetings only'],1,'Smaller automated changes lower risk and raise frequency at the same time.'],
+['Q8','Lead time for changes measures...',['Time from idea to meeting','Time from commit to running in production','Time a server has been up','Time to write tests'],1,'It starts at the code commit and ends when it runs in production.'],
+['Q9','What do the DORA studies find about speed and stability?',['You must pick one','Top performers are better at both','Stability always drops with speed','Neither matters'],1,'Elite teams deploy more often AND fail less and recover faster.'],
+['Q10','SRE is best described as...',['A monitoring tool','Treating operations as a software engineering problem with SLOs','A type of database','A cloud provider'],1,'SRE came from Google and uses SLOs and error budgets.'],
+['Q11','A platform engineering team mainly...',['Builds a self-service internal platform for other developers','Only answers support tickets','Writes marketing pages','Replaces all developers'],0,'They build golden paths so teams ship without waiting on tickets.'],
+['Q12','Which tool belongs mostly to the Monitor stage?',['Terraform','Prometheus','Git','Jira'],1,'Prometheus collects metrics; Grafana draws them.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 1 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

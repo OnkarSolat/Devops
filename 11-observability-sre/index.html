@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 11 · Monitoring, observability and SRE · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">📈 Chapter 11<small>Monitoring, observability and SRE</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Monitoring, observability and SRE</h1>
+    <div class="v">See it, measure it, promise it, fix it, learn from it.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'mvo',g:'👀 The big idea',t:'Monitoring vs observability, and the three pillars',v:'Monitoring tells you THAT something is wrong. Observability helps you find out WHY.',e:'Monitoring is the car dashboard warning light. Observability is the mechanic plugging in and seeing exactly which part is broken.',b:[
+ {t:'vs',h:'Two related ideas',a:['📟 Monitoring','Watch known things','"Is CPU above 90%?"','Dashboards + alerts','Answers questions you planned'],b:['🔬 Observability','Explore unknown things','"Why are only iPhone users in Spain slow?"','Rich metrics + logs + traces','Answers questions you did not plan']},
+ {t:'tiles',h:'The three pillars',i:[['📊','Metrics','numbers over time: requests/s, CPU %, latency. Cheap, great for alerts'],['📜','Logs','text events: "user 42 failed login". Rich detail per event'],['🧵','Traces','one request\'s journey across services, with timing per hop']]},
+ {t:'viz',h:'Send a request, watch all 3 pillars light up',id:'pillars'},
+ {t:'pin',x:'Metrics tell you something is wrong, traces show WHERE, logs show WHY.'}]},
+{id:'signals',g:'🚦 What to measure',t:'The four golden signals, RED and USE',v:'Start with 4 numbers per service: latency, traffic, errors, saturation.',e:'A doctor checks heartbeat, temperature, breathing and blood pressure first. The golden signals are a service\'s vital signs.',b:[
+ {t:'tiles',h:'The four golden signals (Google SRE book)',i:[['⏱️','Latency','how long requests take (watch p95 / p99, not just average)'],['🚗','Traffic','how much demand: requests per second'],['❌','Errors','rate of failed requests (5xx, timeouts)'],['🛢️','Saturation','how full: CPU, memory, queue length, disk']]},
+ {t:'viz',h:'Live service dashboard: push traffic, break things',id:'golden',hh:300},
+ {t:'cols',h:'Two handy checklists',i:[['🔴 RED (for services / APIs)','Rate: requests per second','Errors: failed requests per second','Duration: how long they take'],['🔧 USE (for resources: CPU, disk, network)','Utilization: % of time busy','Saturation: work waiting in a queue','Errors: device error count']]},
+ {t:'bigs',h:'Why percentiles?',i:[['p50','median','half of users are faster'],['p95','tail','1 in 20 users is slower than this'],['p99','far tail','1 in 100: often your best customers with big carts']]},
+ {t:'pin',x:'An average hides pain. If p99 is 4 s, one user in a hundred waits 4 s or more.'}]},
+{id:'prom',g:'🔥 Prometheus + Grafana',t:'Prometheus pull model, a taste of PromQL, Grafana dashboards',v:'Apps expose /metrics. Prometheus pulls (scrapes) them on a timer. Grafana draws the graphs.',e:'Prometheus is a teacher walking around the class every 15 seconds writing down every student\'s score. Grafana turns the notebook into charts.',b:[
+ {t:'flow',h:'The pull model',n:1,i:[['🧑‍💻','App','exposes GET /metrics'],['🔥','Prometheus','scrapes every 15 s (common setting)'],['🗄️','TSDB','stores time series'],['📈','Grafana','dashboards'],['🚨','Alertmanager','routes alerts to Slack / pager']]},
+ {t:'code',h:'What /metrics looks like',x:'# HELP http_requests_total Total HTTP requests\n# TYPE http_requests_total counter\nhttp_requests_total{method="GET",status="200"} 10342\nhttp_requests_total{method="GET",status="500"} 17\n# TYPE process_resident_memory_bytes gauge\nprocess_resident_memory_bytes 5.2e+07'},
+ {t:'tiles',h:'Metric types',i:[['📈','Counter','only goes up (requests_total). Use rate()'],['🌡️','Gauge','goes up and down (memory, temperature)'],['🪣','Histogram','counts in buckets, for latency percentiles'],['🏷️','Labels','key="value" dimensions: method, status, pod']]},
+ {t:'viz',h:'Click a PromQL query to see its graph',id:'promql'},
+ {t:'table',h:'PromQL cheat sheet',hd:['Query','Means'],r:[['up','1 if the target was scraped OK, 0 if down'],['rate(http_requests_total[5m])','per-second rate, averaged over 5 min'],['sum by (status) (rate(http_requests_total[5m]))','rate split by status code'],['sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))','error ratio'],['histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))','p95 latency'],['node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes','free memory fraction (node_exporter)']]},
+ {t:'tiles',h:'Grafana in one look',i:[['🔌','Data source','Prometheus, Loki, CloudWatch...'],['🧩','Panel','one graph / stat / table'],['🗂️','Dashboard','a page of panels'],['🎛️','Variables','dropdown to pick env or pod'],['📥','Import','ready dashboards by ID, e.g. Node Exporter Full']]},
+ {t:'pin',x:'Never graph a raw counter. Wrap it in rate() first.'}]},
+{id:'alert',g:'🚨 Alerting',t:'Alerting that does not page you for noise',v:'Page a human only for user pain that needs action now. Everything else is a ticket or a dashboard.',e:'A smoke alarm that beeps every time you make toast gets its battery pulled. Then it misses the real fire.',b:[
+ {t:'viz',h:'Tune the alert: threshold + "for" duration',id:'alert'},
+ {t:'code',h:'A Prometheus alerting rule',x:'groups:\n- name: web\n  rules:\n  - alert: HighErrorRate\n    expr: |\n      sum(rate(http_requests_total{status=~"5.."}[5m]))\n        / sum(rate(http_requests_total[5m])) > 0.05\n    for: 10m\n    labels:\n      severity: page\n    annotations:\n      summary: "More than 5% of requests are failing"\n      runbook_url: "https://wiki.example.com/runbooks/high-errors"'},
+ {t:'tiles',h:'Rules for good alerts',i:[['🤕','Alert on symptoms','users see errors / slowness, not "CPU 80%"'],['⏳','Use for:','must last N minutes, ignores blips'],['🛠️','Actionable','if nobody can act, it is not a page'],['📖','Runbook link','what to check first'],['🎚️','Severities','page now vs ticket tomorrow'],['🧹','Prune','delete alerts nobody acted on']]},
+ {t:'bigs',h:'Alert fatigue in numbers',i:[['1','real problem','in the demo series'],['many','noisy pages','with a low threshold and no for:'],['0','missed','once tuned on symptoms']]},
+ {t:'pin',x:'Every page should be: urgent, real, and actionable. If not, fix the alert.'}]},
+{id:'logs',g:'📜 Logs + 🧵 traces',t:'Structured logs, log stacks, tracing and OpenTelemetry',v:'Log JSON, not sentences. Trace every request with an ID. OpenTelemetry is the standard way to emit both.',e:'A structured log is a form with boxes instead of a messy note, so a computer can sort it. A trace ID is a parcel tracking number that follows the request everywhere.',b:[
+ {t:'vs',h:'Unstructured vs structured',a:['😵 Plain text','2026-12-08 10:01 ERROR payment failed for user 42 after 3012ms','Hard to search by user or duration','Regex nightmares'],b:['😎 Structured (JSON)','{"level":"error","msg":"payment failed",','"user_id":42,"duration_ms":3012,','"trace_id":"4bf92f35..."}','Filter: level=error AND duration_ms>1000']},
+ {t:'table',h:'Where logs go',hd:['Stack','Pieces','Good for'],r:[['ELK / Elastic Stack','Elasticsearch + Logstash (or Beats) + Kibana','full-text search, big and powerful'],['Grafana Loki','Promtail / Alloy agent + Loki + Grafana','cheap: indexes labels only, pairs with Prometheus'],['Amazon CloudWatch Logs','log groups + Logs Insights queries','AWS-native, zero servers to run'],['OpenSearch','open source fork of Elasticsearch','AWS OpenSearch Service']]},
+ {t:'flow',h:'A trace: one request, many spans',i:[['🌐','frontend','span 1 · 320 ms'],['🧠','api','span 2 · 290 ms'],['💳','payments','span 3 · 40 ms'],['🗄️','database','span 4 · 230 ms 🐢']]},
+ {t:'flow',h:'OpenTelemetry (OTel): one standard for all signals',n:1,i:[['🧑‍💻','SDK / auto-instrument','in your app'],['📦','OTLP','the wire protocol'],['🔀','Collector','receive, process, export'],['🗄️','Backends','Prometheus, Jaeger, Tempo, Loki, X-Ray, vendors']]},
+ {t:'pin',x:'Put the trace_id in every log line. Then you can jump from a slow trace straight to its logs.'}]},
+{id:'slo',g:'🎯 SRE',t:'SLI, SLO, SLA and error budgets',v:'SLI = what you measure. SLO = your target. SLA = the promise with a penalty. Error budget = 100% minus SLO.',e:'Your teacher says you may be late 3 times a term. Those 3 lates are your error budget: spend them wisely, and when they are gone, no more risks.',b:[
+ {t:'flow',h:'From measurement to promise',i:[['📏','SLI','% of requests OK and under 300 ms'],['🎯','SLO','99.9% over 30 days (internal goal)'],['📜','SLA','99.5% or customers get credits (contract)']]},
+ {t:'viz',h:'Error budget calculator',id:'budget'},
+ {t:'bigs',h:'Downtime allowed per month (avg 30.44 days)',i:[['7.3 h','99%','two nines'],['43.8 min','99.9%','three nines'],['4.4 min','99.99%','four nines'],['26 s','99.999%','five nines']]},
+ {t:'fork',h:'What does the budget decide?',q:'Is there error budget left?',l:['✅ Yes','Ship features fast','Run experiments','Planned risk is OK'],r:['🛑 No (burned)','Freeze risky releases','Fix reliability first','Postmortem the burn']},
+ {t:'pin',x:'SLO is stricter than SLA, so you get warned before you owe customers money.'}]},
+{id:'inc',g:'🚒 When things break',t:'Incident response, on-call, blameless postmortems, chaos engineering',v:'Stop the bleeding first, find the cause later, then learn without blame.',e:'When the kitchen is on fire, you put it out first. Asking who left the stove on comes later, and the goal is a better stove, not a punished cook.',b:[
+ {t:'flow',h:'Incident lifecycle',n:1,i:[['🚨','Detect','alert or user report'],['🧭','Triage','how bad? declare severity'],['🩹','Mitigate','rollback, failover, scale'],['✅','Resolve','root cause fixed'],['📝','Postmortem','learn + action items']]},
+ {t:'tiles',h:'Incident roles',i:[['🧑‍✈️','Incident commander','runs the call, decides, delegates'],['🛠️','Ops / tech lead','hands on keyboard'],['📣','Comms lead','status page + stakeholders'],['✍️','Scribe','timeline of what happened when']]},
+ {t:'cols',h:'Healthy on-call + postmortems',i:[['📟 On-call','Rotation (e.g. 1 week), primary + secondary','Runbooks for every page','Handoff notes each shift','Few pages per shift, or fix alerts'],['📝 Blameless postmortem','Summary + impact (who, how long)','Timeline','Root cause + contributing factors','What went well / badly','Action items with owners + dates']]},
+ {t:'tiles',h:'Chaos engineering: break it on purpose, safely',i:[['🧪','Hypothesis','"if one pod dies, users see no errors"'],['🎯','Small blast radius','one instance, in staging first'],['💥','Inject','kill a pod, add latency, drop an AZ'],['📊','Observe','did SLIs hold?'],['🐒','Tools','Chaos Monkey, AWS Fault Injection Service, LitmusChaos']]},
+ {t:'pin',x:'Blameless does not mean nobody is accountable. It means fixing systems, not shaming people.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'All free. The Google SRE books are the classic.',e:'These are the field guides written by the people who invented the job.',b:[
+ {t:'tiles',h:'Pick one, finish it',i:[['📕','Google SRE books','<a href="https://sre.google/books/" target="_blank" rel="noopener">sre.google/books</a> · free online · SLOs, error budgets, on-call, postmortems'],['🔥','Prometheus docs','<a href="https://prometheus.io/docs/" target="_blank" rel="noopener">prometheus.io</a> · free · getting started, PromQL basics, alerting rules'],['📈','Grafana tutorials','<a href="https://grafana.com/tutorials/" target="_blank" rel="noopener">grafana.com/tutorials</a> · free · build dashboards and alerts hands-on'],['🧵','OpenTelemetry docs','<a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">opentelemetry.io</a> · free · concepts, Collector, language SDKs']]},
+ {t:'pin',x:'Read "Service Level Objectives" and "Monitoring Distributed Systems" chapters of the SRE book first.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: Prometheus + Grafana stack, then an SLO alert',v:'Run a real monitoring stack on your laptop, then make it page you for the right reason.',e:'You build a weather station, then teach it to ring a bell only for real storms.',b:[
+ {t:'steps',h:'Project 1: monitoring stack with docker compose (60 min)',k:'c11-stack',i:[['Make a folder with docker-compose.yml','services: prom/prometheus, grafana/grafana, prom/node-exporter. Publish to localhost only: "127.0.0.1:9090:9090", "127.0.0.1:3000:3000"'],['Write prometheus.yml','scrape_interval: 15s · scrape_configs: job prometheus (localhost:9090) and job node (node-exporter:9100)'],['docker compose up -d','open http://localhost:9090/targets: both targets UP'],['Try PromQL in the Prometheus UI','up · rate(node_cpu_seconds_total{mode="user"}[5m]) · node_memory_MemAvailable_bytes'],['Open Grafana at localhost:3000','first login admin / admin, then set a new password'],['Add Prometheus as a data source','URL http://prometheus:9090 (the compose service name)'],['Import dashboard ID 1860 (Node Exporter Full)','Dashboards → New → Import'],['✅ Done when','a Grafana dashboard shows your CPU and memory moving live']]},
+ {t:'steps',h:'Project 2: an SLO, an alert, a postmortem (45 min)',k:'c11-slo',i:[['Pick an SLI','"up == 1 for the node job" or the error ratio of a sample app'],['Set an SLO and compute the budget','e.g. 99.9% over 30 days = 43.2 min (use the calculator above)'],['Write alerts.yml with a for: clause','alert NodeDown: expr up{job="node"} == 0, for: 1m, severity: page'],['Load it via rule_files in prometheus.yml','restart Prometheus, check Status → Rules'],['Break it: docker compose stop node-exporter','watch Alerts go Pending → Firing (about 1 to 2 min: scrape + evaluation interval + for)'],['Fix it: docker compose start node-exporter','alert resolves'],['Write a 1-page blameless postmortem','impact, timeline, root cause, action items'],['✅ Done when','you saw Pending → Firing → Resolved and have the postmortem in git']]},
+ {t:'tiles',h:'Stretch goals',i:[['🚨','Alertmanager','route the alert to a Slack webhook or email'],['📜','Add Loki','ship container logs, query with LogQL'],['🧵','Add OTel','instrument a tiny app, send traces to Jaeger or Tempo'],['📈','SLO dashboard','error budget remaining panel'],['🐒','Chaos','kill a container randomly, watch SLIs'],['☁️','CloudWatch','same alarm idea on an EC2 instance']]},
+ {t:'pin',x:'Keep ports bound to 127.0.0.1 on your laptop. Grafana and Prometheus should never be open to the internet without auth.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+const css11=s=>{const e=document.createElement('style');e.textContent=s;document.head.appendChild(e)};
+css11(`.tile small a{word-break:break-all}.p11{display:grid;gap:12px;grid-template-columns:.8fr 1.4fr 1.4fr}@media(max-width:800px){.p11{grid-template-columns:1fr}}
+.p11 .bx{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;min-height:190px}.p11 h5,.b11 h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:8px}
+.mt{font-size:24px;font-weight:800;color:var(--a);line-height:1.1}.mt small{font-size:12px;color:var(--mut);font-weight:600;display:block}
+.lg{font:11.5px/1.5 ui-monospace,Menlo,monospace;background:#111118;color:#e5e7eb;border-radius:9px;padding:8px;height:150px;overflow:auto;white-space:pre-wrap}
+.lg .e{color:#f87171}.lg .i{color:#34d399}
+.sp{display:grid;grid-template-columns:112px 1fr;gap:6px;align-items:center;margin:5px 0}.sp b{font-size:11.5px;white-space:nowrap}.sp .tk2{position:relative;height:18px;background:var(--bg);border-radius:5px}.sp i{position:absolute;top:0;height:18px;border-radius:5px}
+.b11{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:800px){.b11{grid-template-columns:1fr}}
+.b11 .bx{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.bud{height:26px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.bud i{position:absolute;inset:0 auto 0 0;transition:width .4s}.bud span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:26px}`);
+
+VIZ.pillars=el=>{let n=0,err=0,lat=[],id=0;
+ el.innerHTML=`<div class="btns"><button data-k="ok">✅ Send a normal request</button><button data-k="slow">🐢 Send a slow request</button><button data-k="err">💥 Send a failing request</button></div>
+ <div class="p11"><div class="bx"><h5>📊 Metrics</h5><div class="mt"><span class="m1">0</span><small>http_requests_total</small></div><div class="mt" style="color:var(--bad);margin-top:8px"><span class="m2">0</span><small>errors</small></div><div class="mt" style="color:var(--c);margin-top:8px"><span class="m3">0 ms</span><small>slowest request</small></div></div>
+ <div class="bx"><h5>📜 Logs (JSON)</h5><div class="lg">waiting for requests...</div></div>
+ <div class="bx"><h5>🧵 Trace (last request)</h5><div class="tr"><div class="cap">send a request</div></div></div></div><div class="cap">Same request, three views. The trace_id links the log line to the trace.</div>`;
+ const lg=el.querySelector('.lg'),tr=el.querySelector('.tr');let first=true;
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;n++;id++;const tid=(0x4bf92f00+id*7919).toString(16);
+  const db=k==='slow'?1800:k==='err'?60:40,pay=k==='err'?30:35,api=db+pay+25,fe=api+20;lat.push(fe);if(k==='err')err++;
+  el.querySelector('.m1').textContent=n;el.querySelector('.m2').textContent=err;el.querySelector('.m3').textContent=Math.max(...lat)+' ms';
+  if(first){lg.innerHTML='';first=false}
+  lg.innerHTML+=`<span class="${k==='err'?'e':'i'}">{"level":"${k==='err'?'error':k==='slow'?'warn':'info'}","msg":"${k==='err'?'payment failed: card declined':'GET /checkout'}","status":${k==='err'?500:200},"duration_ms":${fe},"trace_id":"${tid}"}</span>\n`;lg.scrollTop=1e5;
+  const S=[['frontend',0,fe,C.a],['api',10,api,C.c],['payments',20,pay,k==='err'?C.r:C.p],['database',20+pay,db,k==='slow'?C.y:C.g]];
+  tr.innerHTML=`<div class="cap" style="text-align:left;margin:0 0 4px">trace_id ${tid} · ${fe} ms</div>`+S.map(([nm,st,d,c])=>`<div class="sp"><b>${nm} ${d}ms${nm==='database'&&k==='slow'?' 🐢':''}${nm==='payments'&&k==='err'?' ❌':''}</b><span class="tk2"><i style="left:${st/fe*100}%;width:${Math.max(d/fe*100,2)}%;background:${c}"></i></span></div>`).join('')});};
+
+VIZ.golden=el=>{let rps=120,slow=false,bug=false;
+ el.innerHTML=`<div class="btns"><label class="sl" style="margin:0">🚗 Traffic <input type="range" min="20" max="600" value="120"> <b class="rv2">120 req/s</b></label><button data-s>🐢 Slow database</button><button data-b>🐛 Deploy a buggy release</button></div>`;
+ const R=el.querySelector('input');R.oninput=()=>{rps=+R.value;el.querySelector('.rv2').textContent=rps+' req/s'};
+ el.querySelector('[data-s]').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow)};
+ el.querySelector('[data-b]').onclick=e=>{bug=!bug;e.target.classList.toggle('on',bug)};
+ const N=90,hist={lat:[],tr:[],er:[],sa:[]};let last=0;
+ const smp=()=>{const cap=slow?250:500,u=Math.min(rps/cap,1.2),j=()=>1+(Math.random()-.5)*.12;
+   hist.tr.push(rps*j());hist.sa.push(Math.min(100,u*85*j()));hist.lat.push((80+(slow?220:0)+Math.pow(u,4)*900)*j());hist.er.push(Math.min(100,((bug?8:0.3)+(u>1?(u-1)*60:0))*j()));
+   for(const k in hist)if(hist[k].length>N)hist[k].shift()};for(let i=0;i<N;i++)smp();
+ cv(el,+el.dataset.h||300,(x,W,H,t)=>{if(t-last>.25){last=t;smp()}
+  x.clearRect(0,0,W,H);const P=[['lat','⏱️ Latency p95','ms',C.c,1500],['tr','🚗 Traffic','req/s',C.a,700],['er','❌ Errors','%',C.r,30],['sa','🛢️ Saturation (CPU)','%',C.y,100]];
+  const gw=(W-12)/2,gh=(H-12)/2;P.forEach(([k,nm,u,c,mx],i)=>{const ox=(i%2)*(gw+12),oy=Math.floor(i/2)*(gh+12),d=hist[k],v=d[d.length-1]||0;
+   const bad=(k==='lat'&&v>400)||(k==='er'&&v>2)||(k==='sa'&&v>80);
+   x.fillStyle=bad?'#fef2f2':'#f8f8fc';x.strokeStyle=bad?C.r:C.l;x.lineWidth=1;x.beginPath();x.roundRect(ox,oy,gw,gh,10);x.fill();x.stroke();
+   x.fillStyle=C.k;x.font='700 13px -apple-system,Segoe UI,sans-serif';x.fillText(nm,ox+12,oy+20);
+   x.font='800 22px -apple-system,Segoe UI,sans-serif';x.fillStyle=bad?C.r:c;const vs=(k==='er'?v.toFixed(1):Math.round(v))+' '+u;x.textAlign='right';x.fillText(vs,ox+gw-12,oy+26);x.textAlign='left';
+   x.beginPath();d.forEach((y,j)=>{const px=ox+10+j/(N-1)*(gw-20),py=oy+gh-10-Math.min(y/mx,1)*(gh-44);j?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=bad?C.r:c;x.lineWidth=2.2;x.stroke()})})};
+
+VIZ.promql=el=>{const Qs=[['http_requests_total','A raw counter only goes up (and resets to 0 on restart). Not useful to graph directly.'],['rate(http_requests_total[5m])','Per-second rate: now you can see the traffic shape. Peak at lunchtime.'],['sum by (status) (rate(http_requests_total[5m]))','Same rate, split by the status label. The red line is 5xx errors.'],['histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))','p95 latency in seconds: 95% of requests were faster than this line.']];
+ el.innerHTML=`<div class="btns">${Qs.map((q,i)=>`<button data-i="${i}">${['counter','rate()','sum by','p95'][i]}</button>`).join('')}</div><pre class="qq"></pre><div class="ch"></div><div class="cap qx"></div>`;
+ const T=60,w=700,h=230,base=Array.from({length:T},(_,i)=>40+30*Math.exp(-Math.pow((i-35)/9,2))+5*Math.sin(i/3)),er=base.map((v,i)=>i>44&&i<52?8:.6+Math.sin(i)*.3);
+ const sx=i=>40+i/(T-1)*(w-60);
+ const line=(d,mx,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${d.map((v,i)=>sx(i).toFixed(1)+','+(h-28-v/mx*(h-50)).toFixed(1)).join(' ')}"/>`;
+ const draw=i=>{el.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));el.querySelector('.qq').textContent=Qs[i][0];el.querySelector('.qx').textContent=Qs[i][1];
+  let s=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;background:#fff;border:1px solid ${C.l};border-radius:12px">`;for(let g=0;g<5;g++){const y=22+g*(h-50)/4;s+=`<line x1="40" x2="${w-20}" y1="${y}" y2="${y}" stroke="${C.l}"/>`}
+  s+=`<text x="40" y="${h-8}" font-size="11" fill="${C.m}">60 min ago</text><text x="${w-20}" y="${h-8}" font-size="11" fill="${C.m}" text-anchor="end">now</text>`;
+  if(i===0){let c=0;const d=base.map((v,j)=>{c+=v*60;if(j===40)c=0;return c});const mx=Math.max(...d);s+=line(d,mx*1.1,C.a)+`<text x="${sx(40)}" y="40" font-size="12" fill="${C.r}" font-weight="700">↓ restart resets counter</text>`}
+  if(i===1)s+=line(base,90,C.a)+`<text x="50" y="18" font-size="12" fill="${C.a}" font-weight="700">req/s</text>`;
+  if(i===2)s+=line(base.map((v,j)=>v-er[j]),90,C.g)+line(er,90,C.r)+`<text x="50" y="18" font-size="12" font-weight="700"><tspan fill="${C.g}">status="200"</tspan><tspan dx="12" fill="${C.r}">status="500"</tspan></text>`;
+  if(i===3){const d=base.map(v=>.12+Math.pow(v/75,4)*.5);s+=line(d,1,C.c)+`<line x1="40" x2="${w-20}" y1="${h-28-.3*(h-50)}" y2="${h-28-.3*(h-50)}" stroke="${C.r}" stroke-dasharray="5 4"/><text x="${w-24}" y="${h-32-.3*(h-50)}" font-size="11" fill="${C.r}" text-anchor="end">SLO 0.3 s</text><text x="50" y="18" font-size="12" fill="${C.c}" font-weight="700">seconds (p95)</text>`}
+  el.querySelector('.ch').innerHTML=s+'</svg>'};
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>draw(+b.dataset.i));draw(1)};
+
+VIZ.alert=el=>{const T=180;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const d=Array.from({length:T},(_,i)=>{let v=45+rnd()*18;if([20,21,55,90,91,92,130,150].includes(i))v=88+rnd()*10;if(i>=105&&i<125)v=92+rnd()*6;return v});
+ el.innerHTML=`<div class="sl" style="justify-content:flex-start"><label>Threshold: <b class="tv"></b><br><input type="range" min="50" max="95" value="60"></label><label>for: <b class="fv"></b><br><input type="range" min="0" max="15" value="0"></label></div><div class="ch" style="margin-top:8px"></div><div class="cap res" style="font-size:15px;font-weight:700"></div>`;
+ const [th,fo]=el.querySelectorAll('input'),w=760,h=220,sx=i=>30+i/(T-1)*(w-40),sy=v=>h-20-(v-30)/70*(h-40);
+ const up=()=>{const t=+th.value,f=+fo.value;el.querySelector('.tv').textContent=t+'% CPU';el.querySelector('.fv').textContent=f+' min';
+  let fires=[],run=0,firing=false;d.forEach((v,i)=>{if(v>t){run++;if(run>=Math.max(f,1)&&!firing){firing=true;fires.push(i)}}else{run=0;firing=false}});
+  const real=fires.filter(i=>i>=105&&i<125).length>0,noise=fires.length-(real?1:0);
+  let s=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;background:#fff;border:1px solid ${C.l};border-radius:12px"><rect x="${sx(105)}" y="10" width="${sx(125)-sx(105)}" height="${h-30}" fill="#fef3c7"/><text x="${sx(115)}" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="${C.y}">real incident</text>`;
+  s+=`<polyline fill="none" stroke="${C.a}" stroke-width="1.8" points="${d.map((v,i)=>sx(i).toFixed(1)+','+sy(v).toFixed(1)).join(' ')}"/>`;
+  s+=`<line x1="30" x2="${w-10}" y1="${sy(t)}" y2="${sy(t)}" stroke="${C.r}" stroke-dasharray="6 4" stroke-width="2"/>`;
+  fires.forEach(i=>{const ok=i>=105&&i<125;s+=`<text x="${sx(i)}" y="${h-6}" text-anchor="middle" font-size="15">${ok?'✅':'📟'}</text>`});
+  el.querySelector('.ch').innerHTML=s+`<text x="30" y="22" font-size="11" fill="${C.m}">3 hours of CPU, 1 point per minute · 📟 = page sent</text></svg>`;
+  el.querySelector('.res').innerHTML=`${noise?`😩 ${noise} noisy page${noise>1?'s':''}`:'😌 0 noisy pages'} · ${real?'✅ real incident caught':'❌ real incident MISSED'}${!noise&&real?' · 🎉 perfect alert':''}`};
+ th.oninput=fo.oninput=up;up()};
+
+VIZ.budget=el=>{const P=[['30 days',30],['month (avg)',30.4375],['quarter',91.3125],['year',365.25]];let slo=99.9,per=1;
+ el.innerHTML=`<div class="b11"><div class="bx"><h5>🎯 Pick an SLO</h5><div class="btns">${[99,99.5,99.9,99.95,99.99,99.999].map(v=>`<button data-v="${v}">${v}%</button>`).join('')}</div><h5 style="margin-top:6px">📅 Period</h5><div class="btns">${P.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('')}</div>
+ <div class="mt" style="font-size:40px;margin-top:6px"><span class="dt"></span><small class="dts"></small></div></div>
+ <div class="bx"><h5>🔥 Spend the budget</h5><label class="sl" style="justify-content:flex-start;margin:0">Downtime so far: <b class="uv"></b><input type="range" min="0" max="100" value="20" style="width:100%"></label><div class="bud" style="margin-top:12px"><i></i><span></span></div><div class="cap bm" style="font-size:14px;font-weight:700;margin-top:10px"></div></div></div>`;
+ const U=el.querySelector('input');
+ const fmt=m=>{const s=Math.round(m*60);if(s<120)return s+' s';if(m<120)return (m).toFixed(1)+' min';const hh=m/60;if(hh<48)return hh.toFixed(1)+' h';return (hh/24).toFixed(1)+' days'};
+ const up=()=>{const mins=(1-slo/100)*P[per][1]*1440;el.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===slo));el.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===per));
+  el.querySelector('.dt').textContent=fmt(mins);el.querySelector('.dts').textContent=`allowed downtime per ${P[per][0]} at ${slo}% (${parseFloat((100-slo).toFixed(3))}% of ${P[per][1]} days)`;
+  const used=U.value/100*mins*1.2;el.querySelector('.uv').textContent=fmt(used);const left=Math.max(0,1-used/mins);
+  const bar=el.querySelector('.bud i');bar.style.width=left*100+'%';bar.style.background=left>.5?C.g:left>.2?C.y:C.r;el.querySelector('.bud span').textContent=Math.round(left*100)+'% budget left';
+  el.querySelector('.bm').textContent=left>.5?'✅ Plenty left: ship features.':left>0?'⚠️ Getting low: slow down risky changes.':'🛑 Budget burned: freeze releases, fix reliability.'};
+ el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{slo=+b.dataset.v;up()});el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{per=+b.dataset.p;up()});U.oninput=up;up()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[
+['Monitoring vs observability','Monitoring watches known failure signals. Observability lets you ask new questions to find out why.'],
+['The three pillars','Metrics (numbers over time), logs (events), traces (a request\'s path across services).'],
+['Four golden signals','Latency, traffic, errors, saturation.'],
+['RED method','Rate, Errors, Duration: for request-driven services.'],
+['USE method','Utilization, Saturation, Errors: for resources like CPU and disks.'],
+['Why p99 instead of average?','Averages hide slow outliers; p99 shows what the slowest 1% of users feel.'],
+['Prometheus pull model','Prometheus scrapes each target\'s /metrics endpoint on a schedule.'],
+['Counter vs gauge','Counter only goes up (use rate()). Gauge goes up and down.'],
+['rate(x[5m])','Per-second average increase of counter x over the last 5 minutes.'],
+['What does up == 0 mean?','Prometheus failed to scrape that target.'],
+['Grafana','A dashboard tool that queries data sources like Prometheus, Loki and CloudWatch.'],
+['Alert "for:" clause','The condition must stay true that long before the alert fires. Filters out blips.'],
+['Alert on symptoms','Page on what users feel (errors, latency), not on causes like CPU.'],
+['Structured logging','Logs as key/value JSON so they can be filtered and aggregated.'],
+['Loki vs Elasticsearch','Loki indexes only labels (cheap). Elasticsearch indexes full text (powerful, heavier).'],
+['Trace and span','A trace is a whole request; spans are the timed steps inside it.'],
+['OpenTelemetry','Vendor-neutral standard + SDKs + Collector for metrics, logs and traces.'],
+['SLI','Service Level Indicator: the measured number, e.g. % of good requests.'],
+['SLO','Service Level Objective: the internal target for the SLI, e.g. 99.9% over 30 days.'],
+['SLA','Service Level Agreement: a contract with customers, with penalties.'],
+['Error budget','100% minus SLO. 99.9% leaves 0.1%, about 43.8 minutes in an average month.'],
+['Blameless postmortem','A write-up of an incident focused on system fixes, not blaming people.'],
+['Chaos engineering','Injecting failures on purpose, in a controlled way, to prove resilience.']];
+const Q=[
+['Q1','Which signal tells you how "full" a service is?',['Latency','Traffic','Saturation','Errors'],2,'Saturation = how close to capacity (CPU, memory, queues).'],
+['Q2','How does Prometheus usually get metrics?',['Apps push to it by email','It scrapes /metrics endpoints (pull)','It reads log files','It queries Grafana'],1,'Prometheus pulls from targets on a schedule.'],
+['Q3','You want requests per second from http_requests_total. Which query?',['http_requests_total','rate(http_requests_total[5m])','max(http_requests_total)','up'],1,'Counters must be wrapped in rate() to get a per-second value.'],
+['Q4','What does a "for: 10m" on an alert rule do?',['Repeats the alert every 10 min','Condition must hold 10 min before firing','Deletes the alert after 10 min','Scrapes every 10 min'],1,'It suppresses short spikes.'],
+['Q5','Which is the best thing to page on?',['CPU at 75%','Disk at 60%','5% of user requests failing for 10 minutes','A single log warning'],2,'Page on user-facing symptoms that need action.'],
+['Q6','An SLO of 99.9% over an average month allows about...',['4.4 minutes','43.8 minutes','7.3 hours','1 day'],1,'0.1% of about 43,830 minutes is about 43.8 minutes.'],
+['Q7','Which is a contract with customers?',['SLI','SLO','SLA','SRE'],2,'SLA = agreement with penalties; SLO is the internal target.'],
+['Q8','The error budget is used up. What usually happens?',['Ship more features faster','Freeze risky releases and focus on reliability','Delete the SLO','Turn off alerts'],1,'No budget left = reliability work first.'],
+['Q9','What links a log line to a trace?',['The hostname','A trace_id field','The log level','The timestamp only'],1,'Put the trace_id in every log line.'],
+['Q10','OpenTelemetry is...',['A paid monitoring vendor','An open standard and SDKs for telemetry','A log database','A Grafana plugin'],1,'OTel is vendor-neutral; you choose the backend.'],
+['Q11','In a blameless postmortem you focus on...',['Who to fire','How the system and process let it happen','Hiding the incident','Only the timeline'],1,'Fix systems so the same mistake cannot cause harm again.'],
+['Q12','RED stands for...',['Rate, Errors, Duration','Read, Execute, Delete','Requests, Events, Data','Retry, Error, Deploy'],0,'RED is for request-driven services.'],
+['Q13','Chaos engineering should start...',['In production at peak hour, everything at once','With a hypothesis and a small blast radius','Without monitoring','Only after an outage'],1,'Small, controlled, observable experiments.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 11 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

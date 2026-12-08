@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps 3 · Networking basics · Visual Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+.steps{display:grid;gap:8px}.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s}.st:hover{border-color:var(--a)}.st input{display:none}.st .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--a);color:var(--a);font-weight:800;display:grid;place-items:center;font-size:13px}.st.ok{background:#f0fdf4;border-color:#a7f3d0}.st.ok .sn{background:#059669;border-color:#059669;color:#fff}.st.ok .sn{font-size:0}.st.ok .sn:after{content:"✓";font-size:15px}.st b{display:block}.st small{color:var(--mut);font-size:13px}.sbar{position:relative;height:22px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.sbar i{position:absolute;inset:0 auto 0 0;background:#059669;transition:width .5s}.sbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:22px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">🌐 Chapter 3<small>Networking basics</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Networking basics</h1>
+    <div class="v">Every outage story starts with: what is the address, is the port open, does the name resolve, what did the server answer?</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const lk=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t||u}</a>`;
+const L=[
+{id:'ip',g:'📍 Addresses',t:'IP addresses, public vs private, CIDR',v:'An IP is a house address for a computer. CIDR (/24) says how big the neighbourhood is.',e:'An IP address is like a street address. /24 means “the first three parts are the street name”, the last part is the house number, so 256 houses on that street.',b:[
+ {t:'code',h:'An IPv4 address is 4 numbers (0 to 255) = 32 bits',x:'192.168.1.42\n │   │  │ └ host part (which house)\n └───┴──┴ network part (which street)   with /24'},
+ {t:'vs',h:'Public vs private',a:['🌍 Public IP','unique on the whole internet','given by your ISP or cloud','e.g. 203.0.113.10'],b:['🏠 Private IP (RFC 1918)','10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','reused in every home and VPC']},
+ {t:'viz',h:'CIDR calculator: drag the slider',id:'cidr'},
+ {t:'bigs',h:'Sizes to remember',i:[['/32','1 address','a single host'],['/24','256','a typical subnet'],['/16','65,536','a typical VPC'],['/8','16.7 M','all of 10.x.x.x']]},
+ {t:'pin',x:'Every step smaller in the prefix doubles the size: /25 = 128, /24 = 256, /23 = 512. IPv6 (like 2001:db8::1) is 128 bits, so it never runs out.'}]},
+{id:'layers',g:'🧅 How data travels',t:'Layers, TCP vs UDP, and ports',v:'Data is wrapped in layers like envelopes. TCP is the careful courier, UDP the fast paper plane. Ports pick the app.',e:'The IP address finds the building, the port finds the apartment, TCP makes sure every page of your letter arrives in order.',b:[
+ {t:'table',h:'OSI 7 vs TCP/IP 4 (simplified)',hd:['TCP/IP layer','OSI layers','What it does','Examples'],r:[['Application','7, 6, 5','the actual conversation','HTTP, DNS, SSH, TLS'],['Transport','4','app to app, ports','TCP, UDP'],['Internet','3','host to host across networks','IP, ICMP (ping)'],['Link','2, 1','next hop on the wire / Wi-Fi','Ethernet, Wi-Fi, MAC addresses']]},
+ {t:'flow',h:'Encapsulation: envelopes inside envelopes',i:[['📝','HTTP data','GET /index.html'],['📦','+ TCP header','ports 51000 → 443'],['🏷️','+ IP header','10.0.1.5 → 203.0.113.10'],['🔌','+ Ethernet frame','MAC to MAC, on the wire']]},
+ {t:'viz',h:'TCP vs UDP: send 3 packets',id:'tcpudp'},
+ {t:'table',h:'Ports you will meet every week',hd:['Port','Protocol','Used for'],r:[['22','TCP','SSH: remote login'],['53','UDP (and TCP)','DNS lookups'],['80','TCP','HTTP: web, unencrypted'],['443','TCP (UDP for HTTP/3)','HTTPS: web, encrypted'],['3306','TCP','MySQL'],['5432','TCP','PostgreSQL'],['6379','TCP','Redis'],['6443','TCP','Kubernetes API server'],['8080','TCP','common “alt HTTP” for apps']]},
+ {t:'pin',x:'Ports 0 to 1023 are “well-known” and need root to listen on. Your app can listen on 8080 without sudo.'}]},
+{id:'dns',g:'📖 Names',t:'DNS step by step',v:'DNS is the internet phone book: it turns a name like example.com into an IP address.',e:'You know your friend’s name, not their phone number. DNS is asking a chain of helpers until someone knows the number, then writing it down for next time.',b:[
+ {t:'viz',h:'Resolve www.example.com (step through)',id:'dns'},
+ {t:'table',h:'Record types',hd:['Type','Points to','Example'],r:[['A','IPv4 address','example.com → 203.0.113.10'],['AAAA','IPv6 address','example.com → 2001:db8::10'],['CNAME','another name (alias)','www.example.com → example.com'],['MX','mail server','example.com → 10 mail.example.com'],['TXT','any text','domain verification, SPF for email'],['NS','name servers for a zone','example.com → ns1.dnshost.net']]},
+ {t:'tiles',h:'Words that matter',i:[['⏳','TTL','how many seconds an answer may be cached'],['🔁','Resolver','does the legwork (e.g. 1.1.1.1, 8.8.8.8, your ISP, AWS VPC resolver)'],['👑','Authoritative','the server that owns the real answer'],['🧾','/etc/hosts','local override file, checked before DNS']]},
+ {t:'pin',x:'“It is always DNS.” When something breaks after a change, run dig on the name first.'}]},
+{id:'http',g:'🌐 The web',t:'HTTP, status codes and HTTPS/TLS',v:'HTTP is a request and a response. HTTPS wraps it in TLS so nobody can read or change it.',e:'HTTP is ordering at a counter: you ask “one pizza please”, they answer “200 here you go” or “404 we do not have that”. HTTPS does it in a sealed box only you two can open.',b:[
+ {t:'viz',h:'What happens when you open https://shop.example.com',id:'journey'},
+ {t:'cols',h:'Anatomy',i:[['📤 Request','method: GET, POST, PUT, DELETE','path: /cart','headers: Host, Cookie, Authorization','body (for POST/PUT)'],['📥 Response','status: 200 OK','headers: Content-Type, Cache-Control','body: HTML, JSON, images']]},
+ {t:'table',h:'Status codes',hd:['Code','Meaning','Usually means'],r:[['200 / 201','OK / Created','all good'],['301 / 302','moved (permanent / temporary)','redirect, e.g. http → https'],['304','Not Modified','use your cached copy'],['400','Bad Request','your request is malformed'],['401 / 403','Unauthorized / Forbidden','not logged in / not allowed'],['404','Not Found','wrong path'],['429','Too Many Requests','you are rate limited'],['500','Internal Server Error','the app crashed'],['502 / 504','Bad Gateway / Gateway Timeout','proxy could not reach the app (or it was too slow)'],['503','Service Unavailable','overloaded or in maintenance']]},
+ {t:'pin',x:'4xx = the client did something wrong. 5xx = the server did. That one rule speeds up every debugging session.'}]},
+{id:'infra',g:'🚦 In between',t:'NAT, firewalls, load balancers, reverse proxies',v:'Between the user and your app sit traffic cops: NAT rewrites addresses, firewalls block, load balancers spread, proxies front.',e:'A load balancer is the person at a theme park splitting the queue across many rides, and skipping a ride that is broken.',b:[
+ {t:'flow',h:'NAT: many private hosts share one public IP',i:[['💻','10.0.1.5','private laptop / server'],['🔁','NAT router / gateway','swaps source to public IP, remembers it'],['🌍','203.0.113.10','what the internet sees'],['↩️','Reply','NAT maps it back to 10.0.1.5']]},
+ {t:'cols',h:'Firewalls',i:[['🧱 What','rules: allow or deny by IP, port, protocol','default deny, allow what you need'],['🐧 On Linux','ufw allow 22/tcp','iptables / nftables underneath'],['☁️ In AWS','security groups (stateful, allow only)','network ACLs (stateless, allow + deny)']]},
+ {t:'viz',h:'Load balancer: L4 vs L7 (click servers to break them)',id:'lb'},
+ {t:'vs',h:'L4 vs L7 load balancing',a:['🚚 Layer 4 (transport)','sees only IP + port','super fast, any TCP/UDP','AWS Network Load Balancer'],b:['🧠 Layer 7 (application)','reads HTTP: path, host, headers','route /api to API servers','AWS Application Load Balancer']},
+ {t:'tiles',h:'Reverse proxy (nginx, HAProxy, Envoy, Traefik)',i:[['🛡️','Hides the app','users only talk to the proxy'],['🔐','TLS termination','handles HTTPS certificates in one place'],['⚡','Caching + compression','serves repeat files fast'],['🧭','Routing','/api → app, /static → files']]},
+ {t:'pin',x:'Health checks are the magic: the load balancer probes each server (e.g. GET /health) and stops sending traffic to failing ones.'}]},
+{id:'tools',g:'🔧 Toolbox',t:'Network tools cheat sheet',v:'Six tools answer most “why can’t I reach it?” questions, from the bottom layer up.',e:'Like a doctor: first check the heartbeat (ping), then the route (traceroute), the name (dig), the door (nc), and finally ask the app (curl).',b:[
+ {t:'flow',h:'Debug from the bottom up',n:1,i:[['📶','ping host','is it reachable? (ICMP)'],['🗺️','traceroute host','which hops on the way?'],['📖','dig name','does DNS resolve?'],['🚪','nc -zv host 443','is the port open?'],['🌐','curl -v URL','what does the app say?'],['👂','ss -tulpn','what is listening on my box?']]},
+ {t:'code',h:'Copy-paste cheat sheet',x:'ping -c 4 example.com          # 4 pings, then stop\ntraceroute example.com         # tracert on Windows\ndig example.com                # full DNS answer\ndig +short example.com A       # just the IPs\ndig example.com MX             # mail servers\ncurl -I https://example.com    # only response headers\ncurl -v https://example.com    # see TLS + request + response\nnc -zv example.com 443         # can I open TCP 443?\nss -tulpn                      # listening ports (sudo shows process)\nnetstat -tulpn                 # older equivalent\nip a                           # my IP addresses'},
+ {t:'pin',x:'ping can fail even when the site works: many servers block ICMP. Trust nc and curl for “is the service up”.'}]},
+{id:'res',g:'📚 Learn more',t:'📚 Best resources',v:'One full course, one comic set, one deep-dive blog, one friendly encyclopedia.',e:'Networking feels invisible. These resources draw the invisible parts so you can see them.',b:[
+ {t:'tiles',h:'Resources',i:[['🎓','Professor Messer Network+',lk('www.professormesser.com','professormesser.com')+' · free videos · whole Network+ course, very clear'],['🎨','Wizard Zines (Julia Evans)',lk('wizardzines.com')+' · 💲 zines + free comics · DNS and HTTP made fun'],['🔌','Practical Networking',lk('www.practicalnetworking.net','practicalnetworking.net')+' · free articles (paid courses) · how packets really move'],['☁️','Cloudflare Learning Center',lk('www.cloudflare.com/learning','cloudflare.com/learning')+' · free · DNS, TLS, CDN, DDoS explained simply']]},
+ {t:'pin',x:'Start with Cloudflare’s “What is DNS?” page, then a Wizard Zines comic, then a Messer video on subnetting.'}]},
+{id:'proj',g:'🛠️ Mini project',t:'Mini project: follow a web request',v:'Use the real tools to watch every hop of a request, then run and probe your own tiny server.',e:'Be a parcel tracker: follow your letter from your house, through the post offices, to the door, and read the reply.',b:[
+ {t:'steps',h:'Project A · Trace a request end to end (45 min)',k:'c3-trace',i:[['Find your own IPs','ip a (Linux) or ipconfig (Windows): private IP? then curl -s ifconfig.me for the public one'],['Resolve the name','dig +short example.com and dig example.com: note the TTL'],['Follow the path','traceroute example.com: count the hops'],['Check the door','nc -zv example.com 443 and nc -zv example.com 22: which is open?'],['Watch TLS + HTTP','curl -v https://example.com: spot the TLS handshake, the GET line and the 200'],['Trigger other codes','curl -I http://github.com (301) and curl -I https://github.com/nope-xyz-404 (404)'],['Draw it','sketch DNS → TCP → TLS → HTTP with the numbers you saw'],['✅ Done when','your drawing has the IP, TTL, hop count, port and status code from your own run']]},
+ {t:'steps',h:'Project B · Your own server on localhost (30 min)',k:'c3-local',i:[['Start a server bound to localhost only','python3 -m http.server 8000 --bind 127.0.0.1'],['See it listening','in a 2nd terminal: ss -tlpn | grep 8000'],['Talk to it','curl -v http://127.0.0.1:8000/ and read the response headers'],['Get a 404','curl -I http://127.0.0.1:8000/missing'],['Speak raw HTTP','printf "GET / HTTP/1.0\\r\\n\\r\\n" | nc 127.0.0.1 8000'],['✅ Done when','you can explain why --bind 127.0.0.1 keeps it private to your machine']]},
+ {t:'tiles',h:'Stretch goals',i:[['🧮','Subnet a VPC','split 10.0.0.0/16 into 4 /24 subnets on paper, check with the calculator above'],['🔐','Read a certificate','openssl s_client -connect example.com:443 -servername example.com'],['🧭','Reverse proxy','put nginx in front of the python server on localhost']]},
+ {t:'pin',x:'Keep practice servers on 127.0.0.1 unless you mean to share them. Tick steps as you go; progress is saved.'}]}
+];
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz,steps}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function steps(b){const K='devops-steps-'+b.k,st=JSON.parse(localStorage.getItem(K)||'[]'),w=H('div','steps');const bar=H('div','sbar','<i></i><span></span>');const up=()=>{const k=st.filter(Boolean).length;bar.firstChild.style.width=(k/b.i.length*100)+'%';bar.lastChild.textContent=k+' / '+b.i.length+' done';localStorage.setItem(K,JSON.stringify(st))};b.i.forEach((it,k)=>{const r=H('label','st'+(st[k]?' ok':''),`<input type="checkbox"${st[k]?' checked':''}><span class="sn">${k+1}</span><div><b>${it[0]}</b>${it[1]?`<small>${it[1]}</small>`:''}</div>`);r.firstChild.onchange=ev=>{st[k]=ev.target.checked;r.classList.toggle('ok',st[k]);up()};w.appendChild(r)});w.appendChild(bar);up();return w}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+VIZ.cidr=el=>{el.innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;font-weight:800;font-size:20px"><input id="cip" value="10.0.1.0" spellcheck="false" style="font:800 22px ui-monospace,Menlo,monospace;width:200px;padding:6px 10px;border:2px solid ${C.a};border-radius:10px;text-align:center"><span style="color:${C.a};font:800 26px ui-monospace,Menlo,monospace" id="cpl">/24</span><input id="cpr" type="range" min="8" max="32" value="24" style="width:260px;accent-color:${C.a}"></div>
+ <div id="cbits" style="display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:14px 0 4px"></div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span style="color:${C.a}">■ network bits (fixed)</span><span style="color:${C.c}">host bits (free to use) ■</span></div>
+ <div class="bigs" id="cout" style="margin-top:12px"></div><div id="cpriv" class="cap" style="font-size:14px;font-weight:700"></div>`;
+ const ip=el.querySelector('#cip'),pr=el.querySelector('#cpr');const u=()=>{const p=+pr.value;el.querySelector('#cpl').textContent='/'+p;const o=ip.value.trim().split('.').map(Number);const ok=o.length===4&&o.every(x=>Number.isInteger(x)&&x>=0&&x<=255);ip.style.borderColor=ok?C.a:C.r;if(!ok){el.querySelector('#cout').innerHTML='<div class="big"><small>type an IPv4 like 192.168.1.0</small></div>';return}
+  const n=((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3],m=p?(0xFFFFFFFF<<(32-p))>>>0:0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,tot=2**(32-p);const q=x=>[x>>>24,(x>>>16)&255,(x>>>8)&255,x&255].join('.');
+  const bits=n.toString(2).padStart(32,'0');el.querySelector('#cbits').innerHTML=[...bits].map((b,i)=>`<div style="height:30px;border-radius:4px;display:grid;place-items:center;font:700 11px ui-monospace,Menlo,monospace;color:#fff;background:${i<p?C.a:C.c};${i%8===7&&i<31?'margin-right:6px':''}">${b}</div>`).join('');
+  const us=p>=31?(p===32?1:2):tot-2;el.querySelector('#cout').innerHTML=[[tot.toLocaleString('en-US'),'addresses','2^'+(32-p)],[us.toLocaleString('en-US'),'usable hosts','minus network + broadcast'],[(p<=28?(tot-5).toLocaleString('en-US'):'n/a'),'usable in AWS','AWS reserves 5 per subnet (min /28)'],[q(m),'netmask','']].map(x=>`<div class="big"><div class="num" style="font-size:${x[0].length>9?24:34}px">${x[0]}</div><small><b>${x[1]}</b> ${x[2]}</small></div>`).join('');
+  const pv=o[0]===10||(o[0]===172&&o[1]>=16&&o[1]<=31)||(o[0]===192&&o[1]===168),lo=o[0]===127;el.querySelector('#cpriv').innerHTML=`Range: <code>${q(net)}</code> → <code>${q(bc)}</code> · ${lo?'🔁 loopback (this machine)':pv?`<span style="color:${C.g}">🏠 private (RFC 1918)</span>`:`<span style="color:${C.y}">🌍 public range</span>`}`};
+ ip.oninput=pr.oninput=u;u()};
+
+VIZ.tcpudp=el=>{el.innerHTML=`<div class="btns"><button data-m="tcp" class="on">🤝 Send with TCP</button><button data-m="udp">✈️ Send with UDP</button><label style="font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;margin-left:10px"><input type="checkbox" id="tlo" checked> lose packet 2 on the way</label></div><svg id="tsv" viewBox="0 0 700 330" style="width:100%;max-width:760px;display:block;margin:auto"></svg><div id="tsum" class="cap" style="font-size:14px;font-weight:700;min-height:20px"></div>`;
+ const sv=el.querySelector('#tsv'),sm=el.querySelector('#tsum'),lo=el.querySelector('#tlo');let mode='tcp',tm=[];
+ const play=()=>{tm.forEach(clearTimeout);tm=[];const loss=lo.checked;let M;
+  if(mode==='tcp'){M=[[1,'SYN',C.m],[0,'SYN-ACK',C.m],[1,'ACK',C.m],[1,'data 1',C.a],[0,'ACK 1',C.g],[1,'data 2',C.a,loss],[1,'data 3',C.a],[0,loss?'ACK 1 again: where is 2?':'ACK 2',loss?C.y:C.g]];if(loss)M.push([1,'data 2 (resent)',C.y]);M.push([0,'ACK 3: all in order ✅',C.g])}
+  else M=[[1,'data 1',C.c],[1,'data 2',C.c,loss],[1,'data 3',C.c]];
+  const dy=Math.min(32,270/M.length);sv.innerHTML=`<text x="90" y="22" text-anchor="middle" font-weight="800">💻 Client</text><text x="610" y="22" text-anchor="middle" font-weight="800">🖥️ Server</text><line x1="90" y1="32" x2="90" y2="325" stroke="${C.l}" stroke-width="4"/><line x1="610" y1="32" x2="610" y2="325" stroke="${C.l}" stroke-width="4"/><defs><marker id="tah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="${C.m}"/></marker></defs>`;sm.textContent='';
+  M.forEach((m,i)=>tm.push(setTimeout(()=>{const y=50+i*dy,[a,b]=m[0]?[95,605]:[605,95],end=m[3]?(a+b)/2:b;sv.insertAdjacentHTML('beforeend',`<g style="animation:pop .4s both"><line x1="${a}" y1="${y}" x2="${end}" y2="${y+dy*.6}" stroke="${m[2]}" stroke-width="3" ${m[3]?'stroke-dasharray="6 5"':'marker-end="url(#tah)"'}/><text x="350" y="${y+dy*.3-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${m[2]}">${m[1]}${m[3]?'  💥 lost':''}</text></g>`);
+   if(i===M.length-1)sm.innerHTML=mode==='tcp'?`<span style="color:${C.g}">TCP: handshake first, every packet acknowledged, lost ones resent. Reliable + ordered. (web, SSH, databases)</span>`:`<span style="color:${C.c}">UDP: no handshake, no ACKs. ${loss?'Packet 2 is simply gone, nobody resends it. ':''}Fast + light. (DNS, video calls, games)</span>`},i*550)))};
+ el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;el.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));play()});lo.onchange=play;play()};
+
+VIZ.dns=el=>{const N=[['💻','Browser + OS cache',90,115],['🔁','Resolver','350',115],['🌳','Root server (.)',610,15],['🏢','.com TLD server',610,115],['👑','example.com authoritative',610,215]];
+ const S=[[null,'You type www.example.com. Browser and OS caches are empty (and /etc/hosts has nothing).',0],[[0,1],'Browser asks the resolver: “what is the IP of www.example.com?”',1],[[1,2],'Resolver asks a root server. Root: “I do not know, but here are the .com servers.”',2],[[1,3],'Resolver asks the .com TLD server: “ask example.com’s name servers, ns1.dnshost.net.”',3],[[1,4],'Resolver asks the authoritative server. Answer: CNAME www → example.com, A = 203.0.113.10, TTL 300.',4],[[1,0],'Resolver caches it for 300 s and replies to the browser. Browser now opens TCP to 203.0.113.10.',1],[null,'Next visit within 5 minutes? Answered straight from cache. No trip to root, TLD or authoritative. ⚡',0]];
+ el.innerHTML=`<svg viewBox="0 0 720 290" style="width:100%;max-width:780px;display:block;margin:auto"><defs><marker id="dah" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0 L14 7 L0 14Z" fill="${C.y}"/></marker></defs><g id="dar"></g>${N.map((n,i)=>`<g class="dn" data-i="${i}"><rect x="${n[2]-85}" y="${n[3]}" width="170" height="54" rx="12" fill="#fff" stroke="${C.l}" stroke-width="2.5"/><text x="${n[2]}" y="${n[3]+24}" text-anchor="middle" font-size="20">${n[0]}</text><text x="${n[2]}" y="${n[3]+45}" text-anchor="middle" font-size="12.5" font-weight="800">${n[1]}</text></g>`).join('')}</svg><div id="dout" style="text-align:center;min-height:48px;font-size:15px"></div><div class="btns" style="justify-content:center"><button id="dbk">◀ Back</button><button id="dnx" class="on">Next step ▶</button></div>`;
+ let i=0;const ar=el.querySelector('#dar'),o=el.querySelector('#dout');const c=k=>[+N[k][2],N[k][3]+27];
+ const u=()=>{const s=S[i];o.innerHTML=`<b>Step ${i+1} / ${S.length}</b><br>${s[1]}`;el.querySelectorAll('.dn rect').forEach((r,k)=>{r.setAttribute('stroke',k===s[2]?C.a:C.l);r.setAttribute('fill',k===s[2]?'#eef2ff':'#fff')});
+  ar.innerHTML='';if(s[0]){let [a,b]=s[0].map(c);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),sx=a[0]+dx/L*88,sy=a[1]+dy/L*30,ex=b[0]-dx/L*90,ey=b[1]-dy/L*30;ar.innerHTML=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${C.y}" stroke-width="4" marker-end="url(#dah)" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" from="28" to="0" dur=".7s" repeatCount="indefinite"/></line>`}};
+ el.querySelector('#dnx').onclick=()=>{i=(i+1)%S.length;u()};el.querySelector('#dbk').onclick=()=>{i=(i+S.length-1)%S.length;u()};u()};
+
+VIZ.journey=el=>{const S=[['📖','DNS','shop.example.com → 203.0.113.10','dig +short shop.example.com\n203.0.113.10'],['🤝','TCP handshake','to port 443: SYN, SYN-ACK, ACK','SYN      →\n         ← SYN-ACK\nACK      →   connection open'],['🔐','TLS handshake','agree keys, check certificate','ClientHello (TLS 1.3, ciphers, key share) →\n← ServerHello + certificate for shop.example.com\n  browser checks: valid date? trusted CA? name matches?\nboth sides derive the same secret keys 🔑\nfrom now on everything is encrypted'],['📤','HTTP request','GET / with headers','GET / HTTP/1.1\nHost: shop.example.com\nUser-Agent: Mozilla/5.0\nAccept: text/html'],['📥','HTTP response','200 OK + HTML','HTTP/1.1 200 OK\nContent-Type: text/html\nCache-Control: max-age=60\n\n<html>...welcome to the shop...</html>'],['🖼️','Render','browser draws the page, fetches CSS/JS/images','GET /style.css   → 200\nGET /logo.png    → 200\nGET /api/cart    → 200 (JSON)\nsame TLS connection reused ⚡']];
+ el.innerHTML=`<div id="jf" class="flow" style="margin-bottom:12px;flex-wrap:nowrap"></div><pre id="jc" style="min-height:120px"></pre><div class="btns" style="justify-content:center;margin-top:10px"><button id="jb">◀ Back</button><button id="jn" class="on">Next ▶</button><button id="jp">▶ Auto-play</button></div>`;
+ const f=el.querySelector('#jf'),c=el.querySelector('#jc');let i=0,ap=null;f.innerHTML=S.map((s,k)=>`${k?'<div class="ar"><i></i></div>':''}<div class="fi" data-k="${k}" style="cursor:pointer;transition:.3s;min-width:0"><span class="k">${k+1}</span><div class="ic">${s[0]}</div><b>${s[1]}</b><small>${s[2]}</small></div>`).join('');
+ const u=()=>{f.querySelectorAll('.fi').forEach((x,k)=>{x.style.borderColor=k===i?C.a:'';x.style.background=k===i?'#eef2ff':k<i?'#f0fdf4':'';x.style.opacity=k>i?.45:1});c.textContent=S[i][3]};
+ f.querySelectorAll('.fi').forEach(x=>x.onclick=()=>{i=+x.dataset.k;u()});el.querySelector('#jn').onclick=()=>{i=(i+1)%S.length;u()};el.querySelector('#jb').onclick=()=>{i=(i+S.length-1)%S.length;u()};
+ el.querySelector('#jp').onclick=e=>{if(ap){clearInterval(ap);ap=null;e.target.textContent='▶ Auto-play';return}e.target.textContent='⏸ Pause';ap=setInterval(()=>{i=(i+1)%S.length;u()},1800)};u()};
+
+VIZ.lb=el=>{const SV=[['web-1','web'],['web-2','web'],['api-1','api'],['api-2','api']],down=[0,0,0,0];let l7=0,rr=0,R=[],last=0,stats={ok:0,bad:0};const PT=[['/',C.a],['/api/cart',C.p],['/img/cat.png',C.c]];
+ el.innerHTML=`<div class="btns"><button data-l="0" class="on">🚚 Layer 4 (IP + port only)</button><button data-l="1">🧠 Layer 7 (reads the path)</button><span class="chip" id="lbs" style="margin-left:auto"></span></div>`;
+ R=[.3,.9,1.5,2].map((d,k)=>({p:PT[k%3],tg:k,t0:-d,ok:(SV[k][1]==='api')===PT[k%3][0].startsWith('/api')}));last=-1;
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l7=+b.dataset.l;stats={ok:0,bad:0};el.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b))});
+ cv(el,300,(x,W,H,t)=>{const lbx=W*.42,sx=W*.82,cx=W*.08,sy=k=>45+k*(H-70)/3;
+  const c=x.canvas;if(!c._b){c._b=1;c.style.cursor='pointer';c.onclick=e=>{const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;SV.forEach((s,k)=>{if(Math.abs(px-sx)<70&&Math.abs(py-sy(k))<24)down[k]^=1})}}
+  if(t-last>.55){last=t;const p=PT[Math.floor(Math.random()*3)];const up=SV.map((s,k)=>k).filter(k=>!down[k]);let pool=l7?up.filter(k=>SV[k][1]===(p[0].startsWith('/api')?'api':'web')):up;if(!pool.length)pool=[-1];const tg=pool[rr++%pool.length];const ok=tg>=0&&(SV[tg][1]==='api')===p[0].startsWith('/api');R.push({p,tg,t0:t,ok});stats[ok?'ok':'bad']++}
+  x.clearRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';
+  x.font='34px sans-serif';x.fillText('👥',cx,H/2);x.font='bold 12px sans-serif';x.fillStyle=C.m;x.fillText('users',cx,H/2+28);
+  x.fillStyle=C.k;x.beginPath();x.roundRect(lbx-55,H/2-28,110,56,12);x.fill();x.fillStyle='#fff';x.font='bold 13px sans-serif';x.fillText('⚖️ Load',lbx,H/2-8);x.fillText('balancer L'+(l7?7:4),lbx,H/2+10);
+  SV.forEach((s,k)=>{const y=sy(k);x.strokeStyle=down[k]?C.r:s[1]==='api'?C.p:C.a;x.lineWidth=2.5;x.fillStyle=down[k]?'#fef2f2':'#fff';x.beginPath();x.roundRect(sx-65,y-20,130,40,10);x.fill();x.stroke();x.fillStyle=down[k]?C.r:C.k;x.font='bold 13px sans-serif';x.fillText((down[k]?'💀 ':'🖥️ ')+s[0]+(down[k]?' (down)':''),sx,y)});
+  R=R.filter(r=>t-r.t0<2.4);R.forEach(r=>{const a=(t-r.t0)/1.4;let px,py;if(a<.5){px=cx+30+(lbx-55-cx-30)*a*2;py=H/2}else if(r.tg<0){px=lbx;py=H/2+40;}else{const b=Math.min(1,(a-.5)*2);px=lbx+55+(sx-65-lbx-55)*b;py=H/2+(sy(r.tg)-H/2)*b}
+   x.fillStyle=r.p[1];x.beginPath();x.arc(px,py,7,0,7);x.fill();x.font='bold 11px ui-monospace,monospace';x.fillText(r.p[0],a>=1?px-30:px,py-14);if(a>=1){x.font='bold 14px sans-serif';x.textAlign=r.tg<0?'center':'right';x.fillText(r.tg<0?'503 ❌':r.ok?'✅ 200':'❌ 404',r.tg<0?lbx:sx-78,r.tg<0?H/2+62:sy(r.tg)+18);x.textAlign='center'}});
+  const s=el.querySelector('#lbs');if(s)s.innerHTML=`✅ ${stats.ok} served · ❌ ${stats.bad} wrong server`});
+ el.insertAdjacentHTML('beforeend',`<div class="cap">L4 cannot see the path, so /api requests land on web servers (❌). Switch to L7, then click a server to take it down: traffic flows around it.</div>`)};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['What is an IP address?','A number that identifies a device on a network, like a house address'],['IPv4 length','32 bits, 4 numbers from 0 to 255'],['Private IPv4 ranges','10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16'],['How many addresses in a /24?','256'],['How many in a /16?','65,536'],['AWS reserves how many IPs per subnet?','5'],['TCP in one line','Reliable, ordered, with a handshake and ACKs'],['UDP in one line','Fast, no handshake, no guarantee'],['Port 22','SSH'],['Port 443','HTTPS'],['Port 53','DNS'],['Port 5432','PostgreSQL'],['Port 6443','Kubernetes API server'],['A record','Name → IPv4 address'],['CNAME record','Name → another name (alias)'],['MX record','Mail server for a domain'],['What is TTL in DNS?','Seconds an answer can be cached'],['4xx vs 5xx','4xx client error · 5xx server error'],['502 Bad Gateway','A proxy or load balancer could not get a good reply from the app'],['What does TLS add?','Encryption + proof of identity (certificate)'],['NAT','Rewrites private source IPs to a public IP'],['L4 vs L7 LB','L4: IP + port · L7: reads HTTP path, host, headers'],['Reverse proxy','Server in front of apps: TLS, routing, caching'],['dig','Asks DNS for records'],['ss -tulpn','Shows what is listening on which port']];
+const Q=[['Q1','Which address is private?',['8.8.8.8','172.20.4.1','203.0.113.10','1.1.1.1'],1,'172.16.0.0/12 covers 172.16 to 172.31.'],
+['Q2','How many total addresses are in 10.0.0.0/24?',['24','254','256','1024'],2,'2^(32-24) = 256 (254 usable hosts on a normal network).'],
+['Q3','Which is bigger?',['/28','/24','/30','/32'],1,'Smaller prefix number = bigger network.'],
+['Q4','Video calls often prefer UDP because...',['It is encrypted by default','Late packets are useless, speed matters more than resending','It has a handshake','It uses port 22'],1,'Resending an old video frame is pointless; UDP is lighter.'],
+['Q5','Your Postgres client cannot connect. Which port should be open?',['22','80','5432','6443'],2,'PostgreSQL listens on 5432 by default.'],
+['Q6','In DNS resolution, who usually does the legwork of asking root, TLD and authoritative servers?',['Your browser','The recursive resolver','The web server','The load balancer'],1,'The resolver walks the chain and caches the answer.'],
+['Q7','Which record makes www.example.com an alias of example.com?',['A','MX','CNAME','TXT'],2,'CNAME points a name at another name.'],
+['Q8','A user gets 403. What does it mean?',['Server crashed','Not found','Logged in but not allowed','Too many requests'],2,'403 Forbidden: identity known, permission missing.'],
+['Q9','Your load balancer returns 502. Where do you look first?',['The user’s browser','The backend app or its health','DNS TTL','The user’s Wi-Fi'],1,'5xx from a proxy means the app behind it failed or was unreachable.'],
+['Q10','You must send /api/* to API servers and /* to web servers. Which load balancer?',['Layer 4','Layer 7','DNS round robin','A NAT gateway'],1,'Only L7 can read the HTTP path.'],
+['Q11','Private servers need to download updates from the internet without being reachable from it. Use...',['A public IP on each','NAT','A CNAME','UDP'],1,'NAT allows outbound connections and their replies, not new inbound ones.'],
+['Q12','ping fails but curl https://site works. Most likely?',['The site is down','ICMP is blocked by a firewall','DNS is broken','TLS expired'],1,'Many hosts drop ICMP; the web service itself is fine.'],
+['Q13','What does the TLS certificate prove?',['The page is fast','The server really owns that domain name (signed by a trusted CA)','The user is logged in','The port is 80'],1,'The browser checks the name, dates and the CA signature.'],
+['Q14','Which command shows which ports your Linux box is listening on?',['dig','ss -tulpn','traceroute','curl -I'],1,'ss (or older netstat) lists sockets and processes.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Review</small><h2>Flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Review</small><h2>Quiz</h2></div></div><div class="verdict rv">Check yourself: pick an answer to see why.</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`DevOps from scratch · Chapter 3 · personal study guide · progress saved in this browser`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
